@@ -80,219 +80,275 @@ export const categories: Category[] = [
 
 export const brands: Brand[] = [
   {
-    id: 'alpenwerkstatt',
-    name: 'Alpenwerkstatt',
+    id: 'honigland',
+    name: 'Imkerei Honigland Bayern',
     description: {
-      en: 'Traditional woodcraft meets modern design. Handcrafted furniture and home accessories from the Bavarian Alps.',
-      de: 'Traditionelles Holzhandwerk trifft modernes Design. Handgefertigte Möbel und Wohnaccessoires aus den bayerischen Alpen.'
+      en: 'Premium Bavarian honey from family-owned apiaries. Pure, natural honey from the heart of Bavaria.',
+      de: 'Premium bayerischer Honig aus familiengeführten Imkereien. Reiner, natürlicher Honig aus dem Herzen Bayerns.'
     },
-    logo: 'https://images.unsplash.com/photo-1560393464-5c69a73c5770?w=200&q=80',
-    coverImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80',
-    region: 'Garmisch-Partenkirchen',
-    website: 'https://example.com/alpenwerkstatt',
-    categories: ['home'],
+    logo: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80',
+    region: 'Bavaria',
+    website: 'https://www.honigland.de/',
+    categories: ['food'],
     featured: true,
     story: {
-      en: 'Founded in 1987, Alpenwerkstatt brings together three generations of woodworking tradition with contemporary Bavarian design.',
-      de: 'Gegründet 1987, vereint Alpenwerkstatt drei Generationen Holzhandwerkstradition mit zeitgenössischem bayerischem Design.'
+      en: 'Honigland Bayern produces authentic Bavarian honey using traditional beekeeping methods passed down through generations.',
+      de: 'Honigland Bayern produziert authentischen bayerischen Honig mit traditionellen Imkermethoden, die seit Generationen weitergegeben werden.'
     }
   },
   {
-    id: 'muenchner-manufaktur',
-    name: 'Münchner Manufaktur',
+    id: 'elly-seidl',
+    name: 'Elly Seidl',
     description: {
-      en: 'Urban craftsmanship from the heart of Munich. Leather goods and accessories for the modern lifestyle.',
-      de: 'Urbanes Handwerk aus dem Herzen Münchens. Lederwaren und Accessoires für den modernen Lebensstil.'
+      en: 'Munich\'s finest chocolatier since 1918. Handcrafted pralines and chocolates of the highest quality.',
+      de: 'Münchens feinster Chocolatier seit 1918. Handgefertigte Pralinen und Schokoladen höchster Qualität.'
     },
-    logo: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200&q=80',
-    coverImage: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?w=1200&q=80',
+    logo: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=1200&q=80',
     region: 'Munich',
-    website: 'https://example.com/muenchner-manufaktur',
-    categories: ['fashion', 'gifts'],
+    website: 'https://www.ellyseidl.com/',
+    categories: ['food', 'gifts'],
+    featured: true,
+    story: {
+      en: 'For over a century, Elly Seidl has been creating exquisite chocolates in Munich, combining traditional craftsmanship with innovative flavors.',
+      de: 'Seit über einem Jahrhundert kreiert Elly Seidl exquisite Schokoladen in München und verbindet traditionelles Handwerk mit innovativen Aromen.'
+    }
+  },
+  {
+    id: 'lantenhammer',
+    name: 'Lantenhammer',
+    description: {
+      en: 'Master distillery crafting premium spirits and fruit brandies from the Bavarian Alps since 1928.',
+      de: 'Meister-Destillerie für Premium-Spirituosen und Obstbrände aus den bayerischen Alpen seit 1928.'
+    },
+    logo: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1574954352209-99e2b3e90096?w=1200&q=80',
+    region: 'Schliersee',
+    website: 'https://lantenhammer.de/edeldestillate/',
+    categories: ['food'],
+    featured: true,
+    story: {
+      en: 'Lantenhammer distillery transforms the finest Bavarian fruits into award-winning spirits using copper pot stills and generations of expertise.',
+      de: 'Die Lantenhammer Destillerie verwandelt die besten bayerischen Früchte in preisgekrönte Spirituosen mit Kupferbrennblasen und generationenübergreifender Expertise.'
+    }
+  },
+  {
+    id: 'lebkuchen-schmidt',
+    name: 'Lebkuchen Schmidt',
+    description: {
+      en: 'The world-famous Nuremberg gingerbread tradition. Authentic Lebkuchen since 1927.',
+      de: 'Die weltberühmte Nürnberger Lebkuchentradition. Authentische Lebkuchen seit 1927.'
+    },
+    logo: 'https://images.unsplash.com/photo-1607920592519-bea09dc56e20?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1200&q=80',
+    region: 'Nuremberg',
+    website: 'https://www.lebkuchen-schmidt.com/',
+    categories: ['food', 'gifts'],
+    featured: true,
+    story: {
+      en: 'Lebkuchen Schmidt preserves the centuries-old art of Nuremberg gingerbread making, a protected geographical indication of origin.',
+      de: 'Lebkuchen Schmidt bewahrt die jahrhundertealte Kunst der Nürnberger Lebkuchenherstellung, eine geschützte geografische Herkunftsbezeichnung.'
+    }
+  },
+  {
+    id: 'haendlmaier',
+    name: 'Händlmaier',
+    description: {
+      en: 'Bavaria\'s beloved sweet mustard maker. The authentic taste of Bavarian Weisswurst tradition.',
+      de: 'Bayerns beliebter süßer Senfhersteller. Der authentische Geschmack der bayerischen Weisswursttradition.'
+    },
+    logo: 'https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=1200&q=80',
+    region: 'Regensburg',
+    website: 'https://haendlmaier.de/',
+    categories: ['food'],
     featured: true
   },
   {
-    id: 'seenland-keramik',
-    name: 'Seenland Keramik',
+    id: 'baldauf-kaese',
+    name: 'Baldauf Käse',
     description: {
-      en: 'Artisanal ceramics inspired by the Bavarian lake district. Each piece tells a story of water, earth, and fire.',
-      de: 'Handwerkliche Keramik inspiriert vom bayerischen Seenland. Jedes Stück erzählt eine Geschichte von Wasser, Erde und Feuer.'
+      en: 'Traditional Allgäu cheese dairy producing award-winning mountain cheeses since 1862.',
+      de: 'Traditionelle Allgäuer Käserei, die seit 1862 preisgekrönte Bergkäse herstellt.'
     },
-    logo: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=200&q=80',
-    coverImage: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=1200&q=80',
-    region: 'Starnberg',
-    website: 'https://example.com/seenland-keramik',
-    categories: ['home', 'gifts'],
-    featured: true
-  },
-  {
-    id: 'bio-alm',
-    name: 'BioAlm',
-    description: {
-      en: 'Organic dairy and mountain cheese from family-owned alpine farms. Pure taste from pristine pastures.',
-      de: 'Bio-Milchprodukte und Bergkäse von familiengeführten Almhöfen. Reiner Geschmack von unberührten Weiden.'
-    },
-    logo: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200&q=80',
+    logo: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=200&q=80',
     coverImage: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=1200&q=80',
     region: 'Allgäu',
-    website: 'https://example.com/bio-alm',
-    categories: ['food']
+    website: 'https://www.baldauf-kaese.de/',
+    categories: ['food'],
+    featured: true,
+    story: {
+      en: 'For over 160 years, Baldauf has been crafting exceptional Allgäu cheeses using milk from local alpine pastures.',
+      de: 'Seit über 160 Jahren stellt Baldauf außergewöhnlichen Allgäuer Käse aus Milch von lokalen Almweiden her.'
+    }
   },
   {
-    id: 'waldkinder',
-    name: 'Waldkinder',
+    id: 'hofbraeu',
+    name: 'Hofbräu München',
     description: {
-      en: 'Sustainable toys and clothing for little explorers. Made with love in the Bavarian Forest.',
-      de: 'Nachhaltiges Spielzeug und Kleidung für kleine Entdecker. Mit Liebe im Bayerischen Wald gefertigt.'
+      en: 'The legendary Munich brewery since 1589. Home of the world-famous Hofbräuhaus beer.',
+      de: 'Die legendäre Münchner Brauerei seit 1589. Heimat des weltberühmten Hofbräuhaus-Bieres.'
     },
-    logo: 'https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=200&q=80',
-    coverImage: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=1200&q=80',
-    region: 'Bavarian Forest',
-    website: 'https://example.com/waldkinder',
-    categories: ['kids'],
-    featured: true
+    logo: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?w=1200&q=80',
+    region: 'Munich',
+    website: 'https://www.hofbraeu-muenchen.de/',
+    categories: ['food'],
+    featured: true,
+    story: {
+      en: 'Founded by Bavarian Duke Wilhelm V, Hofbräu München has been brewing according to the Reinheitsgebot for over 400 years.',
+      de: 'Gegründet vom bayerischen Herzog Wilhelm V., braut Hofbräu München seit über 400 Jahren nach dem Reinheitsgebot.'
+    }
   },
   {
-    id: 'kraeuter-koenigin',
-    name: 'Kräuterkönigin',
+    id: 'alpenclassics',
+    name: 'Alpenclassics',
     description: {
-      en: 'Natural skincare and herbal remedies from wild Alpine herbs. Traditional recipes, modern formulations.',
-      de: 'Natürliche Hautpflege und Kräutermittel aus wilden Alpenkräutern. Traditionelle Rezepte, moderne Formulierungen.'
+      en: 'Authentic Bavarian traditional clothing and Trachten. Quality craftsmanship for Dirndl and Lederhosen.',
+      de: 'Authentische bayerische Trachtenmode. Qualitätshandwerk für Dirndl und Lederhosen.'
     },
-    logo: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=200&q=80',
-    coverImage: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1200&q=80',
-    region: 'Berchtesgaden',
-    website: 'https://example.com/kraeuterkoenigin',
-    categories: ['beauty']
+    logo: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=200&q=80',
+    coverImage: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&q=80',
+    region: 'Bavaria',
+    website: 'https://www.alpenclassics.de/outlet/',
+    categories: ['fashion'],
+    featured: true,
+    story: {
+      en: 'Alpenclassics offers authentic Bavarian Trachten, from traditional Dirndls to handcrafted Lederhosen, celebrating alpine heritage.',
+      de: 'Alpenclassics bietet authentische bayerische Trachten, von traditionellen Dirndln bis zu handgefertigten Lederhosen, und feiert das alpine Erbe.'
+    }
   }
 ];
 
 export const products: Product[] = [
   {
     id: 'prod-1',
-    name: { en: 'Alpine Oak Serving Board', de: 'Alpeneiche Servierbrett' },
+    name: { en: 'Bavarian Forest Honey', de: 'Bayerischer Waldhonig' },
     description: {
-      en: 'Hand-carved serving board from sustainably sourced Bavarian oak. Perfect for cheese and charcuterie.',
-      de: 'Handgeschnitztes Servierbrett aus nachhaltig gewonnener bayerischer Eiche. Perfekt für Käse und Aufschnitt.'
+      en: 'Pure, raw honey from the Bavarian forests. Rich, aromatic flavor with natural crystallization.',
+      de: 'Reiner, roher Honig aus den bayerischen Wäldern. Reichhaltiges, aromatisches Aroma mit natürlicher Kristallisation.'
     },
-    price: 89,
+    price: 12,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80',
-    category: 'home',
-    brandId: 'alpenwerkstatt',
-    region: 'Garmisch-Partenkirchen',
-    affiliateUrl: 'https://example.com/buy/alpine-oak-board',
+    image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80',
+    category: 'food',
+    brandId: 'honigland',
+    region: 'Bavaria',
+    affiliateUrl: 'https://www.honigland.de/',
     featured: true
   },
   {
     id: 'prod-2',
-    name: { en: 'Leather Weekender Bag', de: 'Leder Wochenendtasche' },
+    name: { en: 'Munich Praline Collection', de: 'Münchner Pralinenkollektion' },
     description: {
-      en: 'Full-grain leather travel bag with brass hardware. Ages beautifully with use.',
-      de: 'Reisetasche aus Vollnarbenleder mit Messingbeschlägen. Altert schön mit der Nutzung.'
+      en: 'Handcrafted pralines with finest Belgian chocolate and Bavarian ingredients. Gift box of 16 pieces.',
+      de: 'Handgefertigte Pralinen mit feinster belgischer Schokolade und bayerischen Zutaten. Geschenkbox mit 16 Stück.'
     },
-    price: 349,
+    price: 34,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80',
-    category: 'fashion',
-    brandId: 'muenchner-manufaktur',
+    image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&q=80',
+    category: 'food',
+    brandId: 'elly-seidl',
     region: 'Munich',
-    affiliateUrl: 'https://example.com/buy/leather-weekender',
+    affiliateUrl: 'https://www.ellyseidl.com/',
     featured: true
   },
   {
     id: 'prod-3',
-    name: { en: 'Lake Blue Ceramic Bowl Set', de: 'Seenblau Keramikschalen-Set' },
+    name: { en: 'Williams Pear Brandy', de: 'Williams Birnen Brand' },
     description: {
-      en: 'Set of 4 handmade bowls glazed in colors inspired by Bavarian lakes.',
-      de: 'Set aus 4 handgefertigten Schalen, glasiert in Farben inspiriert von bayerischen Seen.'
+      en: 'Premium fruit brandy distilled from sun-ripened Williams pears. 40% vol, 500ml.',
+      de: 'Premium Obstbrand aus sonnengereiften Williams-Birnen destilliert. 40% vol, 500ml.'
     },
-    price: 128,
+    price: 45,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80',
-    category: 'home',
-    brandId: 'seenland-keramik',
-    region: 'Starnberg',
-    affiliateUrl: 'https://example.com/buy/ceramic-bowls',
+    image: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&q=80',
+    category: 'food',
+    brandId: 'lantenhammer',
+    region: 'Schliersee',
+    affiliateUrl: 'https://lantenhammer.de/edeldestillate/',
     featured: true
   },
   {
     id: 'prod-4',
-    name: { en: 'Aged Mountain Cheese', de: 'Gereifter Bergkäse' },
+    name: { en: 'Nuremberg Lebkuchen Assortment', de: 'Nürnberger Lebkuchen Sortiment' },
     description: {
-      en: '12-month aged alpine cheese from grass-fed cows. Rich, nutty flavor with crystal texture.',
-      de: '12 Monate gereifter Alpkäse von Weidekühen. Reichhaltiger, nussiger Geschmack mit Kristallstruktur.'
+      en: 'Traditional Nuremberg gingerbread in a festive tin. Includes Elisenlebkuchen and glazed varieties.',
+      de: 'Traditionelle Nürnberger Lebkuchen in festlicher Dose. Enthält Elisenlebkuchen und glasierte Sorten.'
     },
-    price: 24,
+    price: 28,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=600&q=80',
+    image: 'https://images.unsplash.com/photo-1607920592519-bea09dc56e20?w=600&q=80',
     category: 'food',
-    brandId: 'bio-alm',
-    region: 'Allgäu',
-    affiliateUrl: 'https://example.com/buy/mountain-cheese',
+    brandId: 'lebkuchen-schmidt',
+    region: 'Nuremberg',
+    affiliateUrl: 'https://www.lebkuchen-schmidt.com/',
     featured: true
   },
   {
     id: 'prod-5',
-    name: { en: 'Wooden Building Blocks', de: 'Holzbausteine' },
+    name: { en: 'Bavarian Sweet Mustard', de: 'Bayerischer Süßer Senf' },
     description: {
-      en: 'Natural maple building blocks in various shapes. Non-toxic finishes, endless imagination.',
-      de: 'Natürliche Ahornbausteine in verschiedenen Formen. Ungiftige Oberflächen, grenzenlose Fantasie.'
+      en: 'The original sweet mustard for Weisswurst. A Bavarian breakfast essential since 1914.',
+      de: 'Der Original süße Senf für Weisswurst. Ein bayerisches Frühstücks-Essential seit 1914.'
     },
-    price: 45,
+    price: 4,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80',
-    category: 'kids',
-    brandId: 'waldkinder',
-    region: 'Bavarian Forest',
-    affiliateUrl: 'https://example.com/buy/wooden-blocks',
+    image: 'https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?w=600&q=80',
+    category: 'food',
+    brandId: 'haendlmaier',
+    region: 'Regensburg',
+    affiliateUrl: 'https://haendlmaier.de/',
     featured: true
   },
   {
     id: 'prod-6',
-    name: { en: 'Alpine Herb Face Serum', de: 'Alpenkräuter Gesichtsserum' },
+    name: { en: 'Allgäu Mountain Cheese', de: 'Allgäuer Bergkäse' },
     description: {
-      en: 'Nourishing face serum with edelweiss, arnica, and alpine rose extracts.',
-      de: 'Nährendes Gesichtsserum mit Edelweiß-, Arnika- und Alpenrosenextrakten.'
+      en: '12-month aged alpine cheese from grass-fed cows. Rich, nutty flavor with characteristic crystals.',
+      de: '12 Monate gereifter Alpkäse von Weidekühen. Reichhaltiger, nussiger Geschmack mit charakteristischen Kristallen.'
     },
-    price: 58,
+    price: 18,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80',
-    category: 'beauty',
-    brandId: 'kraeuter-koenigin',
-    region: 'Berchtesgaden',
-    affiliateUrl: 'https://example.com/buy/alpine-serum',
+    image: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=600&q=80',
+    category: 'food',
+    brandId: 'baldauf-kaese',
+    region: 'Allgäu',
+    affiliateUrl: 'https://www.baldauf-kaese.de/',
     featured: true
   },
   {
     id: 'prod-7',
-    name: { en: 'Minimalist Card Holder', de: 'Minimalistisches Kartenetui' },
+    name: { en: 'Hofbräu Original Lager', de: 'Hofbräu Original' },
     description: {
-      en: 'Slim leather card holder for the essentials. Vegetable-tanned, hand-stitched.',
-      de: 'Schlankes Leder-Kartenetui für das Wesentliche. Pflanzlich gegerbt, handgenäht.'
+      en: 'The classic Munich lager brewed according to the 1516 Reinheitsgebot. Pack of 6 bottles.',
+      de: 'Das klassische Münchner Lagerbier, gebraut nach dem Reinheitsgebot von 1516. 6er Pack.'
     },
-    price: 59,
+    price: 12,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80',
-    category: 'gifts',
-    brandId: 'muenchner-manufaktur',
+    image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&q=80',
+    category: 'food',
+    brandId: 'hofbraeu',
     region: 'Munich',
-    affiliateUrl: 'https://example.com/buy/card-holder'
+    affiliateUrl: 'https://www.hofbraeu-muenchen.de/',
+    featured: true
   },
   {
     id: 'prod-8',
-    name: { en: 'Honey Gift Set', de: 'Honig Geschenkset' },
+    name: { en: 'Traditional Dirndl Dress', de: 'Traditionelles Dirndl' },
     description: {
-      en: 'Three varieties of raw Bavarian honey in a beautiful wooden box.',
-      de: 'Drei Sorten roher bayerischer Honig in einer schönen Holzbox.'
+      en: 'Authentic Bavarian Dirndl with hand-embroidered apron. Available in various sizes and colors.',
+      de: 'Authentisches bayerisches Dirndl mit handbestickter Schürze. In verschiedenen Größen und Farben erhältlich.'
     },
-    price: 42,
+    price: 189,
     currency: 'EUR',
-    image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80',
-    category: 'food',
-    brandId: 'bio-alm',
-    region: 'Allgäu',
-    affiliateUrl: 'https://example.com/buy/honey-set'
+    image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=600&q=80',
+    category: 'fashion',
+    brandId: 'alpenclassics',
+    region: 'Bavaria',
+    affiliateUrl: 'https://www.alpenclassics.de/outlet/',
+    featured: true
   }
 ];
 
