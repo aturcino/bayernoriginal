@@ -14,16 +14,360 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      analytics_events: {
+        Row: {
+          brand_id: string | null
+          created_at: string | null
+          event_type: string
+          id: string
+          product_id: string | null
+          referrer: string | null
+          session_id: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          brand_id?: string | null
+          created_at?: string | null
+          event_type: string
+          id?: string
+          product_id?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          brand_id?: string | null
+          created_at?: string | null
+          event_type?: string
+          id?: string
+          product_id?: string | null
+          referrer?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "analytics_events_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "analytics_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brand_categories: {
+        Row: {
+          brand_id: string
+          category_id: string
+        }
+        Insert: {
+          brand_id: string
+          category_id: string
+        }
+        Update: {
+          brand_id?: string
+          category_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brand_categories_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brand_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      brands: {
+        Row: {
+          cover_image_url: string | null
+          created_at: string | null
+          description_de: string | null
+          description_en: string | null
+          id: string
+          is_active: boolean | null
+          logo_url: string | null
+          name: string
+          region: string | null
+          slug: string
+          story_de: string | null
+          story_en: string | null
+          subscription_expires_at: string | null
+          subscription_tier: string | null
+          updated_at: string | null
+          website: string | null
+        }
+        Insert: {
+          cover_image_url?: string | null
+          created_at?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name: string
+          region?: string | null
+          slug: string
+          story_de?: string | null
+          story_en?: string | null
+          subscription_expires_at?: string | null
+          subscription_tier?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          cover_image_url?: string | null
+          created_at?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          id?: string
+          is_active?: boolean | null
+          logo_url?: string | null
+          name?: string
+          region?: string | null
+          slug?: string
+          story_de?: string | null
+          story_en?: string | null
+          subscription_expires_at?: string | null
+          subscription_tier?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          created_at: string | null
+          icon: string | null
+          id: string
+          image_url: string | null
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_de?: string
+          name_en?: string
+          slug?: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      featured_placements: {
+        Row: {
+          brand_id: string | null
+          created_at: string | null
+          end_date: string
+          id: string
+          is_active: boolean | null
+          placement_type: string
+          product_id: string | null
+          sort_order: number | null
+          start_date: string
+          title_de: string | null
+          title_en: string | null
+        }
+        Insert: {
+          brand_id?: string | null
+          created_at?: string | null
+          end_date: string
+          id?: string
+          is_active?: boolean | null
+          placement_type: string
+          product_id?: string | null
+          sort_order?: number | null
+          start_date: string
+          title_de?: string | null
+          title_en?: string | null
+        }
+        Update: {
+          brand_id?: string | null
+          created_at?: string | null
+          end_date?: string
+          id?: string
+          is_active?: boolean | null
+          placement_type?: string
+          product_id?: string | null
+          sort_order?: number | null
+          start_date?: string
+          title_de?: string | null
+          title_en?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "featured_placements_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "featured_placements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          affiliate_url: string | null
+          brand_id: string | null
+          category_id: string | null
+          created_at: string | null
+          currency: string | null
+          description_de: string | null
+          description_en: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          is_featured: boolean | null
+          name_de: string
+          name_en: string
+          price: number
+          region: string | null
+          slug: string
+          updated_at: string | null
+        }
+        Insert: {
+          affiliate_url?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          is_featured?: boolean | null
+          name_de: string
+          name_en: string
+          price: number
+          region?: string | null
+          slug: string
+          updated_at?: string | null
+        }
+        Update: {
+          affiliate_url?: string | null
+          brand_id?: string | null
+          category_id?: string | null
+          created_at?: string | null
+          currency?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          is_featured?: boolean | null
+          name_de?: string
+          name_en?: string
+          price?: number
+          region?: string | null
+          slug?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          brand_id: string | null
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          brand_id?: string | null
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          brand_id?: string | null
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_roles_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_brand_manager: {
+        Args: { _brand_id: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "brand_manager" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +494,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "brand_manager", "viewer"],
+    },
   },
 } as const
