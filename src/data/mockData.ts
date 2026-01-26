@@ -1,3 +1,13 @@
+// Brand logos
+import honiglandLogo from '@/assets/logos/honigland.png';
+import ellySeidlLogo from '@/assets/logos/elly-seidl.svg';
+import lantenhammerLogo from '@/assets/logos/lantenhammer.png';
+import lebkuchenSchmidtLogo from '@/assets/logos/lebkuchen-schmidt.svg';
+import haendlmaierLogo from '@/assets/logos/haendlmaier.webp';
+import baldaufKaeseLogo from '@/assets/logos/baldauf-kaese.png';
+import hofbraeuLogo from '@/assets/logos/hofbraeu.png';
+import alpenclassicsLogo from '@/assets/logos/alpenclassics.png';
+
 export interface Product {
   id: string;
   name: { en: string; de: string };
@@ -86,7 +96,7 @@ export const brands: Brand[] = [
       en: 'Premium Bavarian honey from family-owned apiaries. Pure, natural honey from the heart of Bavaria.',
       de: 'Premium bayerischer Honig aus familiengeführten Imkereien. Reiner, natürlicher Honig aus dem Herzen Bayerns.'
     },
-    logo: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=200&q=80',
+    logo: honiglandLogo,
     coverImage: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=80',
     region: 'Bavaria',
     website: 'https://www.honigland.de/',
@@ -104,7 +114,7 @@ export const brands: Brand[] = [
       en: 'Munich\'s finest chocolatier since 1918. Handcrafted pralines and chocolates of the highest quality.',
       de: 'Münchens feinster Chocolatier seit 1918. Handgefertigte Pralinen und Schokoladen höchster Qualität.'
     },
-    logo: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=200&q=80',
+    logo: ellySeidlLogo,
     coverImage: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=1200&q=80',
     region: 'Munich',
     website: 'https://www.ellyseidl.com/',
@@ -122,7 +132,7 @@ export const brands: Brand[] = [
       en: 'Master distillery crafting premium spirits and fruit brandies from the Bavarian Alps since 1928.',
       de: 'Meister-Destillerie für Premium-Spirituosen und Obstbrände aus den bayerischen Alpen seit 1928.'
     },
-    logo: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=200&q=80',
+    logo: lantenhammerLogo,
     coverImage: 'https://images.unsplash.com/photo-1574954352209-99e2b3e90096?w=1200&q=80',
     region: 'Schliersee',
     website: 'https://lantenhammer.de/edeldestillate/',
@@ -140,7 +150,7 @@ export const brands: Brand[] = [
       en: 'The world-famous Nuremberg gingerbread tradition. Authentic Lebkuchen since 1927.',
       de: 'Die weltberühmte Nürnberger Lebkuchentradition. Authentische Lebkuchen seit 1927.'
     },
-    logo: 'https://images.unsplash.com/photo-1607920592519-bea09dc56e20?w=200&q=80',
+    logo: lebkuchenSchmidtLogo,
     coverImage: 'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1200&q=80',
     region: 'Nuremberg',
     website: 'https://www.lebkuchen-schmidt.com/',
@@ -158,7 +168,7 @@ export const brands: Brand[] = [
       en: 'Bavaria\'s beloved sweet mustard maker. The authentic taste of Bavarian Weisswurst tradition.',
       de: 'Bayerns beliebter süßer Senfhersteller. Der authentische Geschmack der bayerischen Weisswursttradition.'
     },
-    logo: 'https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?w=200&q=80',
+    logo: haendlmaierLogo,
     coverImage: 'https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=1200&q=80',
     region: 'Regensburg',
     website: 'https://haendlmaier.de/',
@@ -172,7 +182,7 @@ export const brands: Brand[] = [
       en: 'Traditional Allgäu cheese dairy producing award-winning mountain cheeses since 1862.',
       de: 'Traditionelle Allgäuer Käserei, die seit 1862 preisgekrönte Bergkäse herstellt.'
     },
-    logo: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=200&q=80',
+    logo: baldaufKaeseLogo,
     coverImage: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=1200&q=80',
     region: 'Allgäu',
     website: 'https://www.baldauf-kaese.de/',
@@ -190,7 +200,7 @@ export const brands: Brand[] = [
       en: 'The legendary Munich brewery since 1589. Home of the world-famous Hofbräuhaus beer.',
       de: 'Die legendäre Münchner Brauerei seit 1589. Heimat des weltberühmten Hofbräuhaus-Bieres.'
     },
-    logo: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=200&q=80',
+    logo: hofbraeuLogo,
     coverImage: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?w=1200&q=80',
     region: 'Munich',
     website: 'https://www.hofbraeu-muenchen.de/',
@@ -208,7 +218,7 @@ export const brands: Brand[] = [
       en: 'Authentic Bavarian traditional clothing and Trachten. Quality craftsmanship for Dirndl and Lederhosen.',
       de: 'Authentische bayerische Trachtenmode. Qualitätshandwerk für Dirndl und Lederhosen.'
     },
-    logo: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=200&q=80',
+    logo: alpenclassicsLogo,
     coverImage: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&q=80',
     region: 'Bavaria',
     website: 'https://www.alpenclassics.de/outlet/',
