@@ -23,7 +23,7 @@ export function ValueProps() {
   ];
 
   return (
-    <section className="bg-card py-16 md:py-20">
+    <section className="bavarian-pattern py-16 md:py-20">
       <div className="container-wide">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {values.map((value, index) => (

@@ -9,7 +9,7 @@ export function FeaturedBrands() {
   const featuredBrands = brands.filter(b => b.featured).slice(0, 4);
 
   return (
-    <section className="py-16 md:py-20">
+    <section className="bavarian-pattern-strong py-16 md:py-20">
       <div className="container-wide">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
