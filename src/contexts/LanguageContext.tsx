@@ -76,6 +76,30 @@ const translations: Translations = {
   'value.curated.desc': { en: 'We select only the finest products that meet our quality standards', de: 'Wir wählen nur die besten Produkte aus, die unseren Qualitätsstandards entsprechen' },
   'value.direct.title': { en: 'Direct to Maker', de: 'Direkt zum Hersteller' },
   'value.direct.desc': { en: 'Shop directly from the brands—we connect you with the source', de: 'Kaufen Sie direkt bei den Marken—wir verbinden Sie mit der Quelle' },
+
+  // Auth
+  'auth.login': { en: 'Log In', de: 'Anmelden' },
+  'auth.signup': { en: 'Sign Up', de: 'Registrieren' },
+  'auth.logout': { en: 'Log Out', de: 'Abmelden' },
+  'auth.email': { en: 'Email', de: 'E-Mail' },
+  'auth.password': { en: 'Password', de: 'Passwort' },
+  'auth.loggingIn': { en: 'Logging in...', de: 'Anmeldung...' },
+  'auth.signingUp': { en: 'Signing up...', de: 'Registrierung...' },
+  'auth.loginSuccess': { en: 'Welcome back!', de: 'Willkommen zurück!' },
+  'auth.welcomeBack': { en: 'You have been logged in successfully.', de: 'Sie wurden erfolgreich angemeldet.' },
+  'auth.signupSuccess': { en: 'Account created!', de: 'Konto erstellt!' },
+  'auth.accountCreated': { en: 'Your account has been created successfully.', de: 'Ihr Konto wurde erfolgreich erstellt.' },
+  'auth.loginError': { en: 'Login failed', de: 'Anmeldung fehlgeschlagen' },
+  'auth.signupError': { en: 'Signup failed', de: 'Registrierung fehlgeschlagen' },
+  'auth.noAccount': { en: "Don't have an account? Sign up", de: 'Noch kein Konto? Registrieren' },
+  'auth.hasAccount': { en: 'Already have an account? Log in', de: 'Bereits ein Konto? Anmelden' },
+
+  // Admin
+  'admin.dashboard': { en: 'Dashboard', de: 'Dashboard' },
+  'admin.brands': { en: 'Manage Brands', de: 'Marken verwalten' },
+  'admin.products': { en: 'Manage Products', de: 'Produkte verwalten' },
+  'admin.analytics': { en: 'Analytics', de: 'Analysen' },
+  'admin.featured': { en: 'Featured Placements', de: 'Hervorgehobene Platzierungen' },
 };
 
 interface LanguageContextType {

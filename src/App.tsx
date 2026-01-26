@@ -10,8 +10,23 @@ import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
+import Login from "./pages/auth/Login";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute";
+
+// Lazy load admin pages
+import { lazy, Suspense } from "react";
+const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+const AdminBrands = lazy(() => import("./pages/admin/BrandsManager"));
+const AdminProducts = lazy(() => import("./pages/admin/ProductsManager"));
+const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
 
 const queryClient = new QueryClient();
+
+const AdminLoader = () => (
+  <div className="min-h-screen flex items-center justify-center">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+  </div>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -26,6 +41,38 @@ const App = () => (
             <Route path="/brands" element={<Brands />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
+            <Route path="/login" element={<Login />} />
+            
+            {/* Admin Routes */}
+            <Route path="/admin" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminDashboard />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/brands" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminBrands />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/products" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminProducts />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/analytics" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminAnalytics />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

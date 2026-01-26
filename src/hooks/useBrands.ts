@@ -1,0 +1,181 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+
+export interface Brand {
+  id: string;
+  slug: string;
+  name: string;
+  description_en: string | null;
+  description_de: string | null;
+  story_en: string | null;
+  story_de: string | null;
+  logo_url: string | null;
+  cover_image_url: string | null;
+  region: string | null;
+  website: string | null;
+  subscription_tier: 'free' | 'premium' | 'enterprise';
+  subscription_expires_at: string | null;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BrandWithCategories extends Brand {
+  brand_categories: {
+    category_id: string;
+    categories: {
+      id: string;
+      slug: string;
+      name_en: string;
+      name_de: string;
+    };
+  }[];
+}
+
+export function useBrands(options?: { includeInactive?: boolean }) {
+  return useQuery({
+    queryKey: ['brands', options],
+    queryFn: async () => {
+      let query = supabase
+        .from('brands')
+        .select(`
+          *,
+          brand_categories (
+            category_id,
+            categories (
+              id,
+              slug,
+              name_en,
+              name_de
+            )
+          )
+        `)
+        .order('name', { ascending: true });
+
+      if (!options?.includeInactive) {
+        query = query.eq('is_active', true);
+      }
+
+      const { data, error } = await query;
+      if (error) throw error;
+      return data as BrandWithCategories[];
+    },
+  });
+}
+
+export function useBrand(slug: string) {
+  return useQuery({
+    queryKey: ['brand', slug],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('brands')
+        .select(`
+          *,
+          brand_categories (
+            category_id,
+            categories (
+              id,
+              slug,
+              name_en,
+              name_de
+            )
+          )
+        `)
+        .eq('slug', slug)
+        .maybeSingle();
+
+      if (error) throw error;
+      return data as BrandWithCategories | null;
+    },
+    enabled: !!slug,
+  });
+}
+
+export function useFeaturedBrands() {
+  return useQuery({
+    queryKey: ['featured-brands'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('brands')
+        .select(`
+          *,
+          brand_categories (
+            category_id,
+            categories (
+              id,
+              slug,
+              name_en,
+              name_de
+            )
+          )
+        `)
+        .eq('is_active', true)
+        .in('subscription_tier', ['premium', 'enterprise'])
+        .order('subscription_tier', { ascending: false })
+        .limit(6);
+
+      if (error) throw error;
+      return data as BrandWithCategories[];
+    },
+  });
+}
+
+export function useCreateBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (brand: Omit<Brand, 'id' | 'created_at' | 'updated_at'>) => {
+      const { data, error } = await supabase
+        .from('brands')
+        .insert(brand)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['brands'] });
+    },
+  });
+}
+
+export function useUpdateBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, ...updates }: Partial<Brand> & { id: string }) => {
+      const { data, error } = await supabase
+        .from('brands')
+        .update(updates)
+        .eq('id', id)
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['brands'] });
+      queryClient.invalidateQueries({ queryKey: ['brand', variables.id] });
+    },
+  });
+}
+
+export function useDeleteBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase
+        .from('brands')
+        .delete()
+        .eq('id', id);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['brands'] });
+    },
+  });
+}
