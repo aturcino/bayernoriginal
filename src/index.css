@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* FromBayern Design System
-   A modern, warm, editorial aesthetic for Bavarian product discovery
+   Bavarian blue and white - clean, proud, traditional
    Colors in HSL format only
 */
 
@@ -11,113 +11,113 @@
 
 @layer base {
   :root {
-    /* Warm, sophisticated palette */
-    --background: 40 33% 98%;
-    --foreground: 20 10% 15%;
+    /* Bavarian blue and white palette */
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
 
-    --card: 40 30% 96%;
-    --card-foreground: 20 10% 15%;
+    --card: 210 35% 96%;
+    --card-foreground: 215 25% 15%;
 
-    --popover: 40 33% 98%;
-    --popover-foreground: 20 10% 15%;
+    --popover: 210 40% 98%;
+    --popover-foreground: 215 25% 15%;
 
-    /* Terracotta primary */
-    --primary: 16 65% 55%;
-    --primary-foreground: 40 33% 98%;
+    /* Bavarian blue primary */
+    --primary: 210 80% 45%;
+    --primary-foreground: 210 40% 98%;
 
-    /* Sage secondary */
-    --secondary: 140 20% 88%;
-    --secondary-foreground: 140 30% 25%;
+    /* Light blue secondary */
+    --secondary: 210 50% 92%;
+    --secondary-foreground: 210 60% 30%;
 
-    /* Muted warm grays */
-    --muted: 35 20% 92%;
-    --muted-foreground: 25 10% 45%;
+    /* Muted cool grays */
+    --muted: 210 25% 93%;
+    --muted-foreground: 215 15% 45%;
 
     /* Soft accent */
-    --accent: 35 50% 90%;
-    --accent-foreground: 20 10% 15%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 215 25% 15%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 40 33% 98%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 35 20% 88%;
-    --input: 35 20% 88%;
-    --ring: 16 65% 55%;
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 210 80% 45%;
 
     --radius: 0.5rem;
 
     /* Custom tokens */
-    --cream: 40 33% 98%;
-    --cream-dark: 40 25% 94%;
-    --charcoal: 20 10% 15%;
-    --charcoal-light: 20 8% 30%;
-    --terracotta: 16 65% 55%;
-    --terracotta-light: 16 65% 65%;
-    --terracotta-dark: 16 65% 45%;
-    --sage: 140 25% 75%;
-    --sage-light: 140 20% 88%;
-    --sage-dark: 140 30% 35%;
-    --gold: 38 70% 55%;
-    --gold-light: 38 60% 85%;
+    --cream: 210 40% 98%;
+    --cream-dark: 210 30% 94%;
+    --charcoal: 215 25% 15%;
+    --charcoal-light: 215 20% 30%;
+    --bavarian-blue: 210 80% 45%;
+    --bavarian-blue-light: 210 70% 60%;
+    --bavarian-blue-dark: 210 85% 35%;
+    --sky: 200 60% 75%;
+    --sky-light: 200 50% 90%;
+    --sky-dark: 200 50% 40%;
+    --gold: 45 85% 55%;
+    --gold-light: 45 70% 85%;
 
     /* Typography */
     --font-display: 'Fraunces', serif;
     --font-body: 'DM Sans', sans-serif;
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(20 10% 15% / 0.03);
-    --shadow-md: 0 4px 6px -1px hsl(20 10% 15% / 0.05), 0 2px 4px -2px hsl(20 10% 15% / 0.05);
-    --shadow-lg: 0 10px 15px -3px hsl(20 10% 15% / 0.08), 0 4px 6px -4px hsl(20 10% 15% / 0.05);
-    --shadow-xl: 0 20px 25px -5px hsl(20 10% 15% / 0.1), 0 8px 10px -6px hsl(20 10% 15% / 0.05);
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.03);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.05), 0 2px 4px -2px hsl(215 25% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.08), 0 4px 6px -4px hsl(215 25% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(215 25% 15% / 0.1), 0 8px 10px -6px hsl(215 25% 15% / 0.05);
 
     /* Sidebar - keeping for compatibility */
-    --sidebar-background: 40 33% 98%;
-    --sidebar-foreground: 20 10% 15%;
-    --sidebar-primary: 16 65% 55%;
-    --sidebar-primary-foreground: 40 33% 98%;
-    --sidebar-accent: 35 50% 90%;
-    --sidebar-accent-foreground: 20 10% 15%;
-    --sidebar-border: 35 20% 88%;
-    --sidebar-ring: 16 65% 55%;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 210 80% 45%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 94%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 210 25% 88%;
+    --sidebar-ring: 210 80% 45%;
   }
 
   .dark {
-    --background: 20 15% 10%;
-    --foreground: 40 20% 95%;
+    --background: 215 30% 10%;
+    --foreground: 210 30% 95%;
 
-    --card: 20 12% 14%;
-    --card-foreground: 40 20% 95%;
+    --card: 215 25% 14%;
+    --card-foreground: 210 30% 95%;
 
-    --popover: 20 15% 10%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 215 30% 10%;
+    --popover-foreground: 210 30% 95%;
 
-    --primary: 16 60% 60%;
-    --primary-foreground: 20 15% 10%;
+    --primary: 210 70% 55%;
+    --primary-foreground: 215 30% 10%;
 
-    --secondary: 140 15% 20%;
-    --secondary-foreground: 140 20% 85%;
+    --secondary: 210 25% 20%;
+    --secondary-foreground: 210 30% 85%;
 
-    --muted: 20 10% 18%;
-    --muted-foreground: 35 15% 60%;
+    --muted: 215 20% 18%;
+    --muted-foreground: 210 20% 60%;
 
-    --accent: 35 30% 20%;
-    --accent-foreground: 40 20% 95%;
+    --accent: 210 35% 20%;
+    --accent-foreground: 210 30% 95%;
 
     --destructive: 0 62% 50%;
-    --destructive-foreground: 40 20% 95%;
+    --destructive-foreground: 210 30% 95%;
 
-    --border: 20 10% 20%;
-    --input: 20 10% 20%;
-    --ring: 16 60% 60%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 210 70% 55%;
 
-    --sidebar-background: 20 15% 10%;
-    --sidebar-foreground: 40 20% 95%;
-    --sidebar-primary: 16 60% 60%;
-    --sidebar-primary-foreground: 20 15% 10%;
-    --sidebar-accent: 35 30% 20%;
-    --sidebar-accent-foreground: 40 20% 95%;
-    --sidebar-border: 20 10% 20%;
-    --sidebar-ring: 16 60% 60%;
+    --sidebar-background: 215 30% 10%;
+    --sidebar-foreground: 210 30% 95%;
+    --sidebar-primary: 210 70% 55%;
+    --sidebar-primary-foreground: 215 30% 10%;
+    --sidebar-accent: 210 35% 20%;
+    --sidebar-accent-foreground: 210 30% 95%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 210 70% 55%;
   }
 }
 
@@ -147,7 +147,7 @@
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-terracotta to-terracotta-dark;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-bavarian-blue to-bavarian-blue-dark;
   }
 
   .card-hover {
