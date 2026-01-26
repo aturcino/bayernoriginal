@@ -70,7 +70,8 @@ const About = () => {
 
   return (
     <Layout>
-      <div className="container-wide py-12 md:py-16">
+      <div className="bavarian-pattern">
+        <div className="container-wide py-12 md:py-16">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h1 className="font-display text-4xl md:text-5xl font-semibold mb-4">
@@ -108,6 +109,7 @@ const About = () => {
               <p className="text-muted-foreground">{value.description}</p>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </Layout>
