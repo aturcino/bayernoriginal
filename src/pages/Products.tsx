@@ -1,0 +1,206 @@
+import { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Layout } from '@/components/layout/Layout';
+import { ProductCard } from '@/components/products/ProductCard';
+import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { products, categories, brands, regions } from '@/data/mockData';
+import { cn } from '@/lib/utils';
+
+const Products = () => {
+  const { t, language } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+
+  const activeCategory = searchParams.get('category') || '';
+  const activeRegion = searchParams.get('region') || '';
+  const activeBrand = searchParams.get('brand') || '';
+
+  const filteredProducts = useMemo(() => {
+    return products.filter(product => {
+      const matchesSearch = searchQuery === '' || 
+        product.name[language].toLowerCase().includes(searchQuery.toLowerCase()) ||
+        product.description[language].toLowerCase().includes(searchQuery.toLowerCase());
+      
+      const matchesCategory = activeCategory === '' || product.category === activeCategory;
+      const matchesRegion = activeRegion === '' || product.region === activeRegion;
+      const matchesBrand = activeBrand === '' || product.brandId === activeBrand;
+
+      return matchesSearch && matchesCategory && matchesRegion && matchesBrand;
+    });
+  }, [searchQuery, activeCategory, activeRegion, activeBrand, language]);
+
+  const updateFilter = (key: string, value: string) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (value === '') {
+      newParams.delete(key);
+    } else {
+      newParams.set(key, value);
+    }
+    setSearchParams(newParams);
+  };
+
+  const clearFilters = () => {
+    setSearchParams({});
+    setSearchQuery('');
+  };
+
+  const hasActiveFilters = activeCategory || activeRegion || activeBrand || searchQuery;
+
+  return (
+    <Layout>
+      <div className="container-wide py-8 md:py-12">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">
+            {t('nav.products')}
+          </h1>
+          <p className="text-muted-foreground">
+            {filteredProducts.length} {t('common.products').toLowerCase()}
+          </p>
+        </div>
+
+        {/* Search and Filter Bar */}
+        <div className="flex flex-col md:flex-row gap-4 mb-8">
+          {/* Search */}
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder={`${t('nav.search')}...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-card rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </div>
+
+          {/* Filter Toggle */}
+          <Button
+            variant="outline"
+            onClick={() => setShowFilters(!showFilters)}
+            className={cn('gap-2', showFilters && 'bg-card')}
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            Filters
+            {hasActiveFilters && (
+              <span className="w-2 h-2 rounded-full bg-primary" />
+            )}
+          </Button>
+        </div>
+
+        {/* Filters Panel */}
+        <div
+          className={cn(
+            'overflow-hidden transition-all duration-300 ease-in-out mb-8',
+            showFilters ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          )}
+        >
+          <div className="bg-card rounded-xl p-6 border border-border">
+            <div className="flex flex-wrap gap-6">
+              {/* Categories */}
+              <div>
+                <h4 className="text-sm font-medium mb-3">Category</h4>
+                <div className="flex flex-wrap gap-2">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      onClick={() => updateFilter('category', activeCategory === cat.id ? '' : cat.id)}
+                      className={cn(
+                        'px-3 py-1.5 text-sm rounded-full transition-colors',
+                        activeCategory === cat.id
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                      )}
+                    >
+                      {cat.name[language]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Regions */}
+              <div>
+                <h4 className="text-sm font-medium mb-3">{t('common.region')}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {regions.slice(0, 5).map((region) => (
+                    <button
+                      key={region}
+                      onClick={() => updateFilter('region', activeRegion === region ? '' : region)}
+                      className={cn(
+                        'px-3 py-1.5 text-sm rounded-full transition-colors',
+                        activeRegion === region
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                      )}
+                    >
+                      {region}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Brands */}
+              <div>
+                <h4 className="text-sm font-medium mb-3">{t('common.brand')}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {brands.slice(0, 4).map((brand) => (
+                    <button
+                      key={brand.id}
+                      onClick={() => updateFilter('brand', activeBrand === brand.id ? '' : brand.id)}
+                      className={cn(
+                        'px-3 py-1.5 text-sm rounded-full transition-colors',
+                        activeBrand === brand.id
+                          ? 'bg-primary text-primary-foreground'
+                          : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                      )}
+                    >
+                      {brand.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {hasActiveFilters && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearFilters}
+                className="mt-4 gap-1"
+              >
+                <X className="h-3 w-3" />
+                Clear all filters
+              </Button>
+            )}
+          </div>
+        </div>
+
+        {/* Products Grid */}
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+            {filteredProducts.map((product, index) => (
+              <div 
+                key={product.id}
+                className="animate-fade-in-up"
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16">
+            <p className="text-muted-foreground">No products found matching your criteria.</p>
+            <Button variant="outline" onClick={clearFilters} className="mt-4">
+              Clear filters
+            </Button>
+          </div>
+        )}
+      </div>
+    </Layout>
+  );
+};
+
+export default Products;
