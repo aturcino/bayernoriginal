@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, ExternalLink, ArrowLeft, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -47,6 +48,13 @@ const BrandDetail = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={brand.name}
+        description={description || `Discover products from ${brand.name}, a Bavarian maker from ${brand.region || 'Bavaria'}.`}
+        image={brand.cover_image_url || undefined}
+        url={`/brands/${brand.slug}`}
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       {/* Hero Section */}
       <div className="relative h-64 md:h-80 overflow-hidden">
         {brand.cover_image_url && (

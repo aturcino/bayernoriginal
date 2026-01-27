@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Search, Loader2 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands } from '@/hooks/useBrands';
@@ -55,6 +56,15 @@ const Brands = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={language === 'de' ? 'Marken' : 'Brands'}
+        description={language === 'de' 
+          ? 'Lernen Sie die bayerischen Hersteller hinter unseren Produkten kennen. Qualität und Tradition aus Bayern.'
+          : 'Meet the Bavarian makers behind our products. Quality and tradition from Bavaria.'
+        }
+        url="/brands"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       <div className="container-wide py-8 md:py-12">
         {/* Header */}
         <div className="mb-8">

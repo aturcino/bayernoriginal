@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -83,6 +84,15 @@ const Products = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={language === 'de' ? 'Produkte' : 'Products'}
+        description={language === 'de' 
+          ? 'Entdecken Sie unsere Auswahl an authentischen bayerischen Produkten. Von traditionellem Handwerk bis zu modernem Design.'
+          : 'Explore our curated selection of authentic Bavarian products. From traditional craftsmanship to modern design.'
+        }
+        url="/products"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       <div className="container-wide py-8 md:py-12">
         {/* Header */}
         <div className="mb-8">
