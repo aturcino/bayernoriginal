@@ -68,7 +68,7 @@ export function CategoriesSection() {
                   <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-cream/20 backdrop-blur-sm flex items-center justify-center mb-2 md:mb-3 group-hover:bg-cream/30 transition-colors">
                     <Icon className="h-4 w-4 md:h-5 md:w-5 text-cream" />
                   </div>
-                  <h3 className="font-display text-xs md:text-base font-medium text-cream text-center">
+                  <h3 className="font-display text-sm md:text-base font-medium text-cream text-center">
                     {name}
                   </h3>
                 </div>
