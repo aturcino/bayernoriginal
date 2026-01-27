@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { UtensilsCrossed, Home, Shirt, Baby, Gift, Sparkles } from 'lucide-react';
+import { UtensilsCrossed, Home, Shirt, Baby, Gift, Sparkles, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { categories } from '@/data/mockData';
+import { useCategories } from '@/hooks/useCategories';
 
 const iconMap: { [key: string]: React.ElementType } = {
   UtensilsCrossed,
@@ -14,6 +14,21 @@ const iconMap: { [key: string]: React.ElementType } = {
 
 export function CategoriesSection() {
   const { t, language } = useLanguage();
+  const { data: categories, isLoading } = useCategories();
+
+  if (isLoading) {
+    return (
+      <section className="py-16 md:py-20">
+        <div className="container-wide flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!categories || categories.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-16 md:py-20">
@@ -26,20 +41,24 @@ export function CategoriesSection() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
           {categories.map((category, index) => {
-            const Icon = iconMap[category.icon] || Gift;
+            const Icon = iconMap[category.icon || ''] || Gift;
+            const name = language === 'de' ? category.name_de : category.name_en;
+            
             return (
               <Link
                 key={category.id}
-                to={`/products?category=${category.id}`}
+                to={`/products?category=${category.slug}`}
                 className="group relative aspect-square overflow-hidden rounded-xl bg-card card-hover animate-fade-in-up"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 {/* Background Image */}
-                <img
-                  src={category.image}
-                  alt={category.name[language]}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                {category.image_url && (
+                  <img
+                    src={category.image_url}
+                    alt={name}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                )}
                 
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/40 to-transparent" />
@@ -50,11 +69,8 @@ export function CategoriesSection() {
                     <Icon className="h-5 w-5 text-cream" />
                   </div>
                   <h3 className="font-display text-sm md:text-base font-medium text-cream text-center">
-                    {category.name[language]}
+                    {name}
                   </h3>
-                  <span className="text-xs text-cream/70 mt-1">
-                    {category.productCount} {t('common.products').toLowerCase()}
-                  </span>
                 </div>
               </Link>
             );

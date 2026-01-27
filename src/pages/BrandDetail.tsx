@@ -1,17 +1,31 @@
 import { useParams, Link } from 'react-router-dom';
-import { MapPin, ExternalLink, ArrowLeft } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowLeft, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { brands, products, categories } from '@/data/mockData';
+import { useBrand } from '@/hooks/useBrands';
+import { useProducts } from '@/hooks/useProducts';
 
 const BrandDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { language, t } = useLanguage();
   
-  const brand = brands.find(b => b.id === id);
-  const brandProducts = products.filter(p => p.brandId === id);
+  const { data: brand, isLoading: brandLoading } = useBrand(id || '');
+  const { data: allProducts, isLoading: productsLoading } = useProducts();
+  
+  const isLoading = brandLoading || productsLoading;
+  const brandProducts = allProducts?.filter(p => p.brands?.slug === id) || [];
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="container-wide py-16 flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+      </Layout>
+    );
+  }
 
   if (!brand) {
     return (
@@ -26,17 +40,22 @@ const BrandDetail = () => {
     );
   }
 
-  const brandCategories = categories.filter(c => brand.categories.includes(c.id));
+  const description = language === 'de' ? brand.description_de : brand.description_en;
+  const story = language === 'de' ? brand.story_de : brand.story_en;
+  const isPremium = brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
+  const brandCategories = brand.brand_categories?.map(bc => bc.categories) || [];
 
   return (
     <Layout>
       {/* Hero Section */}
       <div className="relative h-64 md:h-80 overflow-hidden">
-        <img
-          src={brand.coverImage}
-          alt={brand.name}
-          className="w-full h-full object-cover"
-        />
+        {brand.cover_image_url && (
+          <img
+            src={brand.cover_image_url}
+            alt={brand.name}
+            className="w-full h-full object-cover"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
       </div>
 
@@ -55,11 +74,13 @@ const BrandDetail = () => {
           <div className="flex flex-col md:flex-row gap-6 md:items-start">
             {/* Logo */}
             <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden shadow-medium bg-background flex-shrink-0">
-              <img
-                src={brand.logo}
-                alt={`${brand.name} logo`}
-                className="w-full h-full object-cover"
-              />
+              {brand.logo_url && (
+                <img
+                  src={brand.logo_url}
+                  alt={`${brand.name} logo`}
+                  className="w-full h-full object-cover"
+                />
+              )}
             </div>
 
             {/* Info */}
@@ -68,46 +89,58 @@ const BrandDetail = () => {
                 <h1 className="font-display text-2xl md:text-3xl font-semibold">
                   {brand.name}
                 </h1>
-                {brand.featured && (
+                {isPremium && (
                   <span className="inline-block px-2 py-1 text-xs font-medium bg-gold/20 text-gold-dark rounded-md w-fit">
                     Featured Brand
                   </span>
                 )}
               </div>
 
-              <div className="flex items-center gap-1 text-muted-foreground mb-4">
-                <MapPin className="h-4 w-4" />
-                {brand.region}
-              </div>
+              {brand.region && (
+                <div className="flex items-center gap-1 text-muted-foreground mb-4">
+                  <MapPin className="h-4 w-4" />
+                  {brand.region}
+                </div>
+              )}
 
-              <p className="text-muted-foreground mb-4 max-w-2xl">
-                {brand.description[language]}
-              </p>
+              {description && (
+                <p className="text-muted-foreground mb-4 max-w-2xl">
+                  {description}
+                </p>
+              )}
 
-              {brand.story && (
+              {story && (
                 <p className="text-sm text-muted-foreground mb-4 max-w-2xl">
-                  {brand.story[language]}
+                  {story}
                 </p>
               )}
 
               {/* Categories */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                {brandCategories.map((cat) => (
-                  <span
-                    key={cat.id}
-                    className="px-3 py-1 text-xs bg-muted rounded-full text-muted-foreground"
-                  >
-                    {cat.name[language]}
-                  </span>
-                ))}
-              </div>
+              {brandCategories.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {brandCategories.map((cat) => {
+                    if (!cat) return null;
+                    const catName = language === 'de' ? cat.name_de : cat.name_en;
+                    return (
+                      <span
+                        key={cat.id}
+                        className="px-3 py-1 text-xs bg-muted rounded-full text-muted-foreground"
+                      >
+                        {catName}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
 
-              <Button asChild className="gap-2">
-                <a href={brand.website} target="_blank" rel="noopener noreferrer">
-                  {t('brands.visit')}
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </Button>
+              {brand.website && (
+                <Button asChild className="gap-2">
+                  <a href={brand.website} target="_blank" rel="noopener noreferrer">
+                    {t('brands.visit')}
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Search } from 'lucide-react';
+import { MapPin, Search, Loader2 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { brands, products, categories, regions } from '@/data/mockData';
+import { useBrands } from '@/hooks/useBrands';
+import { useCategories } from '@/hooks/useCategories';
+import { useProducts } from '@/hooks/useProducts';
 import { cn } from '@/lib/utils';
 
 const Brands = () => {
@@ -13,22 +15,43 @@ const Brands = () => {
   const [activeCategory, setActiveCategory] = useState('');
   const [activeRegion, setActiveRegion] = useState('');
 
+  const { data: brands, isLoading: brandsLoading } = useBrands();
+  const { data: categories, isLoading: categoriesLoading } = useCategories();
+  const { data: products } = useProducts();
+
+  const isLoading = brandsLoading || categoriesLoading;
+
   const filteredBrands = useMemo(() => {
+    if (!brands) return [];
+    
     return brands.filter(brand => {
+      const description = language === 'de' ? brand.description_de : brand.description_en;
+      
       const matchesSearch = searchQuery === '' || 
         brand.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        brand.description[language].toLowerCase().includes(searchQuery.toLowerCase());
+        (description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false);
       
-      const matchesCategory = activeCategory === '' || brand.categories.includes(activeCategory);
+      const matchesCategory = activeCategory === '' || 
+        brand.brand_categories?.some(bc => bc.categories?.slug === activeCategory);
       const matchesRegion = activeRegion === '' || brand.region === activeRegion;
 
       return matchesSearch && matchesCategory && matchesRegion;
     });
-  }, [searchQuery, activeCategory, activeRegion, language]);
+  }, [brands, searchQuery, activeCategory, activeRegion, language]);
 
   const getBrandProductCount = (brandId: string) => {
-    return products.filter(p => p.brandId === brandId).length;
+    return products?.filter(p => p.brand_id === brandId).length || 0;
   };
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="container-wide py-16 flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout>
@@ -69,84 +92,100 @@ const Brands = () => {
             >
               All
             </button>
-            {categories.slice(0, 4).map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(activeCategory === cat.id ? '' : cat.id)}
-                className={cn(
-                  'px-3 py-1.5 text-sm rounded-full transition-colors',
-                  activeCategory === cat.id
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground hover:bg-muted/80'
-                )}
-              >
-                {cat.name[language]}
-              </button>
-            ))}
+            {categories?.slice(0, 4).map((cat) => {
+              const catName = language === 'de' ? cat.name_de : cat.name_en;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(activeCategory === cat.slug ? '' : cat.slug)}
+                  className={cn(
+                    'px-3 py-1.5 text-sm rounded-full transition-colors',
+                    activeCategory === cat.slug
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  )}
+                >
+                  {catName}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Brands Grid */}
         {filteredBrands.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBrands.map((brand, index) => (
-              <Link
-                key={brand.id}
-                to={`/brands/${brand.id}`}
-                className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* Cover Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={brand.coverImage}
-                    alt={brand.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
-                  
-                  {brand.featured && (
-                    <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
-                      Featured
-                    </span>
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className="relative p-6 -mt-12">
-                  {/* Logo */}
-                  <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
-                    <img
-                      src={brand.logo}
-                      alt={`${brand.name} logo`}
-                      className="w-full h-full object-cover"
-                    />
+            {filteredBrands.map((brand, index) => {
+              const description = language === 'de' ? brand.description_de : brand.description_en;
+              const isPremium = brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
+              
+              return (
+                <Link
+                  key={brand.id}
+                  to={`/brands/${brand.slug}`}
+                  className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  {/* Cover Image */}
+                  <div className="relative h-48 overflow-hidden">
+                    {brand.cover_image_url && (
+                      <img
+                        src={brand.cover_image_url}
+                        alt={brand.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
+                    
+                    {isPremium && (
+                      <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
+                        Featured
+                      </span>
+                    )}
                   </div>
 
-                  <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
-                    {brand.name}
-                  </h3>
-                  
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {brand.region}
-                  </div>
+                  {/* Content */}
+                  <div className="relative p-6 -mt-12">
+                    {/* Logo */}
+                    <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
+                      {brand.logo_url && (
+                        <img
+                          src={brand.logo_url}
+                          alt={`${brand.name} logo`}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
 
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
-                    {brand.description[language]}
-                  </p>
+                    <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
+                      {brand.name}
+                    </h3>
+                    
+                    {brand.region && (
+                      <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {brand.region}
+                      </div>
+                    )}
 
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">
-                      {getBrandProductCount(brand.id)} {t('common.products').toLowerCase()}
-                    </span>
-                    <span className="text-primary font-medium group-hover:underline">
-                      {t('common.learnMore')} →
-                    </span>
+                    {description && (
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
+                        {description}
+                      </p>
+                    )}
+
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">
+                        {getBrandProductCount(brand.id)} {t('common.products').toLowerCase()}
+                      </span>
+                      <span className="text-primary font-medium group-hover:underline">
+                        {t('common.learnMore')} →
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-16">

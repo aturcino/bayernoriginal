@@ -1,13 +1,27 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { products } from '@/data/mockData';
+import { useFeaturedProducts } from '@/hooks/useProducts';
 import { ProductCard } from '@/components/products/ProductCard';
 
 export function FeaturedProducts() {
   const { t } = useLanguage();
-  const featuredProducts = products.filter(p => p.featured).slice(0, 6);
+  const { data: products, isLoading } = useFeaturedProducts(6);
+
+  if (isLoading) {
+    return (
+      <section className="py-16 md:py-20 bg-card">
+        <div className="container-wide flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!products || products.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-16 md:py-20 bg-card">
@@ -30,7 +44,7 @@ export function FeaturedProducts() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {featuredProducts.map((product, index) => (
+          {products.map((product, index) => (
             <div 
               key={product.id}
               className="animate-fade-in-up"
