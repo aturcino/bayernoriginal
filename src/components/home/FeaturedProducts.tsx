@@ -24,21 +24,22 @@ export function FeaturedProducts() {
   }
 
   return (
-    <section className="py-16 md:py-20 bg-card">
+    <section className="py-10 md:py-20 bg-card">
       <div className="container-wide">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div className="flex items-end justify-between mb-6 md:mb-12 gap-2">
           <div>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-2">
+            <h2 className="font-display text-2xl md:text-4xl font-semibold mb-1 md:mb-2">
               {t('featured.title')}
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm md:text-base">
               {t('featured.subtitle')}
             </p>
           </div>
-          <Button asChild variant="ghost" className="gap-2 self-start md:self-auto">
+          <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0">
             <Link to="/products">
-              {t('featured.viewAll')}
-              <ArrowRight className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('featured.viewAll')}</span>
+              <span className="sm:hidden">All</span>
+              <ArrowRight className="h-3 w-3 md:h-4 md:w-4" />
             </Link>
           </Button>
         </div>
