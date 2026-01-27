@@ -41,7 +41,7 @@ export function HeroSection() {
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="text-base px-8 py-6 border-background/30 text-background hover:bg-background/10 hover:text-background">
+            <Button asChild variant="secondary" size="lg" className="text-base px-8 py-6">
               <Link to="/brands">
                 {t('hero.cta.secondary')}
               </Link>
