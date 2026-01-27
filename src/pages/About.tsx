@@ -1,4 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, Heart, Users } from 'lucide-react';
 
@@ -70,6 +71,15 @@ const About = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={language === 'de' ? 'Über uns' : 'About'}
+        description={language === 'de' 
+          ? 'FromBayern verbindet Sie mit den besten bayerischen Herstellern. Lokales Handwerk, Qualität und Nachhaltigkeit.'
+          : 'FromBayern connects you with the finest Bavarian makers. Local craftsmanship, quality, and sustainability.'
+        }
+        url="/about"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       <div className="bg-background">
         <div className="container-wide py-12 md:py-16">
         {/* Header */}

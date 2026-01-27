@@ -1,4 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail, TrendingUp, Users, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -67,6 +68,15 @@ const ForBrands = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={language === 'de' ? 'Marke listen' : 'List Your Brand'}
+        description={language === 'de' 
+          ? 'Treten Sie Bayerns führender Entdeckungsplattform für handwerkliche Produkte bei. Erhöhen Sie Ihre Sichtbarkeit.'
+          : "Join Bavaria's premier discovery platform for artisanal products. Increase your visibility."
+        }
+        url="/for-brands"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       <div className="bg-background">
         <div className="container-wide py-16 md:py-24">
           {/* Header */}

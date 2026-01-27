@@ -1,4 +1,5 @@
 import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,15 @@ const Contact = () => {
 
   return (
     <Layout>
+      <SEO 
+        title={language === 'de' ? 'Kontakt' : 'Contact'}
+        description={language === 'de' 
+          ? 'Kontaktieren Sie FromBayern. Wir freuen uns, von Ihnen zu hören.'
+          : 'Get in touch with FromBayern. We would love to hear from you.'
+        }
+        url="/contact"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
       <div className="bg-background">
         <div className="container-wide py-16 md:py-24">
           {/* Header */}
