@@ -19,7 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className="group">
       <Link 
         to={`/products/${product.slug}`}
-        className="block relative aspect-square overflow-hidden rounded-xl bg-card mb-4"
+        className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4"
       >
         {product.image_url && (
           <img
@@ -29,36 +29,36 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         )}
         {product.is_featured && (
-          <span className="absolute top-3 left-3 px-2 py-1 text-xs font-medium bg-primary text-primary-foreground rounded-md">
+          <span className="absolute top-2 left-2 md:top-3 md:left-3 px-1.5 md:px-2 py-0.5 md:py-1 text-[10px] md:text-xs font-medium bg-primary text-primary-foreground rounded-md">
             Featured
           </span>
         )}
       </Link>
 
-      <div className="space-y-2">
+      <div className="space-y-1 md:space-y-2">
         {brand && (
           <Link 
             to={`/brands/${brand.slug}`}
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-[10px] md:text-xs font-medium text-primary hover:underline"
           >
             {brand.name}
           </Link>
         )}
         
-        <h3 className="font-display font-medium text-base leading-tight">
+        <h3 className="font-display font-medium text-sm md:text-base leading-tight">
           <Link to={`/products/${product.slug}`} className="hover:text-primary transition-colors">
             {name}
           </Link>
         </h3>
         
         {description && (
-          <p className="text-sm text-muted-foreground line-clamp-2">
+          <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 hidden md:block">
             {description}
           </p>
         )}
 
-        <div className="flex items-center justify-between pt-2">
-          <span className="font-display font-semibold text-lg">
+        <div className="flex items-center justify-between pt-1 md:pt-2">
+          <span className="font-display font-semibold text-sm md:text-lg">
             €{product.price}
           </span>
           
@@ -67,7 +67,7 @@ export function ProductCard({ product }: ProductCardProps) {
               asChild
               variant="outline"
               size="sm"
-              className="gap-1.5 text-xs"
+              className="gap-1 md:gap-1.5 text-[10px] md:text-xs h-7 md:h-8 px-2 md:px-3"
             >
               <a 
                 href={product.affiliate_url} 
@@ -75,8 +75,9 @@ export function ProductCard({ product }: ProductCardProps) {
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
               >
-                {t('product.buyOn')} {brand?.name.split(' ')[0]}
-                <ExternalLink className="h-3 w-3" />
+                <span className="hidden sm:inline">{t('product.buyOn')} {brand?.name.split(' ')[0]}</span>
+                <span className="sm:hidden">Buy</span>
+                <ExternalLink className="h-2.5 w-2.5 md:h-3 md:w-3" />
               </a>
             </Button>
           )}
