@@ -137,7 +137,27 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply tracking-tight;
+    @apply tracking-tight font-semibold;
+  }
+
+  h1 {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-[1.1];
+  }
+
+  h2 {
+    @apply text-2xl md:text-3xl lg:text-4xl leading-[1.15];
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl leading-[1.2];
+  }
+
+  h4 {
+    @apply text-lg md:text-xl leading-[1.25];
+  }
+
+  p {
+    @apply leading-relaxed;
   }
 }
 
@@ -158,29 +178,13 @@
     @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
   }
 
-  /* Bavarian lozenge pattern - iconic blue & white flag diamonds */
-  .bavarian-pattern {
-    background-color: hsl(var(--background));
-    background-image: 
-      conic-gradient(from 45deg at 50% 50%, 
-        hsl(210 70% 88%) 0deg 90deg, 
-        hsl(210 40% 98%) 90deg 180deg, 
-        hsl(210 70% 88%) 180deg 270deg, 
-        hsl(210 40% 98%) 270deg 360deg
-      );
-    background-size: 24px 24px;
+  /* Clean section backgrounds - no patterns */
+  .section-alt {
+    background-color: hsl(var(--muted) / 0.5);
   }
 
-  .bavarian-pattern-strong {
-    background-color: hsl(var(--background));
-    background-image: 
-      conic-gradient(from 45deg at 50% 50%, 
-        hsl(210 75% 80%) 0deg 90deg, 
-        hsl(210 40% 98%) 90deg 180deg, 
-        hsl(210 75% 80%) 180deg 270deg, 
-        hsl(210 40% 98%) 270deg 360deg
-      );
-    background-size: 24px 24px;
+  .section-primary {
+    background-color: hsl(var(--primary) / 0.03);
   }
 }
 
