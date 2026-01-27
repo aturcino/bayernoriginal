@@ -15,6 +15,7 @@ const translations: Translations = {
   'nav.products': { en: 'Products', de: 'Produkte' },
   'nav.brands': { en: 'Brands', de: 'Marken' },
   'nav.about': { en: 'About', de: 'Über uns' },
+  'nav.forBrands': { en: 'List Your Brand', de: 'Marke listen' },
   'nav.search': { en: 'Search', de: 'Suchen' },
   
   // Hero

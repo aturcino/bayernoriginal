@@ -14,6 +14,7 @@ export function Header() {
     { href: '/products', label: t('nav.products') },
     { href: '/brands', label: t('nav.brands') },
     { href: '/about', label: t('nav.about') },
+    { href: '/for-brands', label: t('nav.forBrands') },
   ];
 
   return (
