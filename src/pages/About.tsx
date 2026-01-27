@@ -70,7 +70,7 @@ const About = () => {
 
   return (
     <Layout>
-      <div className="bavarian-pattern">
+      <div className="bg-background">
         <div className="container-wide py-12 md:py-16">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
