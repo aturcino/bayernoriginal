@@ -65,6 +65,12 @@ export function FeaturedBrands() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
+                  
+                  {brand.is_featured && (
+                    <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
+                      Featured
+                    </span>
+                  )}
                 </div>
 
                 {/* Content */}

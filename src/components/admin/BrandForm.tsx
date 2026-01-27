@@ -29,6 +29,7 @@ const brandSchema = z.object({
   website: z.string().url().optional().or(z.literal('')),
   subscription_tier: z.enum(['free', 'premium', 'enterprise']),
   is_active: z.boolean(),
+  is_featured: z.boolean(),
 });
 
 type BrandFormData = z.infer<typeof brandSchema>;
@@ -65,6 +66,7 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
       website: brand?.website ?? '',
       subscription_tier: brand?.subscription_tier ?? 'free',
       is_active: brand?.is_active ?? true,
+      is_featured: brand?.is_featured ?? false,
     },
   });
 
@@ -75,6 +77,7 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
         slug: data.slug,
         subscription_tier: data.subscription_tier,
         is_active: data.is_active,
+        is_featured: data.is_featured,
         logo_url: data.logo_url || null,
         cover_image_url: data.cover_image_url || null,
         website: data.website || null,
@@ -248,6 +251,20 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
             />
             <span className="text-sm text-muted-foreground">
               {watch('is_active') ? 'Active' : 'Inactive'}
+            </span>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="is_featured">Featured</Label>
+          <div className="flex items-center gap-2 pt-2">
+            <Switch
+              id="is_featured"
+              checked={watch('is_featured')}
+              onCheckedChange={(checked) => setValue('is_featured', checked)}
+            />
+            <span className="text-sm text-muted-foreground">
+              {watch('is_featured') ? 'Featured' : 'Not Featured'}
             </span>
           </div>
         </div>

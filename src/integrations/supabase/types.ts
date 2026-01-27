@@ -100,6 +100,7 @@ export type Database = {
           description_en: string | null
           id: string
           is_active: boolean | null
+          is_featured: boolean | null
           logo_url: string | null
           name: string
           region: string | null
@@ -118,6 +119,7 @@ export type Database = {
           description_en?: string | null
           id?: string
           is_active?: boolean | null
+          is_featured?: boolean | null
           logo_url?: string | null
           name: string
           region?: string | null
@@ -136,6 +138,7 @@ export type Database = {
           description_en?: string | null
           id?: string
           is_active?: boolean | null
+          is_featured?: boolean | null
           logo_url?: string | null
           name?: string
           region?: string | null

@@ -117,7 +117,7 @@ const Brands = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredBrands.map((brand, index) => {
               const description = language === 'de' ? brand.description_de : brand.description_en;
-              const isPremium = brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
+              const isFeatured = brand.is_featured || brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
               
               return (
                 <Link
@@ -137,7 +137,7 @@ const Brands = () => {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
                     
-                    {isPremium && (
+                    {isFeatured && (
                       <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
                         Featured
                       </span>

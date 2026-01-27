@@ -16,6 +16,7 @@ export interface Brand {
   subscription_tier: 'free' | 'premium' | 'enterprise';
   subscription_expires_at: string | null;
   is_active: boolean;
+  is_featured: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -110,8 +111,8 @@ export function useFeaturedBrands() {
           )
         `)
         .eq('is_active', true)
-        .in('subscription_tier', ['premium', 'enterprise'])
-        .order('subscription_tier', { ascending: false })
+        .or('is_featured.eq.true,subscription_tier.in.(premium,enterprise)')
+        .order('is_featured', { ascending: false })
         .limit(6);
 
       if (error) throw error;
