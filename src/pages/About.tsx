@@ -31,7 +31,7 @@ const About = () => {
         {
           icon: Users,
           title: 'Community Focused',
-          description: 'We support small businesses and independent makers, helping them reach a wider audience.',
+          description: 'We support small and medium businesses and independent makers, helping them reach a wider audience.',
         },
       ],
     },
@@ -60,7 +60,7 @@ const About = () => {
         {
           icon: Users,
           title: 'Gemeinschaftsorientiert',
-          description: 'Wir unterstützen kleine Unternehmen und unabhängige Hersteller und helfen ihnen, ein breiteres Publikum zu erreichen.',
+          description: 'Wir unterstützen kleine und mittlere Unternehmen und unabhängige Hersteller und helfen ihnen, ein breiteres Publikum zu erreichen.',
         },
       ],
     },
