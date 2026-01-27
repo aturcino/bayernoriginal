@@ -16,8 +16,6 @@ export function Footer() {
 
   const brandLinks = [
     { href: '/for-brands', label: 'List Your Brand' },
-    { href: '/for-brands#pricing', label: 'Pricing' },
-    { href: '/for-brands#success', label: 'Success Stories' },
   ];
 
   const companyLinks = [
