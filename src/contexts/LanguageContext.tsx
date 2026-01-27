@@ -49,7 +49,7 @@ const translations: Translations = {
   'product.by': { en: 'by', de: 'von' },
 
   // Footer
-  'footer.tagline': { en: 'Curating the best of Bavaria since 2025', de: 'Das Beste aus Bayern seit 2025' },
+  'footer.tagline': { en: 'Curating the best of Bavaria since 2026', de: 'Das Beste aus Bayern seit 2026' },
   'footer.discover': { en: 'Discover', de: 'Entdecken' },
   'footer.forBrands': { en: 'For Brands', de: 'Für Marken' },
   'footer.company': { en: 'Company', de: 'Unternehmen' },
