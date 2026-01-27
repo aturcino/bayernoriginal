@@ -10,6 +10,7 @@ import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
 import About from "./pages/About";
 import ForBrands from "./pages/ForBrands";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             
             {/* Admin Routes */}
