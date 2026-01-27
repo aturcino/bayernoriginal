@@ -44,7 +44,7 @@ export function FeaturedBrands() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
           {featuredBrands.map((brand, index) => {
             const description = language === 'de' ? brand.description_de : brand.description_en;
             
