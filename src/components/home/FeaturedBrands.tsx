@@ -1,12 +1,28 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { brands } from '@/data/mockData';
+import { useFeaturedBrands } from '@/hooks/useBrands';
 
 export function FeaturedBrands() {
   const { t, language } = useLanguage();
-  const featuredBrands = brands.filter(b => b.featured).slice(0, 4);
+  const { data: brands, isLoading } = useFeaturedBrands();
+
+  if (isLoading) {
+    return (
+      <section className="bavarian-pattern-strong py-16 md:py-20">
+        <div className="container-wide flex justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        </div>
+      </section>
+    );
+  }
+
+  const featuredBrands = brands?.slice(0, 4) || [];
+
+  if (featuredBrands.length === 0) {
+    return null;
+  }
 
   return (
     <section className="bavarian-pattern-strong py-16 md:py-20">
@@ -29,49 +45,61 @@ export function FeaturedBrands() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {featuredBrands.map((brand, index) => (
-            <Link
-              key={brand.id}
-              to={`/brands/${brand.id}`}
-              className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {/* Cover Image */}
-              <div className="relative h-48 md:h-56 overflow-hidden">
-                <img
-                  src={brand.coverImage}
-                  alt={brand.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
-              </div>
-
-              {/* Content */}
-              <div className="relative p-6 -mt-12">
-                {/* Logo */}
-                <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
-                  <img
-                    src={brand.logo}
-                    alt={`${brand.name} logo`}
-                    className="w-full h-full object-cover"
-                  />
+          {featuredBrands.map((brand, index) => {
+            const description = language === 'de' ? brand.description_de : brand.description_en;
+            
+            return (
+              <Link
+                key={brand.id}
+                to={`/brands/${brand.slug}`}
+                className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                {/* Cover Image */}
+                <div className="relative h-48 md:h-56 overflow-hidden">
+                  {brand.cover_image_url && (
+                    <img
+                      src={brand.cover_image_url}
+                      alt={brand.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
                 </div>
 
-                <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
-                  {brand.name}
-                </h3>
-                
-                <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {brand.region}
-                </div>
+                {/* Content */}
+                <div className="relative p-6 -mt-12">
+                  {/* Logo */}
+                  <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
+                    {brand.logo_url && (
+                      <img
+                        src={brand.logo_url}
+                        alt={`${brand.name} logo`}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
 
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {brand.description[language]}
-                </p>
-              </div>
-            </Link>
-          ))}
+                  <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
+                    {brand.name}
+                  </h3>
+                  
+                  {brand.region && (
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {brand.region}
+                    </div>
+                  )}
+
+                  {description && (
+                    <p className="text-sm text-muted-foreground line-clamp-2">
+                      {description}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
