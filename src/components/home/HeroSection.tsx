@@ -20,7 +20,7 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative container-wide py-16 md:py-32">
+      <div className="relative container-wide py-10 md:py-32">
         <div className="max-w-2xl">
           <span className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-primary-foreground/90 bg-primary rounded-full mb-6 md:mb-8 animate-fade-in">
             {t('hero.tagline')}
