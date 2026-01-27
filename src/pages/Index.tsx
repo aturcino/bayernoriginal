@@ -9,10 +9,10 @@ const Index = () => {
   return (
     <Layout>
       <HeroSection />
-      <ValueProps />
       <CategoriesSection />
       <FeaturedProducts />
       <FeaturedBrands />
+      <ValueProps />
     </Layout>
   );
 };
