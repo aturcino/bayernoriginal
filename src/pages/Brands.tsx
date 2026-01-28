@@ -184,7 +184,7 @@ const Brands = () => {
 
         {/* Brands Grid */}
         {filteredBrands.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
             {filteredBrands.map((brand, index) => {
               const description = language === 'de' ? brand.description_de : brand.description_en;
               const isFeatured = brand.is_featured || brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
