@@ -12,6 +12,7 @@ import BrandDetail from "./pages/BrandDetail";
 import About from "./pages/About";
 import ForBrands from "./pages/ForBrands";
 import Contact from "./pages/Contact";
+import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -47,6 +48,10 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<ComingSoon titleKey="journal" />} />
+            <Route path="/privacy" element={<ComingSoon titleKey="privacy" />} />
+            <Route path="/terms" element={<ComingSoon titleKey="terms" />} />
+            <Route path="/imprint" element={<ComingSoon titleKey="imprint" />} />
             <Route path="/login" element={<Login />} />
             
             {/* Admin Routes */}
