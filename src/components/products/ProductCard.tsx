@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { ProductWithRelations } from '@/hooks/useProducts';
 
@@ -9,7 +7,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   const brand = product.brands;
   
   const name = language === 'de' ? product.name_de : product.name_en;
@@ -93,29 +91,10 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         )}
 
-        <div className="flex items-center justify-between pt-1 md:pt-2">
+        <div className="pt-1 md:pt-2">
           <span className="font-display font-semibold text-sm md:text-lg">
             €{product.price}
           </span>
-          
-          {product.affiliate_url && (
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="gap-1 md:gap-1.5 text-[10px] md:text-xs h-7 md:h-8 px-2 md:px-3"
-            >
-              <a 
-                href={product.affiliate_url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <span className="hidden sm:inline">{t('product.buyOn')} {brand?.name.split(' ')[0]}</span>
-                <span className="sm:hidden">Buy</span>
-                <ExternalLink className="h-2.5 w-2.5 md:h-3 md:w-3" />
-              </a>
-            </Button>
-          )}
         </div>
       </div>
     </article>
