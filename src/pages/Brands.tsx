@@ -193,11 +193,11 @@ const Brands = () => {
                 <Link
                   key={brand.id}
                   to={`/brands/${brand.slug}`}
-                  className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  className="group relative overflow-hidden rounded-lg md:rounded-2xl bg-card card-hover animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.05}s` }}
                 >
                   {/* Cover Image */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative aspect-[4/5] md:aspect-auto md:h-48 overflow-hidden">
                     {brand.cover_image_url && (
                       <img
                         src={brand.cover_image_url}
@@ -205,17 +205,42 @@ const Brands = () => {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
                     
                     {isFeatured && (
-                      <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
+                      <span className="absolute top-2 right-2 md:top-3 md:right-3 px-1.5 md:px-2 py-0.5 md:py-1 text-[10px] md:text-xs font-medium bg-gold text-charcoal rounded-md">
                         Featured
                       </span>
                     )}
+
+                    {/* Mobile: Content overlay on image */}
+                    <div className="absolute bottom-0 left-0 right-0 p-3 md:hidden">
+                      {/* Logo */}
+                      <div className="w-10 h-10 rounded-lg bg-background shadow-elevated overflow-hidden mb-2">
+                        {brand.logo_url && (
+                          <img
+                            src={brand.logo_url}
+                            alt={`${brand.name} logo`}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
+                      </div>
+
+                      <h3 className="font-display text-sm font-semibold text-white mb-0.5 line-clamp-1">
+                        {brand.name}
+                      </h3>
+                      
+                      {brand.region && (
+                        <div className="flex items-center gap-1 text-[10px] text-white/80">
+                          <MapPin className="h-3 w-3" />
+                          {brand.region}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Content */}
-                  <div className="relative p-6 -mt-12">
+                  {/* Desktop: Content below image */}
+                  <div className="hidden md:block relative p-6 -mt-12">
                     {/* Logo */}
                     <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
                       {brand.logo_url && (
