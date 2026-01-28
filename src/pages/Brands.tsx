@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Search, Loader2 } from 'lucide-react';
+import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
@@ -15,6 +15,8 @@ const Brands = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
   const [activeRegion, setActiveRegion] = useState('');
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   const { data: brands, isLoading: brandsLoading } = useBrands();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
@@ -65,19 +67,72 @@ const Brands = () => {
         url="/brands"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
-      <div className="container-wide py-8 md:py-12">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2">
-            {t('nav.brands')}
-          </h1>
-          <p className="text-muted-foreground">
-            {t('brands.subtitle')}
-          </p>
+      <div className="container-wide py-4 md:py-12">
+        {/* Mobile Header - Compact */}
+        <div className="flex items-center justify-between mb-4 md:mb-8">
+          <div>
+            <h1 className="font-display text-2xl md:text-4xl font-semibold">
+              {t('nav.brands')}
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              {filteredBrands.length} {t('nav.brands').toLowerCase()}
+            </p>
+          </div>
+          
+          {/* Mobile: Search & Filter Icons */}
+          <div className="flex items-center gap-2 md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSearchExpanded(!searchExpanded)}
+              className={cn(searchExpanded && 'bg-card')}
+            >
+              <Search className="h-5 w-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowFilters(!showFilters)}
+              className={cn('relative', showFilters && 'bg-card')}
+            >
+              <SlidersHorizontal className="h-5 w-5" />
+              {activeCategory && (
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-primary" />
+              )}
+            </Button>
+          </div>
         </div>
 
-        {/* Search */}
-        <div className="relative max-w-md mb-8">
+        {/* Mobile Expanded Search */}
+        <div
+          className={cn(
+            'md:hidden overflow-hidden transition-all duration-200 ease-in-out',
+            searchExpanded ? 'max-h-14 opacity-100 mb-4' : 'max-h-0 opacity-0'
+          )}
+        >
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder={`${t('nav.search')} brands...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-10 py-2.5 bg-card rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              autoFocus={searchExpanded}
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2"
+              >
+                <X className="h-4 w-4 text-muted-foreground" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Search */}
+        <div className="hidden md:block relative max-w-md mb-8">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
@@ -88,8 +143,13 @@ const Brands = () => {
           />
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap gap-4 mb-8">
+        {/* Filters Panel */}
+        <div
+          className={cn(
+            'overflow-hidden transition-all duration-300 ease-in-out',
+            showFilters ? 'max-h-96 opacity-100 mb-4 md:mb-8' : 'md:max-h-96 md:opacity-100 max-h-0 opacity-0 md:mb-8'
+          )}
+        >
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setActiveCategory('')}
@@ -202,7 +262,7 @@ const Brands = () => {
             <p className="text-muted-foreground">No brands found matching your criteria.</p>
             <Button 
               variant="outline" 
-              onClick={() => { setSearchQuery(''); setActiveCategory(''); setActiveRegion(''); }} 
+              onClick={() => { setSearchQuery(''); setActiveCategory(''); setActiveRegion(''); setSearchExpanded(false); }} 
               className="mt-4"
             >
               Clear filters
