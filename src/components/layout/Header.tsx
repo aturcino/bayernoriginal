@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -8,11 +8,15 @@ import { cn } from '@/lib/utils';
 
 export function Header() {
   const { language, toggleLanguage, t } = useLanguage();
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   
   const { data: categories } = useCategories();
+
+  // Hide header search on pages that have their own search
+  const hideSearch = location.pathname === '/products' || location.pathname === '/brands';
 
   const navLinks = [
     { href: '/products', label: t('nav.products'), hasSubmenu: true },
@@ -45,16 +49,18 @@ export function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 md:gap-4">
-            {/* Search */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              <Search className="h-5 w-5" />
-              <span className="sr-only">{t('nav.search')}</span>
-            </Button>
+            {/* Search - hidden on Products/Brands pages */}
+            {!hideSearch && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsSearchOpen(!isSearchOpen)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                <Search className="h-5 w-5" />
+                <span className="sr-only">{t('nav.search')}</span>
+              </Button>
+            )}
 
             {/* Language Toggle */}
             <Button
