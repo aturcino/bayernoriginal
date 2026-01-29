@@ -33,60 +33,110 @@ export interface BrandWithCategories extends Brand {
   }[];
 }
 
-export function useBrands(options?: { includeInactive?: boolean }) {
+export function useBrands(options?: { includeInactive?: boolean; useAdminAccess?: boolean }) {
   return useQuery({
     queryKey: ['brands', options],
     queryFn: async () => {
-      let query = supabase
-        .from('brands')
-        .select(`
-          *,
-          brand_categories (
-            category_id,
-            categories (
-              id,
-              slug,
-              name_en,
-              name_de
+      // For admin access (includeInactive), use the brands table directly
+      // For public access, use brands_public view (excludes subscription data)
+      if (options?.includeInactive || options?.useAdminAccess) {
+        let query = supabase
+          .from('brands')
+          .select(`
+            *,
+            brand_categories (
+              category_id,
+              categories (
+                id,
+                slug,
+                name_en,
+                name_de
+              )
             )
-          )
-        `)
-        .order('name', { ascending: true });
+          `)
+          .order('name', { ascending: true });
 
-      if (!options?.includeInactive) {
-        query = query.eq('is_active', true);
+        if (!options?.includeInactive) {
+          query = query.eq('is_active', true);
+        }
+
+        const { data, error } = await query;
+        if (error) throw error;
+        return data as BrandWithCategories[];
+      } else {
+        // Public access via secure view (cast to any since view isn't in generated types)
+        const { data, error } = await (supabase as any)
+          .from('brands_public')
+          .select(`
+            *,
+            brand_categories (
+              category_id,
+              categories (
+                id,
+                slug,
+                name_en,
+                name_de
+              )
+            )
+          `)
+          .eq('is_active', true)
+          .order('name', { ascending: true });
+
+        if (error) throw error;
+        return data as BrandWithCategories[];
       }
-
-      const { data, error } = await query;
-      if (error) throw error;
-      return data as BrandWithCategories[];
     },
   });
 }
 
-export function useBrand(slug: string) {
+export function useBrand(slug: string, useAdminAccess?: boolean) {
   return useQuery({
-    queryKey: ['brand', slug],
+    queryKey: ['brand', slug, useAdminAccess],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('brands')
-        .select(`
-          *,
-          brand_categories (
-            category_id,
-            categories (
-              id,
-              slug,
-              name_en,
-              name_de
+      // For admin access, use brands table directly
+      // For public access, use brands_public view (excludes subscription data)
+      if (useAdminAccess) {
+        const { data, error } = await supabase
+          .from('brands')
+          .select(`
+            *,
+            brand_categories (
+              category_id,
+              categories (
+                id,
+                slug,
+                name_en,
+                name_de
+              )
             )
-          )
-        `)
-        .eq('slug', slug)
-        .maybeSingle();
+          `)
+          .eq('slug', slug)
+          .maybeSingle();
 
-      if (error) throw error;
-      return data as BrandWithCategories | null;
+        if (error) throw error;
+        return data as BrandWithCategories | null;
+      } else {
+        // Use brands_public view (cast to any since view isn't in generated types)
+        const { data, error } = await (supabase as any)
+          .from('brands_public')
+          .select(`
+            *,
+            brand_categories (
+              category_id,
+              categories (
+                id,
+                slug,
+                name_en,
+                name_de
+              )
+            )
+          `)
+          .eq('slug', slug)
+          .maybeSingle();
+
+        if (error) throw error;
+        return data as BrandWithCategories | null;
+      }
     },
     enabled: !!slug,
   });
@@ -96,8 +146,11 @@ export function useFeaturedBrands() {
   return useQuery({
     queryKey: ['featured-brands'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('brands')
+      // Use public view for featured brands - filter by is_featured only
+      // (subscription_tier is not exposed in public view for security)
+      // Cast to any since view isn't in generated types
+      const { data, error } = await (supabase as any)
+        .from('brands_public')
         .select(`
           *,
           brand_categories (
@@ -111,8 +164,8 @@ export function useFeaturedBrands() {
           )
         `)
         .eq('is_active', true)
-        .or('is_featured.eq.true,subscription_tier.in.(premium,enterprise)')
-        .order('is_featured', { ascending: false })
+        .eq('is_featured', true)
+        .order('name', { ascending: true })
         .limit(6);
 
       if (error) throw error;
