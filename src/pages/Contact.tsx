@@ -33,8 +33,8 @@ const Contact = () => {
       <SEO 
         title={language === 'de' ? 'Kontakt' : 'Contact'}
         description={language === 'de' 
-          ? 'Kontaktieren Sie FromBayern. Wir freuen uns, von Ihnen zu hören.'
-          : 'Get in touch with FromBayern. We would love to hear from you.'
+          ? 'Kontaktieren Sie BayernOriginal. Wir freuen uns, von Ihnen zu hören.'
+          : 'Get in touch with BayernOriginal. We would love to hear from you.'
         }
         url="/contact"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
@@ -58,12 +58,12 @@ const Contact = () => {
               {c.cta.text}
             </p>
             <Button asChild size="lg" className="text-base px-8 py-6">
-              <a href="mailto:contact@frombayern.de">
+              <a href="mailto:contact@bayernoriginal.de">
                 {c.cta.button}
               </a>
             </Button>
             <p className="mt-6 text-sm text-muted-foreground">
-              contact@frombayern.de
+              contact@bayernoriginal.de
             </p>
           </div>
         </div>

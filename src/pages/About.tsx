@@ -8,15 +8,15 @@ const About = () => {
 
   const content = {
     en: {
-      title: 'About FromBayern',
+      title: 'About BayernOriginal',
       subtitle: 'Connecting you with the finest Bavarian makers',
       mission: {
         title: 'Our Mission',
-        text: 'FromBayern is a curated discovery platform dedicated to showcasing the best products made in Bavaria. We believe in the power of local craftsmanship, sustainable production, and authentic quality.',
+        text: 'BayernOriginal is a curated discovery platform dedicated to showcasing the best products made in Bavaria. We believe in the power of local craftsmanship, sustainable production, and authentic quality.',
       },
       story: {
         title: 'Our Story',
-        text: 'Born from a love for Bavarian culture and a desire to support local artisans, FromBayern bridges the gap between talented makers and conscious consumers. We carefully select each brand, ensuring they meet our standards for quality, authenticity, and sustainability.',
+        text: 'Born from a love for Bavarian culture and a desire to support local artisans, BayernOriginal bridges the gap between talented makers and conscious consumers. We carefully select each brand, ensuring they meet our standards for quality, authenticity, and sustainability.',
       },
       values: [
         {
@@ -37,15 +37,15 @@ const About = () => {
       ],
     },
     de: {
-      title: 'Über FromBayern',
+      title: 'Über BayernOriginal',
       subtitle: 'Wir verbinden Sie mit den besten bayerischen Herstellern',
       mission: {
         title: 'Unsere Mission',
-        text: 'FromBayern ist eine kuratierte Entdeckungsplattform, die sich der Präsentation der besten in Bayern hergestellten Produkte widmet. Wir glauben an die Kraft des lokalen Handwerks, der nachhaltigen Produktion und der authentischen Qualität.',
+        text: 'BayernOriginal ist eine kuratierte Entdeckungsplattform, die sich der Präsentation der besten in Bayern hergestellten Produkte widmet. Wir glauben an die Kraft des lokalen Handwerks, der nachhaltigen Produktion und der authentischen Qualität.',
       },
       story: {
         title: 'Unsere Geschichte',
-        text: 'Aus der Liebe zur bayerischen Kultur und dem Wunsch, lokale Handwerker zu unterstützen, überbrückt FromBayern die Lücke zwischen talentierten Herstellern und bewussten Verbrauchern. Wir wählen jede Marke sorgfältig aus und stellen sicher, dass sie unseren Standards für Qualität, Authentizität und Nachhaltigkeit entspricht.',
+        text: 'Aus der Liebe zur bayerischen Kultur und dem Wunsch, lokale Handwerker zu unterstützen, überbrückt BayernOriginal die Lücke zwischen talentierten Herstellern und bewussten Verbrauchern. Wir wählen jede Marke sorgfältig aus und stellen sicher, dass sie unseren Standards für Qualität, Authentizität und Nachhaltigkeit entspricht.',
       },
       values: [
         {
@@ -74,8 +74,8 @@ const About = () => {
       <SEO 
         title={language === 'de' ? 'Über uns' : 'About'}
         description={language === 'de' 
-          ? 'FromBayern verbindet Sie mit den besten bayerischen Herstellern. Lokales Handwerk, Qualität und Nachhaltigkeit.'
-          : 'FromBayern connects you with the finest Bavarian makers. Local craftsmanship, quality, and sustainability.'
+          ? 'BayernOriginal verbindet Sie mit den besten bayerischen Herstellern. Lokales Handwerk, Qualität und Nachhaltigkeit.'
+          : 'BayernOriginal connects you with the finest Bavarian makers. Local craftsmanship, quality, and sustainability.'
         }
         url="/about"
         locale={language === 'de' ? 'de_DE' : 'en_US'}

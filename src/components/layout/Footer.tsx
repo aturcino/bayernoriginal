@@ -32,7 +32,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link to="/" className="inline-block mb-4">
               <span className="font-display text-xl font-semibold tracking-tight text-background">
-                From<span className="text-primary-foreground opacity-80">Bayern</span>
+                Bayern<span className="text-primary-foreground opacity-80">Original</span>
               </span>
             </Link>
             <p className="text-background/70 text-sm mb-6 max-w-sm">
@@ -127,7 +127,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-background/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-background/60">
-          <p>© 2026 FromBayern. {t('footer.rights')}.</p>
+          <p>© 2026 BayernOriginal. {t('footer.rights')}.</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-background transition-colors">
               {t('footer.privacy')}

@@ -10,7 +10,7 @@ interface SEOProps {
   noIndex?: boolean;
 }
 
-const SITE_NAME = 'FromBayern';
+const SITE_NAME = 'BayernOriginal';
 const DEFAULT_DESCRIPTION = 'Discover authentic, locally crafted products from the heart of Bavaria. Quality, tradition, and modern design—all in one place.';
 const DEFAULT_DESCRIPTION_DE = 'Entdecken Sie authentische, lokal gefertigte Waren aus dem Herzen Bayerns. Qualität, Tradition und modernes Design—alles an einem Ort.';
 const BASE_URL = 'https://frombayern.lovable.app';

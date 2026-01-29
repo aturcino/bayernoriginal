@@ -11,7 +11,7 @@ const ForBrands = () => {
     en: {
       title: 'List Your Brand',
       subtitle: 'Join Bavaria\'s premier discovery platform for artisanal products',
-      intro: 'FromBayern connects Bavarian makers with conscious consumers looking for authentic, locally-made products. We\'re always looking for exceptional brands to feature.',
+      intro: 'BayernOriginal connects Bavarian makers with conscious consumers looking for authentic, locally-made products. We\'re always looking for exceptional brands to feature.',
       benefits: [
         {
           icon: Eye,
@@ -38,7 +38,7 @@ const ForBrands = () => {
     de: {
       title: 'Ihre Marke listen',
       subtitle: 'Treten Sie Bayerns führender Entdeckungsplattform für handwerkliche Produkte bei',
-      intro: 'FromBayern verbindet bayerische Hersteller mit bewussten Verbrauchern, die nach authentischen, lokal hergestellten Produkten suchen. Wir suchen immer nach außergewöhnlichen Marken.',
+      intro: 'BayernOriginal verbindet bayerische Hersteller mit bewussten Verbrauchern, die nach authentischen, lokal hergestellten Produkten suchen. Wir suchen immer nach außergewöhnlichen Marken.',
       benefits: [
         {
           icon: Eye,
@@ -119,12 +119,12 @@ const ForBrands = () => {
               {c.cta.text}
             </p>
             <Button asChild size="lg" className="text-base px-8 py-6">
-              <a href="mailto:contact@frombayern.de">
+              <a href="mailto:contact@bayernoriginal.de">
                 {c.cta.button}
               </a>
             </Button>
             <p className="mt-6 text-sm text-muted-foreground">
-              contact@frombayern.de
+              contact@bayernoriginal.de
             </p>
           </div>
         </div>

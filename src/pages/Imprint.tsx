@@ -35,7 +35,7 @@ const Imprint = () => {
                 {language === 'de' ? 'Angaben gemäß § 5 TMG' : 'Information according to § 5 TMG'}
               </h2>
               <address className="not-italic text-muted-foreground space-y-1">
-                <p className="font-medium text-foreground">FromBayern GmbH</p>
+                <p className="font-medium text-foreground">BayernOriginal GmbH</p>
                 <p>Musterstraße 123</p>
                 <p>80331 München</p>
                 <p>{language === 'de' ? 'Deutschland' : 'Germany'}</p>
@@ -49,7 +49,7 @@ const Imprint = () => {
               </h2>
               <div className="text-muted-foreground space-y-1">
                 <p>{language === 'de' ? 'Telefon' : 'Phone'}: +49 (0) 89 123456789</p>
-                <p>E-Mail: info@frombayern.com</p>
+                <p>E-Mail: info@bayernoriginal.de</p>
               </div>
             </section>
 
