@@ -24,14 +24,14 @@ const Imprint = () => {
             </p>
           </div>
 
-          <h1 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+          <h1 className="font-display text-xl md:text-2xl font-semibold mb-6">
             {language === 'de' ? 'Impressum' : 'Imprint'}
           </h1>
 
-          <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
+          <div className="max-w-none space-y-6 text-sm">
             {/* Company Information */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Angaben gemäß § 5 TMG' : 'Information according to § 5 TMG'}
               </h2>
               <address className="not-italic text-muted-foreground space-y-1">
@@ -44,7 +44,7 @@ const Imprint = () => {
 
             {/* Contact */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Kontakt' : 'Contact'}
               </h2>
               <div className="text-muted-foreground space-y-1">
@@ -55,7 +55,7 @@ const Imprint = () => {
 
             {/* Represented by */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Vertreten durch' : 'Represented by'}
               </h2>
               <p className="text-muted-foreground">
@@ -65,7 +65,7 @@ const Imprint = () => {
 
             {/* Registration */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Registereintrag' : 'Register Entry'}
               </h2>
               <div className="text-muted-foreground space-y-1">
@@ -77,7 +77,7 @@ const Imprint = () => {
 
             {/* VAT ID */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Umsatzsteuer-ID' : 'VAT ID'}
               </h2>
               <p className="text-muted-foreground">
@@ -90,7 +90,7 @@ const Imprint = () => {
 
             {/* Responsible for Content */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV' : 'Responsible for Content'}
               </h2>
               <div className="text-muted-foreground space-y-1">
@@ -102,7 +102,7 @@ const Imprint = () => {
 
             {/* Dispute Resolution */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Streitschlichtung' : 'Dispute Resolution'}
               </h2>
               <p className="text-muted-foreground">
@@ -129,7 +129,7 @@ const Imprint = () => {
 
             {/* Liability Disclaimer */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Haftung für Inhalte' : 'Liability for Content'}
               </h2>
               <p className="text-muted-foreground">
@@ -141,7 +141,7 @@ const Imprint = () => {
 
             {/* Liability for Links */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Haftung für Links' : 'Liability for Links'}
               </h2>
               <p className="text-muted-foreground">
@@ -153,7 +153,7 @@ const Imprint = () => {
 
             {/* Copyright */}
             <section>
-              <h2 className="font-display text-xl font-semibold mb-4">
+              <h2 className="font-display text-base font-semibold mb-2">
                 {language === 'de' ? 'Urheberrecht' : 'Copyright'}
               </h2>
               <p className="text-muted-foreground">
