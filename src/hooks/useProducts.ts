@@ -102,6 +102,13 @@ export function useProducts(options?: UseProductsOptions) {
         );
       }
 
+      // Sort featured products first, then by created_at
+      products.sort((a, b) => {
+        if (a.is_featured && !b.is_featured) return -1;
+        if (!a.is_featured && b.is_featured) return 1;
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      });
+
       return products;
     },
   });
