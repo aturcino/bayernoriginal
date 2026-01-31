@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, X, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { ProductCard } from '@/components/products/ProductCard';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useProducts } from '@/hooks/useProducts';
@@ -302,6 +303,8 @@ const Products = () => {
             </Button>
           </div>
         )}
+
+        <ScrollToTopButton />
       </div>
     </Layout>
   );
