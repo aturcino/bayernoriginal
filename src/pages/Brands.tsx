@@ -27,7 +27,7 @@ const Brands = () => {
   const filteredBrands = useMemo(() => {
     if (!brands) return [];
     
-    return brands.filter(brand => {
+    const filtered = brands.filter(brand => {
       const description = language === 'de' ? brand.description_de : brand.description_en;
       
       const matchesSearch = searchQuery === '' || 
@@ -39,6 +39,27 @@ const Brands = () => {
       const matchesRegion = activeRegion === '' || brand.region === activeRegion;
 
       return matchesSearch && matchesCategory && matchesRegion;
+    });
+
+    // Sort: brands with real logos first, then those with placeholder or no logo
+    const hasRealLogo = (logoUrl: string | null) => {
+      if (!logoUrl) return false;
+      return !logoUrl.includes('bo-placeholder');
+    };
+
+    return filtered.sort((a, b) => {
+      const aHasLogo = hasRealLogo(a.logo_url);
+      const bHasLogo = hasRealLogo(b.logo_url);
+      
+      if (aHasLogo && !bHasLogo) return -1;
+      if (!aHasLogo && bHasLogo) return 1;
+      
+      // Secondary sort: featured brands first
+      if (a.is_featured && !b.is_featured) return -1;
+      if (!a.is_featured && b.is_featured) return 1;
+      
+      // Tertiary sort: alphabetical
+      return a.name.localeCompare(b.name);
     });
   }, [brands, searchQuery, activeCategory, activeRegion, language]);
 
