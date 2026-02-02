@@ -13,10 +13,9 @@ const BrandDetail = () => {
   const { language, t } = useLanguage();
   
   const { data: brand, isLoading: brandLoading } = useBrand(id || '');
-  const { data: allProducts, isLoading: productsLoading } = useProducts();
+  const { data: brandProducts, isLoading: productsLoading } = useProducts({ brandSlug: id });
   
   const isLoading = brandLoading || productsLoading;
-  const brandProducts = allProducts?.filter(p => p.brands?.slug === id) || [];
 
   if (isLoading) {
     return (
