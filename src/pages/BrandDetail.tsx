@@ -155,10 +155,10 @@ const BrandDetail = () => {
         {/* Products */}
         <div>
           <h2 className="font-display text-2xl font-semibold mb-6">
-            {t('common.products')} ({brandProducts.length})
+            {t('common.products')} ({brandProducts?.length || 0})
           </h2>
 
-          {brandProducts.length > 0 ? (
+          {brandProducts && brandProducts.length > 0 ? (
             <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
               {brandProducts.map((product, index) => (
                 <div 
