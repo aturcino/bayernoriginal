@@ -15,6 +15,8 @@ export function HeroSection() {
           src={heroImage}
           alt="Bavarian artisanal products"
           className="w-full h-full object-cover"
+          fetchPriority="high"
+          loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/40" />
       </div>
