@@ -13,6 +13,8 @@ import About from "./pages/About";
 import ForBrands from "./pages/ForBrands";
 import Contact from "./pages/Contact";
 import ComingSoon from "./pages/ComingSoon";
+import Journal from "./pages/Journal";
+import JournalArticle from "./pages/JournalArticle";
 import Imprint from "./pages/Imprint";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
@@ -49,7 +51,8 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/blog" element={<ComingSoon titleKey="journal" />} />
+            <Route path="/blog" element={<Journal />} />
+            <Route path="/blog/:slug" element={<JournalArticle />} />
             <Route path="/privacy" element={<ComingSoon titleKey="privacy" />} />
             <Route path="/terms" element={<ComingSoon titleKey="terms" />} />
             <Route path="/imprint" element={<Imprint />} />
