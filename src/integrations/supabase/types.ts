@@ -266,6 +266,107 @@ export type Database = {
           },
         ]
       }
+      journal_articles: {
+        Row: {
+          author: string | null
+          category_id: string | null
+          content_de: string
+          content_en: string
+          created_at: string
+          excerpt_de: string | null
+          excerpt_en: string | null
+          id: string
+          image_url: string | null
+          is_published: boolean | null
+          published_at: string | null
+          slug: string
+          title_de: string
+          title_en: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string | null
+          category_id?: string | null
+          content_de: string
+          content_en: string
+          created_at?: string
+          excerpt_de?: string | null
+          excerpt_en?: string | null
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          published_at?: string | null
+          slug: string
+          title_de: string
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string | null
+          category_id?: string | null
+          content_de?: string
+          content_en?: string
+          created_at?: string
+          excerpt_de?: string | null
+          excerpt_en?: string | null
+          id?: string
+          image_url?: string | null
+          is_published?: boolean | null
+          published_at?: string | null
+          slug?: string
+          title_de?: string
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_articles_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "journal_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_categories: {
+        Row: {
+          created_at: string
+          description_de: string | null
+          description_en: string | null
+          icon: string | null
+          id: string
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description_de?: string | null
+          description_en?: string | null
+          icon?: string | null
+          id?: string
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description_de?: string | null
+          description_en?: string | null
+          icon?: string | null
+          id?: string
+          name_de?: string
+          name_en?: string
+          slug?: string
+          sort_order?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           affiliate_url: string | null

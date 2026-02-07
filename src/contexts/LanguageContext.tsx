@@ -101,6 +101,16 @@ const translations: Translations = {
   'admin.products': { en: 'Manage Products', de: 'Produkte verwalten' },
   'admin.analytics': { en: 'Analytics', de: 'Analysen' },
   'admin.featured': { en: 'Featured Placements', de: 'Hervorgehobene Platzierungen' },
+
+  // Journal
+  'nav.journal': { en: 'Journal', de: 'Journal' },
+  'journal.title': { en: 'Journal', de: 'Journal' },
+  'journal.all': { en: 'All', de: 'Alle' },
+  'journal.readMore': { en: 'Read', de: 'Lesen' },
+  'journal.backToJournal': { en: 'Back to Journal', de: 'Zurück zum Journal' },
+  'journal.discoverMore': { en: 'Discover more articles', de: 'Weitere Artikel entdecken' },
+  'journal.noArticles': { en: 'No articles in this category yet.', de: 'Noch keine Artikel in dieser Kategorie.' },
+  'journal.notFound': { en: 'Article Not Found', de: 'Artikel nicht gefunden' },
 };
 
 interface LanguageContextType {
