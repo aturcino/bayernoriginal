@@ -51,7 +51,7 @@ const Products = () => {
       
       const matchesCategory = activeCategory === '' || product.categories?.slug === activeCategory;
       const matchesRegion = activeRegion === '' || product.region === activeRegion;
-      const matchesBrand = activeBrand === '' || product.brands?.slug === activeBrand;
+      const matchesBrand = activeBrand === '' || product.brands_public?.slug === activeBrand;
 
       return matchesSearch && matchesCategory && matchesRegion && matchesBrand;
     });

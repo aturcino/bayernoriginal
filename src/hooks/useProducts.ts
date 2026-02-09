@@ -22,11 +22,13 @@ export interface Product {
 }
 
 export interface ProductWithRelations extends Product {
-  brands: {
+  brands_public: {
     id: string;
     slug: string;
     name: string;
     logo_url: string | null;
+    description_en?: string | null;
+    description_de?: string | null;
   } | null;
   categories: {
     id: string;
@@ -52,7 +54,7 @@ export function useProducts(options?: UseProductsOptions) {
         .from('products')
         .select(`
           *,
-          brands (
+          brands_public (
             id,
             slug,
             name,
@@ -88,7 +90,7 @@ export function useProducts(options?: UseProductsOptions) {
 
       // Filter by brand slug if provided
       if (options?.brandSlug) {
-        products = products.filter(p => p.brands?.slug === options.brandSlug);
+        products = products.filter(p => p.brands_public?.slug === options.brandSlug);
       }
 
       // Filter by search if provided
@@ -122,7 +124,7 @@ export function useProduct(slug: string) {
         .from('products')
         .select(`
           *,
-          brands (
+          brands_public (
             id,
             slug,
             name,

@@ -8,7 +8,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { language } = useLanguage();
-  const brand = product.brands;
+  const brand = product.brands_public;
   
   const name = language === 'de' ? product.name_de : product.name_en;
   const description = language === 'de' ? product.description_de : product.description_en;

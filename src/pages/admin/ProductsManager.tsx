@@ -42,7 +42,7 @@ export default function ProductsManager() {
 
   const filteredProducts = products?.filter(product =>
     (language === 'en' ? product.name_en : product.name_de).toLowerCase().includes(search.toLowerCase()) ||
-    product.brands?.name.toLowerCase().includes(search.toLowerCase())
+    product.brands_public?.name.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleEdit = (product: Product) => {
@@ -141,7 +141,7 @@ export default function ProductsManager() {
                           )}
                         </div>
                         <p className="text-sm text-muted-foreground">
-                          {product.brands?.name} • €{product.price.toFixed(2)}
+                          {product.brands_public?.name} • €{product.price.toFixed(2)}
                         </p>
                         <div className="flex items-center gap-2 mt-1">
                           {product.categories && (
