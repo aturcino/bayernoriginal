@@ -21,7 +21,6 @@ export function ProductCard({ product }: ProductCardProps) {
       {isExternal ? (
         <a 
           href={productLink}
-          target="_blank"
           rel="noopener noreferrer"
           className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4"
         >
@@ -72,7 +71,6 @@ export function ProductCard({ product }: ProductCardProps) {
           {isExternal ? (
             <a 
               href={productLink} 
-              target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-primary transition-colors"
             >
