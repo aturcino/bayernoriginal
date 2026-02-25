@@ -98,7 +98,7 @@ export function Header() {
             isMenuOpen ? 'max-h-[500px]' : 'max-h-0 border-t-0'
           )}
         >
-          <nav className="flex flex-col py-4 gap-1">
+          <nav className="flex flex-col py-4 gap-3">
             {navLinks.map((link) => (
               <div key={link.href}>
                 {link.hasSubmenu ? (
