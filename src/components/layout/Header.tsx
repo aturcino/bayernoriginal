@@ -21,6 +21,7 @@ export function Header() {
   const navLinks = [
     { href: '/products', label: t('nav.products'), hasSubmenu: true },
     { href: '/brands', label: t('nav.brands'), hasSubmenu: false },
+    { href: '/blog', label: 'Journal', hasSubmenu: false },
   ];
 
   return (
