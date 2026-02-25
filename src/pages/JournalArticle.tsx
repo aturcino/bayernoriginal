@@ -137,12 +137,36 @@ const JournalArticle = () => {
         )}
 
         {/* Article Content */}
-        <div className="max-w-3xl mx-auto prose prose-lg dark:prose-invert">
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className="text-foreground/90 leading-relaxed mb-6">
-              {paragraph}
-            </p>
-          ))}
+        <div className="max-w-3xl mx-auto">
+          {paragraphs.map((paragraph, index) => {
+            const trimmed = paragraph.trim();
+            
+            // Detect section headers (ALL CAPS lines)
+            if (/^[A-ZÄÖÜ0-9\s&/''.–-]+$/.test(trimmed) && trimmed.length > 3 && trimmed.length < 80) {
+              return (
+                <h2 key={index} className="font-display text-xl md:text-2xl font-semibold mt-12 mb-6 text-foreground tracking-wide">
+                  {trimmed}
+                </h2>
+              );
+            }
+
+            // Detect venue entries (Name — Address pattern)
+            const venueMatch = trimmed.match(/^(.+?)\s—\s(.+)$/);
+            if (venueMatch) {
+              return (
+                <p key={index} className="text-foreground/90 leading-relaxed mb-4 pl-4 border-l-2 border-primary/20">
+                  <span className="font-semibold text-foreground">{venueMatch[1]}</span>
+                  <span className="text-muted-foreground"> — {venueMatch[2]}</span>
+                </p>
+              );
+            }
+
+            return (
+              <p key={index} className="text-foreground/90 leading-relaxed mb-6 text-lg">
+                {trimmed}
+              </p>
+            );
+          })}
         </div>
 
         {/* Footer */}
