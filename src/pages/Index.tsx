@@ -4,6 +4,7 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { ValueProps } from '@/components/home/ValueProps';
 import { CategoriesSection } from '@/components/home/CategoriesSection';
 import { FeaturedProducts } from '@/components/home/FeaturedProducts';
+import { JournalCarousel } from '@/components/home/JournalCarousel';
 import { FeaturedBrands } from '@/components/home/FeaturedBrands';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -24,6 +25,7 @@ const Index = () => {
       <HeroSection />
       <CategoriesSection />
       <FeaturedProducts />
+      <JournalCarousel />
       <FeaturedBrands />
       <ValueProps />
     </Layout>
