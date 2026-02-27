@@ -13,6 +13,7 @@ import starnbergersee from '@/assets/destinations/starnbergersee.jpg';
 import wuerzburg from '@/assets/destinations/wuerzburg.jpg';
 import volkach from '@/assets/destinations/volkach.jpg';
 import bavarianForest from '@/assets/destinations/bavarian-forest.jpg';
+import zwiesel from '@/assets/destinations/zwiesel.jpg';
 
 export const destinationImages: Record<string, string> = {
   munich,
@@ -30,7 +31,7 @@ export const destinationImages: Record<string, string> = {
   wuerzburg,
   volkach,
   bodenmais: bavarianForest,
-  zwiesel: bavarianForest,
+  zwiesel,
 };
 
 export function getDestinationImage(slug: string): string | undefined {
