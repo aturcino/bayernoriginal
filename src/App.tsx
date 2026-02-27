@@ -29,7 +29,9 @@ const AdminBrands = lazy(() => import("./pages/admin/BrandsManager"));
 const AdminProducts = lazy(() => import("./pages/admin/ProductsManager"));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 1 } },
+});
 
 const AdminLoader = () => (
   <div className="min-h-screen flex items-center justify-center">
