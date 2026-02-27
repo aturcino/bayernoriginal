@@ -1,10 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestinationCategories, useDestinations } from '@/hooks/useDestinations';
+import { getDestinationImage } from '@/data/destinationImages';
+import { DestinationMap } from '@/components/destinations/DestinationMap';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
-import { Loader2, Mountain, Castle, Waves, Wine, TreePine, Building2, MapPin, ArrowRight } from 'lucide-react';
+import { Loader2, Mountain, Castle, Waves, Wine, TreePine, Building2, MapPin, ArrowRight, Map } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const iconMap: Record<string, React.ElementType> = {
   Mountain, Castle, Waves, Wine, TreePine, Building2,
@@ -14,6 +18,7 @@ const Destinations = () => {
   const { language } = useLanguage();
   const { data: categories, isLoading: catLoading } = useDestinationCategories();
   const { data: destinations, isLoading: destLoading } = useDestinations();
+  const [showMap, setShowMap] = useState(false);
 
   const isLoading = catLoading || destLoading;
 
@@ -52,13 +57,36 @@ const Destinations = () => {
           <h1 className="mb-4">
             {language === 'de' ? 'Reiseziele' : 'Destinations'}
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
             {language === 'de'
               ? 'Von den Gipfeln der Alpen bis zu den Weinbergen Frankens — entdecken Sie Bayerns vielfältigste Orte.'
               : 'From Alpine peaks to Franconian vineyards — discover Bavaria\'s most diverse and captivating places.'}
           </p>
+          <Button
+            variant={showMap ? 'default' : 'outline'}
+            onClick={() => setShowMap(!showMap)}
+            className="gap-2"
+          >
+            <Map className="h-4 w-4" />
+            {showMap
+              ? (language === 'de' ? 'Karte ausblenden' : 'Hide Map')
+              : (language === 'de' ? 'Karte anzeigen' : 'Show Map')
+            }
+          </Button>
         </div>
       </section>
+
+      {/* Interactive Map */}
+      {showMap && destinations && (
+        <section className="py-6">
+          <div className="container-wide">
+            <DestinationMap
+              destinations={destinations as any}
+              language={language}
+            />
+          </div>
+        </section>
+      )}
 
       {/* Category Sections */}
       {categories?.map((category, index) => {
@@ -96,6 +124,8 @@ const Destinations = () => {
                 {categoryDestinations.slice(0, 6).map((dest) => {
                   const destName = language === 'de' ? dest.name_de : dest.name_en;
                   const teaser = language === 'de' ? dest.teaser_de : dest.teaser_en;
+                  const localImage = getDestinationImage(dest.slug);
+                  const imgSrc = dest.image_url || localImage;
 
                   return (
                     <Link
@@ -105,9 +135,9 @@ const Destinations = () => {
                     >
                       {/* Image */}
                       <div className="aspect-[16/10] overflow-hidden bg-muted relative">
-                        {dest.image_url ? (
+                        {imgSrc ? (
                           <img
-                            src={dest.image_url}
+                            src={imgSrc}
                             alt={destName}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
@@ -153,7 +183,7 @@ const Destinations = () => {
               {categoryDestinations.length > 6 && (
                 <div className="mt-6 text-center">
                   <Link
-                    to={`/destinations/${category.slug}`}
+                    to={`/destinations/category/${category.slug}`}
                     className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
                   >
                     {language === 'de' ? `Alle ${name} ansehen` : `View all ${name}`}

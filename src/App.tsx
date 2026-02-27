@@ -18,6 +18,7 @@ import JournalArticle from "./pages/JournalArticle";
 import Imprint from "./pages/Imprint";
 import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
+import DestinationCategory from "./pages/DestinationCategory";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -61,6 +62,7 @@ const App = () => (
             <Route path="/terms" element={<ComingSoon titleKey="terms" />} />
             <Route path="/imprint" element={<Imprint />} />
             <Route path="/destinations" element={<Destinations />} />
+            <Route path="/destinations/category/:categorySlug" element={<DestinationCategory />} />
             <Route path="/destinations/:slug" element={<DestinationDetail />} />
             <Route path="/login" element={<Login />} />
             

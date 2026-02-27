@@ -10,8 +10,8 @@ export function Footer() {
   const discoverLinks = [
     { href: '/products', label: t('nav.products') },
     { href: '/brands', label: t('nav.brands') },
+    { href: '/destinations', label: t('nav.destinations') },
     { href: '/products?category=food', label: t('categories.food') },
-    { href: '/products?category=home', label: t('categories.home') },
   ];
 
   const brandLinks = [
