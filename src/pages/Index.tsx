@@ -2,8 +2,8 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { HeroSection } from '@/components/home/HeroSection';
 import { ValueProps } from '@/components/home/ValueProps';
-import { CategoriesSection } from '@/components/home/CategoriesSection';
 import { FeaturedProducts } from '@/components/home/FeaturedProducts';
+import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
 import { JournalCarousel } from '@/components/home/JournalCarousel';
 import { FeaturedBrands } from '@/components/home/FeaturedBrands';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -23,8 +23,8 @@ const Index = () => {
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
       <HeroSection />
-      <CategoriesSection />
       <FeaturedProducts />
+      <DestinationsShowcase />
       <JournalCarousel />
       <FeaturedBrands />
       <ValueProps />
