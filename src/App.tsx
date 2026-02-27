@@ -13,6 +13,7 @@ import About from "./pages/About";
 import ForBrands from "./pages/ForBrands";
 import Contact from "./pages/Contact";
 import ComingSoon from "./pages/ComingSoon";
+import Terms from "./pages/Terms";
 import Journal from "./pages/Journal";
 import JournalArticle from "./pages/JournalArticle";
 import Imprint from "./pages/Imprint";
@@ -59,7 +60,7 @@ const App = () => (
             <Route path="/blog" element={<Journal />} />
             <Route path="/blog/:slug" element={<JournalArticle />} />
             <Route path="/privacy" element={<ComingSoon titleKey="privacy" />} />
-            <Route path="/terms" element={<ComingSoon titleKey="terms" />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="/imprint" element={<Imprint />} />
             <Route path="/destinations" element={<Destinations />} />
             <Route path="/destinations/category/:categorySlug" element={<DestinationCategory />} />
