@@ -130,7 +130,7 @@ export function DestinationsShowcase() {
             return (
               <Link
                 key={tile.slug}
-                to={`/destinations/${tile.slug}`}
+                to={`/destinations#${tile.slug}`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-xl animate-fade-in-up block"
                 style={{ animationDelay: `${index * 0.08}s` }}
               >

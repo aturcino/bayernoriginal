@@ -101,6 +101,7 @@ const Destinations = () => {
         return (
           <section
             key={category.id}
+            id={category.slug}
             className={`py-12 md:py-16 ${isAlt ? 'section-alt' : ''}`}
           >
             <div className="container-wide">
