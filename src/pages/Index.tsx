@@ -16,8 +16,8 @@ const Index = () => {
       <SEO 
         title={language === 'de' ? 'Startseite' : 'Home'}
         description={language === 'de' 
-          ? 'Entdecken Sie authentische, lokal gefertigte Produkte aus dem Herzen Bayerns. Qualität, Tradition und modernes Design.'
-          : 'Discover authentic, locally crafted products from the heart of Bavaria. Quality, tradition, and modern design.'
+          ? 'Entdecken Sie Bayerns schönste Reiseziele, authentische Produkte und lokale Marken. Alpenstädte, Seen, historische Städte und fränkische Weinorte erleben.'
+          : 'Explore Bavaria\'s top travel destinations, authentic local products, and curated brands. Discover Alpine towns, lakes, historic cities, and Franconian wine regions.'
         }
         url="/"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
