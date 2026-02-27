@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestinationCategories, useDestinations } from '@/hooks/useDestinations';
 import { getDestinationImage } from '@/data/destinationImages';
@@ -21,6 +22,60 @@ const Destinations = () => {
   const [showMap, setShowMap] = useState(false);
 
   const isLoading = catLoading || destLoading;
+
+  const structuredData = useMemo(() => {
+    if (!categories || !destinations) return null;
+    const BASE_URL = 'https://bayernoriginal.de';
+    return {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": `${BASE_URL}/destinations/#webpage`,
+          "url": `${BASE_URL}/destinations`,
+          "name": language === 'de' ? 'Reiseziele in Bayern — BayernOriginal' : 'Destinations in Bavaria — BayernOriginal',
+          "description": language === 'de'
+            ? 'Entdecken Sie die schönsten Städte und Orte Bayerns — von Alpenstädten über historische Städte bis hin zu malerischen Seen.'
+            : "Discover Bavaria's most beautiful cities and towns — from Alpine villages to historic cities and scenic lakeside destinations.",
+          "isPartOf": { "@id": `${BASE_URL}/#website` },
+          "about": { "@id": `${BASE_URL}/#destination` },
+          "inLanguage": ["en", "de"],
+          "hasPart": categories.map((cat) => ({
+            "@id": `${BASE_URL}/destinations/#${cat.slug}`
+          }))
+        },
+        ...categories.map((cat) => {
+          const catDests = destinations.filter((d) => d.category_id === cat.id);
+          const name = language === 'de' ? cat.name_de : cat.name_en;
+          const desc = language === 'de' ? cat.description_de : cat.description_en;
+          return {
+            "@type": "TouristDestination",
+            "@id": `${BASE_URL}/destinations/#${cat.slug}`,
+            "name": name,
+            "description": desc || name,
+            "url": `${BASE_URL}/destinations#${cat.slug}`,
+            "containedInPlace": {
+              "@type": "AdministrativeArea",
+              "name": "Bavaria, Germany"
+            },
+            "includesAttraction": catDests.slice(0, 6).map((d) => ({
+              "@type": "TouristAttraction",
+              "name": language === 'de' ? d.name_de : d.name_en,
+              "description": (language === 'de' ? d.teaser_de : d.teaser_en) || undefined,
+              "url": `${BASE_URL}/destinations/${d.slug}`,
+              ...(d.latitude && d.longitude ? {
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": d.latitude,
+                  "longitude": d.longitude
+                }
+              } : {})
+            }))
+          };
+        })
+      ]
+    };
+  }, [categories, destinations, language]);
 
   if (isLoading) {
     return (
@@ -47,6 +102,13 @@ const Destinations = () => {
         url="/destinations"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
+      {structuredData && (
+        <Helmet>
+          <script type="application/ld+json">
+            {JSON.stringify(structuredData)}
+          </script>
+        </Helmet>
+      )}
 
       {/* Hero */}
       <section className="relative bg-gradient-to-b from-primary/5 to-background py-16 md:py-24">
