@@ -1,0 +1,174 @@
+import { Link } from 'react-router-dom';
+import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useDestinationCategories, useDestinations } from '@/hooks/useDestinations';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
+import { Loader2, Mountain, Castle, Waves, Wine, TreePine, Building2, MapPin, ArrowRight } from 'lucide-react';
+
+const iconMap: Record<string, React.ElementType> = {
+  Mountain, Castle, Waves, Wine, TreePine, Building2,
+};
+
+const Destinations = () => {
+  const { language } = useLanguage();
+  const { data: categories, isLoading: catLoading } = useDestinationCategories();
+  const { data: destinations, isLoading: destLoading } = useDestinations();
+
+  const isLoading = catLoading || destLoading;
+
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="min-h-[60vh] flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </Layout>
+    );
+  }
+
+  const getDestinationsByCategory = (categoryId: string) =>
+    destinations?.filter((d) => d.category_id === categoryId) || [];
+
+  return (
+    <Layout>
+      <SEO
+        title={language === 'de' ? 'Reiseziele in Bayern' : 'Destinations in Bavaria'}
+        description={
+          language === 'de'
+            ? 'Entdecken Sie die schönsten Städte und Orte Bayerns — von Alpenstädten über historische Städte bis hin zu malerischen Seen.'
+            : 'Discover Bavaria\'s most beautiful cities and towns — from Alpine villages to historic cities and scenic lakeside destinations.'
+        }
+        url="/destinations"
+        locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
+
+      {/* Hero */}
+      <section className="relative bg-gradient-to-b from-primary/5 to-background py-16 md:py-24">
+        <div className="container-wide text-center">
+          <p className="text-sm font-medium text-primary uppercase tracking-widest mb-3">
+            {language === 'de' ? 'Bayern Entdecken' : 'Explore Bavaria'}
+          </p>
+          <h1 className="mb-4">
+            {language === 'de' ? 'Reiseziele' : 'Destinations'}
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            {language === 'de'
+              ? 'Von den Gipfeln der Alpen bis zu den Weinbergen Frankens — entdecken Sie Bayerns vielfältigste Orte.'
+              : 'From Alpine peaks to Franconian vineyards — discover Bavaria\'s most diverse and captivating places.'}
+          </p>
+        </div>
+      </section>
+
+      {/* Category Sections */}
+      {categories?.map((category, index) => {
+        const categoryDestinations = getDestinationsByCategory(category.id);
+        if (categoryDestinations.length === 0) return null;
+
+        const IconComp = iconMap[category.icon || ''] || MapPin;
+        const isAlt = index % 2 === 1;
+        const name = language === 'de' ? category.name_de : category.name_en;
+        const description = language === 'de' ? category.description_de : category.description_en;
+
+        return (
+          <section
+            key={category.id}
+            className={`py-12 md:py-16 ${isAlt ? 'section-alt' : ''}`}
+          >
+            <div className="container-wide">
+              {/* Section Header */}
+              <div className="flex items-start gap-3 mb-3">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary mt-0.5">
+                  <IconComp className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-xl md:text-2xl">{name}</h2>
+                </div>
+              </div>
+              {description && (
+                <p className="text-muted-foreground mb-8 max-w-3xl ml-12">
+                  {description}
+                </p>
+              )}
+
+              {/* Destination Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {categoryDestinations.slice(0, 6).map((dest) => {
+                  const destName = language === 'de' ? dest.name_de : dest.name_en;
+                  const teaser = language === 'de' ? dest.teaser_de : dest.teaser_en;
+
+                  return (
+                    <Link
+                      key={dest.id}
+                      to={`/destinations/${dest.slug}`}
+                      className="group rounded-lg border bg-card overflow-hidden card-hover"
+                    >
+                      {/* Image */}
+                      <div className="aspect-[16/10] overflow-hidden bg-muted relative">
+                        {dest.image_url ? (
+                          <img
+                            src={dest.image_url}
+                            alt={destName}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+                            <IconComp className="h-12 w-12 text-primary/30" />
+                          </div>
+                        )}
+                        {dest.is_featured && (
+                          <span className="absolute top-3 left-3 px-2 py-0.5 text-xs font-medium bg-primary text-primary-foreground rounded-full">
+                            {language === 'de' ? 'Empfohlen' : 'Featured'}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Content */}
+                      <div className="p-4">
+                        <div className="flex items-center justify-between mb-1">
+                          <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                            {destName}
+                          </h3>
+                          <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                        </div>
+                        {dest.region && (
+                          <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
+                            <MapPin className="h-3 w-3" />
+                            {dest.region}
+                          </p>
+                        )}
+                        {teaser && (
+                          <p className="text-sm text-muted-foreground line-clamp-2">
+                            {teaser}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* View All Link */}
+              {categoryDestinations.length > 6 && (
+                <div className="mt-6 text-center">
+                  <Link
+                    to={`/destinations/${category.slug}`}
+                    className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1"
+                  >
+                    {language === 'de' ? `Alle ${name} ansehen` : `View all ${name}`}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
+
+      <ScrollToTopButton />
+    </Layout>
+  );
+};
+
+export default Destinations;
