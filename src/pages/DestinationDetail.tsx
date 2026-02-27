@@ -1,9 +1,20 @@
 import { useParams, Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestination, useDestinations } from '@/hooks/useDestinations';
+import { getDestinationImage } from '@/data/destinationImages';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
+
+import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({ iconRetinaUrl: markerIcon2x, iconUrl: markerIcon, shadowUrl: markerShadow });
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -67,16 +78,15 @@ const DestinationDetail = () => {
       />
 
       {/* Hero Image */}
-      {destination.image_url && (
-        <div className="relative h-[40vh] md:h-[50vh] overflow-hidden bg-muted">
-          <img
-            src={destination.image_url}
-            alt={name}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
-        </div>
-      )}
+      {(() => {
+        const heroImg = destination.image_url || getDestinationImage(destination.slug);
+        return heroImg ? (
+          <div className="relative h-[40vh] md:h-[50vh] overflow-hidden bg-muted">
+            <img src={heroImg} alt={name} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
+          </div>
+        ) : null;
+      })()}
 
       <div className="container-wide py-8 md:py-12">
         {/* Breadcrumbs */}
@@ -98,7 +108,7 @@ const DestinationDetail = () => {
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to={`/destinations?category=${destination.destination_categories?.slug}`}>
+                    <Link to={`/destinations/category/${destination.destination_categories?.slug}`}>
                       {categoryName}
                     </Link>
                   </BreadcrumbLink>
@@ -161,21 +171,13 @@ const DestinationDetail = () => {
               </div>
             )}
 
-            {/* Map placeholder */}
+            {/* Mini Map */}
             {destination.latitude && destination.longitude && (
               <div className="rounded-lg border bg-card p-5">
                 <h3 className="text-lg mb-3">
                   {language === 'de' ? 'Lage' : 'Location'}
                 </h3>
-                <div className="aspect-square rounded-md overflow-hidden bg-muted flex items-center justify-center">
-                  <p className="text-xs text-muted-foreground text-center px-4">
-                    {language === 'de' ? 'Interaktive Karte kommt bald' : 'Interactive map coming soon'}
-                    <br />
-                    <span className="text-[10px]">
-                      {destination.latitude.toFixed(4)}°N, {destination.longitude.toFixed(4)}°E
-                    </span>
-                  </p>
-                </div>
+                <MiniMap lat={destination.latitude} lng={destination.longitude} name={name} />
               </div>
             )}
           </div>
@@ -198,13 +200,16 @@ const DestinationDetail = () => {
                     className="group rounded-lg border bg-card overflow-hidden card-hover"
                   >
                     <div className="aspect-[16/10] overflow-hidden bg-muted">
-                      {dest.image_url ? (
-                        <img src={dest.image_url} alt={dName} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
-                          <MapPin className="h-10 w-10 text-primary/30" />
-                        </div>
-                      )}
+                      {(() => {
+                        const rImg = dest.image_url || getDestinationImage(dest.slug);
+                        return rImg ? (
+                          <img src={rImg} alt={dName} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
+                            <MapPin className="h-10 w-10 text-primary/30" />
+                          </div>
+                        );
+                      })()}
                     </div>
                     <div className="p-4">
                       <h3 className="text-lg font-semibold group-hover:text-primary transition-colors flex items-center justify-between">
@@ -225,5 +230,19 @@ const DestinationDetail = () => {
     </Layout>
   );
 };
+
+function MiniMap({ lat, lng, name }: { lat: number; lng: number; name: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const map = L.map(ref.current, { scrollWheelZoom: false, zoomControl: false }).setView([lat, lng], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OSM',
+    }).addTo(map);
+    L.marker([lat, lng]).addTo(map).bindPopup(name);
+    return () => { map.remove(); };
+  }, [lat, lng, name]);
+  return <div ref={ref} className="aspect-square rounded-md overflow-hidden" />;
+}
 
 export default DestinationDetail;
