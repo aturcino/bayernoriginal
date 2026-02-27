@@ -127,7 +127,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-background/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-background/60">
-          <p>© 2026 BayernOriginal. {t('footer.rights')}.</p>
+          <p>© BayernOriginal. {t('footer.rights')}.</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-background transition-colors">
               {t('footer.privacy')}
