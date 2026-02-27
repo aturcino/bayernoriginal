@@ -16,6 +16,8 @@ import ComingSoon from "./pages/ComingSoon";
 import Journal from "./pages/Journal";
 import JournalArticle from "./pages/JournalArticle";
 import Imprint from "./pages/Imprint";
+import Destinations from "./pages/Destinations";
+import DestinationDetail from "./pages/DestinationDetail";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -56,6 +58,8 @@ const App = () => (
             <Route path="/privacy" element={<ComingSoon titleKey="privacy" />} />
             <Route path="/terms" element={<ComingSoon titleKey="terms" />} />
             <Route path="/imprint" element={<Imprint />} />
+            <Route path="/destinations" element={<Destinations />} />
+            <Route path="/destinations/:slug" element={<DestinationDetail />} />
             <Route path="/login" element={<Login />} />
             
             {/* Admin Routes */}

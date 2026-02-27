@@ -202,6 +202,128 @@ export type Database = {
         }
         Relationships: []
       }
+      destination_categories: {
+        Row: {
+          created_at: string | null
+          description_de: string | null
+          description_en: string | null
+          icon: string | null
+          id: string
+          image_url: string | null
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_de: string
+          name_en: string
+          slug: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description_de?: string | null
+          description_en?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          name_de?: string
+          name_en?: string
+          slug?: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      destinations: {
+        Row: {
+          category_id: string | null
+          content_de: string | null
+          content_en: string | null
+          created_at: string | null
+          highlights_de: string[] | null
+          highlights_en: string[] | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          latitude: number | null
+          longitude: number | null
+          name_de: string
+          name_en: string
+          population: number | null
+          region: string | null
+          slug: string
+          sort_order: number | null
+          teaser_de: string | null
+          teaser_en: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          category_id?: string | null
+          content_de?: string | null
+          content_en?: string | null
+          created_at?: string | null
+          highlights_de?: string[] | null
+          highlights_en?: string[] | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name_de: string
+          name_en: string
+          population?: number | null
+          region?: string | null
+          slug: string
+          sort_order?: number | null
+          teaser_de?: string | null
+          teaser_en?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          category_id?: string | null
+          content_de?: string | null
+          content_en?: string | null
+          created_at?: string | null
+          highlights_de?: string[] | null
+          highlights_en?: string[] | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          latitude?: number | null
+          longitude?: number | null
+          name_de?: string
+          name_en?: string
+          population?: number | null
+          region?: string | null
+          slug?: string
+          sort_order?: number | null
+          teaser_de?: string | null
+          teaser_en?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "destinations_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "destination_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       featured_placements: {
         Row: {
           brand_id: string | null

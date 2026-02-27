@@ -17,6 +17,7 @@ const translations: Translations = {
   'nav.about': { en: 'About', de: 'Über uns' },
   'nav.forBrands': { en: 'List Your Brand', de: 'Marke listen' },
   'nav.search': { en: 'Search', de: 'Suchen' },
+  'nav.destinations': { en: 'Destinations', de: 'Reiseziele' },
   
   // Hero
   'hero.tagline': { en: 'Discover Bavaria', de: 'Bayern entdecken' },
