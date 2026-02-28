@@ -7,6 +7,7 @@ import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestination, useDestinations } from '@/hooks/useDestinations';
 import { getDestinationImage } from '@/data/destinationImages';
+import { tourismLinks } from '@/data/tourismLinks';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
@@ -23,7 +24,7 @@ import {
   BreadcrumbSeparator,
   BreadcrumbPage,
 } from '@/components/ui/breadcrumb';
-import { Loader2, MapPin, Users, Star, ArrowRight } from 'lucide-react';
+import { Loader2, MapPin, Users, Star, ArrowRight, ExternalLink } from 'lucide-react';
 
 const DestinationDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -169,6 +170,26 @@ const DestinationDetail = () => {
                   ))}
                 </ul>
               </div>
+            )}
+
+            {/* Tourism Website Link */}
+            {tourismLinks[destination.slug] && (
+              <a
+                href={tourismLinks[destination.slug]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-lg border bg-card p-5 group hover:border-primary/40 transition-colors"
+              >
+                <div>
+                  <h3 className="text-lg mb-0.5">
+                    {language === 'de' ? 'Offizielle Tourismus-Seite' : 'Official Travel Site'}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {tourismLinks[destination.slug].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </p>
+                </div>
+                <ExternalLink className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-3" />
+              </a>
             )}
 
             {/* Mini Map */}
