@@ -1,6 +1,6 @@
 /** Maps destination slugs to their official tourism website URLs. */
 export const tourismLinks: Record<string, string> = {
-  munich: 'https://www.simply-munich.com',
+  munich: 'https://munich.travel/',
   nuremberg: 'https://tourismus.nuernberg.de',
   augsburg: 'https://www.augsburg-tourismus.de',
   regensburg: 'https://tourismus.regensburg.de',
