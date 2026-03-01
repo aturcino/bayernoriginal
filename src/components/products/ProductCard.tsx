@@ -31,11 +31,6 @@ export function ProductCard({ product }: ProductCardProps) {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           )}
-          {product.is_featured && (
-            <span className="absolute top-2 left-2 md:top-3 md:left-3 px-1.5 md:px-2 py-0.5 md:py-1 text-[10px] md:text-xs font-medium bg-primary text-primary-foreground rounded-md">
-              Featured
-            </span>
-          )}
         </a>
       ) : (
         <Link 
@@ -48,11 +43,6 @@ export function ProductCard({ product }: ProductCardProps) {
               alt={name}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-          )}
-          {product.is_featured && (
-            <span className="absolute top-2 left-2 md:top-3 md:left-3 px-1.5 md:px-2 py-0.5 md:py-1 text-[10px] md:text-xs font-medium bg-primary text-primary-foreground rounded-md">
-              Featured
-            </span>
           )}
         </Link>
       )}
