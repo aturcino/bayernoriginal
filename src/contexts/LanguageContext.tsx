@@ -51,7 +51,7 @@ const translations: Translations = {
   'product.by': { en: 'by', de: 'von' },
 
   // Footer
-  'footer.tagline': { en: 'Curating the best of Bavaria', de: 'Das Beste aus Bayern' },
+  'footer.tagline': { en: 'A curated independent platform for Bavaria travel & product inspiration', de: 'Eine kuratierte unabhängige Plattform für Bayern Reise- & Produktinspiration' },
   'footer.discover': { en: 'Discover', de: 'Entdecken' },
   'footer.forBrands': { en: 'For Brands', de: 'Für Marken' },
   'footer.company': { en: 'Company', de: 'Unternehmen' },
