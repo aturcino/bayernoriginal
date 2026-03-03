@@ -15,6 +15,7 @@ import volkach from '@/assets/destinations/volkach.jpg';
 import bavarianForest from '@/assets/destinations/bavarian-forest.jpg';
 import zwiesel from '@/assets/destinations/zwiesel.jpg';
 import fuessen from '@/assets/destinations/fuessen.jpg';
+import walchensee from '@/assets/destinations/walchensee.jpg';
 
 export const destinationImages: Record<string, string> = {
   munich,
@@ -34,6 +35,7 @@ export const destinationImages: Record<string, string> = {
   bodenmais: bavarianForest,
   zwiesel,
   fuessen,
+  walchensee,
 };
 
 export function getDestinationImage(slug: string): string | undefined {
