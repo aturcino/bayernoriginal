@@ -17,6 +17,9 @@ import zwiesel from '@/assets/destinations/zwiesel.jpg';
 import fuessen from '@/assets/destinations/fuessen.jpg';
 import walchensee from '@/assets/destinations/walchensee.jpg';
 import lindau from '@/assets/destinations/lindau.jpg';
+import ruhpolding from '@/assets/destinations/ruhpolding.jpg';
+import dinkelsbuehl from '@/assets/destinations/dinkelsbuehl.jpg';
+import mittenwald from '@/assets/destinations/mittenwald.jpg';
 
 export const destinationImages: Record<string, string> = {
   munich,
@@ -38,6 +41,9 @@ export const destinationImages: Record<string, string> = {
   fuessen,
   walchensee,
   lindau,
+  ruhpolding,
+  dinkelsbuehl,
+  mittenwald,
 };
 
 export function getDestinationImage(slug: string): string | undefined {
