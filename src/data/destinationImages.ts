@@ -16,6 +16,7 @@ import bavarianForest from '@/assets/destinations/bavarian-forest.jpg';
 import zwiesel from '@/assets/destinations/zwiesel.jpg';
 import fuessen from '@/assets/destinations/fuessen.jpg';
 import walchensee from '@/assets/destinations/walchensee.jpg';
+import lindau from '@/assets/destinations/lindau.jpg';
 
 export const destinationImages: Record<string, string> = {
   munich,
@@ -36,6 +37,7 @@ export const destinationImages: Record<string, string> = {
   zwiesel,
   fuessen,
   walchensee,
+  lindau,
 };
 
 export function getDestinationImage(slug: string): string | undefined {
