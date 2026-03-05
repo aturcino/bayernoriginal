@@ -7,6 +7,7 @@ export const tourismLinks: Record<string, string> = {
   wuerzburg: 'https://www.wuerzburg.de/tourismus',
   bamberg: 'https://www.bamberg.info',
   oberstdorf: 'https://www.oberstdorf.de',
+  ingolstadt: 'https://www.ingolstadt-tourismus.de',
 };
 
 /**
@@ -14,7 +15,6 @@ export const tourismLinks: Record<string, string> = {
  * These will be used once those destinations are added.
  */
 export const futureTourismLinks: Record<string, string> = {
-  ingolstadt: 'https://www.ingolstadt-tourismus.de',
   fuerth: 'https://tourismus.fuerth.de',
   erlangen: 'https://www.erlangen.info',
   bayreuth: 'https://www.bayreuth-tourismus.de',
