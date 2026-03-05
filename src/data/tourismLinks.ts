@@ -8,6 +8,7 @@ export const tourismLinks: Record<string, string> = {
   bamberg: 'https://www.bamberg.info',
   oberstdorf: 'https://www.oberstdorf.de',
   ingolstadt: 'https://www.ingolstadt-tourismus.de',
+  passau: 'https://tourismus.passau.de',
 };
 
 /**
@@ -21,7 +22,6 @@ export const futureTourismLinks: Record<string, string> = {
   aschaffenburg: 'https://www.aschaffenburg-tourismus.de',
   landshut: 'https://www.landshut-tourismus.bayern',
   rosenheim: 'https://www.rosenheim.de/tourismus',
-  passau: 'https://tourismus.passau.de',
   straubing: 'https://tourismus.straubing.de',
   abensberg: 'https://www.abensberg.de/tourismus',
   'bad-toelz': 'https://www.bad-toelz.de',
