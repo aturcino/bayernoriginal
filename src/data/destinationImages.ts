@@ -21,6 +21,7 @@ import ruhpolding from '@/assets/destinations/ruhpolding.jpg';
 import dinkelsbuehl from '@/assets/destinations/dinkelsbuehl.jpg';
 import mittenwald from '@/assets/destinations/mittenwald.jpg';
 import ingolstadt from '@/assets/destinations/ingolstadt.jpg';
+import passau from '@/assets/destinations/passau.jpg';
 
 export const destinationImages: Record<string, string> = {
   munich,
@@ -46,6 +47,7 @@ export const destinationImages: Record<string, string> = {
   dinkelsbuehl,
   mittenwald,
   ingolstadt,
+  passau,
 };
 
 export function getDestinationImage(slug: string): string | undefined {
