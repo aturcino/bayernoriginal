@@ -35,9 +35,10 @@ const Imprint = () => {
                 {language === 'de' ? 'Angaben gemäß § 5 TMG' : 'Information according to § 5 TMG'}
               </h2>
               <address className="not-italic text-muted-foreground space-y-1">
-                <p className="font-medium text-foreground">BayernOriginal GmbH</p>
-                <p>Musterstraße 123</p>
-                <p>80331 München</p>
+                <p className="font-medium text-foreground">BayernOriginal {language === 'de' ? 'ist eine Marke von' : 'is a brand of'} AfterTheRain</p>
+                <p>{language === 'de' ? 'Vertreten durch' : 'Represented by'}: Adnan Turcinovic</p>
+                <p>Hansjakobstrasse 123B</p>
+                <p>81825 München</p>
                 <p>{language === 'de' ? 'Deutschland' : 'Germany'}</p>
               </address>
             </section>
