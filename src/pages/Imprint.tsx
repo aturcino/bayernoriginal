@@ -48,8 +48,7 @@ const Imprint = () => {
                 {language === 'de' ? 'Kontakt' : 'Contact'}
               </h2>
               <div className="text-muted-foreground space-y-1">
-                <p>{language === 'de' ? 'Telefon' : 'Phone'}: +49 (0) 89 123456789</p>
-                <p>E-Mail: info@bayernoriginal.de</p>
+                <p>E-Mail: contact@bayernoriginal.de</p>
               </div>
             </section>
 
