@@ -52,15 +52,6 @@ const Imprint = () => {
               </div>
             </section>
 
-            {/* Represented by */}
-            <section>
-              <h2 className="font-display text-base font-semibold mb-2">
-                {language === 'de' ? 'Vertreten durch' : 'Represented by'}
-              </h2>
-              <p className="text-muted-foreground">
-                {language === 'de' ? 'Geschäftsführer' : 'Managing Director'}: Max Mustermann
-              </p>
-            </section>
 
             {/* Registration */}
             <section>
