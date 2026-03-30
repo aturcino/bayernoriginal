@@ -16,10 +16,6 @@ const Terms = () => {
       />
       <div className="container-wide py-16 md:py-24">
         <div className="max-w-3xl mx-auto">
-          {/* Draft Notice */}
-          <div className="bg-muted border border-border rounded-lg p-4 mb-8 text-xs text-muted-foreground">
-            ⚠️ {isDE ? 'ENTWURF – Diese AGB sind Platzhalter und noch nicht rechtlich geprüft.' : 'DRAFT – These terms are placeholder content and have not been legally reviewed.'}
-          </div>
 
           <h1 className="font-display text-2xl md:text-3xl font-semibold mb-8">
             {isDE ? 'Allgemeine Geschäftsbedingungen' : 'Terms of Service'}
