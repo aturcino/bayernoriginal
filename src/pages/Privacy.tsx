@@ -135,13 +135,10 @@ const Privacy = () => {
             {/* 8 */}
             <section>
               <h2 className="font-display text-base font-semibold text-foreground mb-2">8. Ihre Rechte (Art. 15–22 DSGVO)</h2>
-              <ul className="list-disc list-inside space-y-1 mb-3">
+              <ul className="list-disc list-inside space-y-1">
                 <li>Auskunft, Berichtigung, Löschung („Recht auf Vergessenwerden"), Einschränkung, Übertragbarkeit, Widerspruch.</li>
-                <li>Widerruf Einwilligung jederzeit (zukünftig).</li>
+                <li>Widerruf Einwilligung jederzeit</li>
               </ul>
-              <p>
-                Kontaktieren Sie uns per E-Mail. Beschwerde bei der Aufsichtsbehörde: Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.
-              </p>
             </section>
 
             {/* 9 */}
