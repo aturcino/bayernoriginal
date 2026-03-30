@@ -15,14 +15,7 @@ const Imprint = () => {
       />
       <div className="container-wide py-12 md:py-16">
         <div className="max-w-2xl">
-          {/* Draft Notice */}
-          <div className="mb-8 p-4 rounded-lg bg-muted border border-border">
-            <p className="text-sm text-muted-foreground text-center">
-              {language === 'de' 
-                ? '⚠️ Entwurfsversion – Vollständiges Impressum kommt bald' 
-                : '⚠️ Draft version – Full imprint coming soon'}
-            </p>
-          </div>
+
 
           <h1 className="font-display text-xl md:text-2xl font-semibold mb-6">
             {language === 'de' ? 'Impressum' : 'Imprint'}
