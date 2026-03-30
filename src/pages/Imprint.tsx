@@ -54,17 +54,6 @@ const Imprint = () => {
             </section>
 
 
-            {/* Registration */}
-            <section>
-              <h2 className="font-display text-base font-semibold mb-2">
-                {language === 'de' ? 'Registereintrag' : 'Register Entry'}
-              </h2>
-              <div className="text-muted-foreground space-y-1">
-                <p>{language === 'de' ? 'Eintragung im Handelsregister' : 'Entry in the Commercial Register'}</p>
-                <p>{language === 'de' ? 'Registergericht' : 'Register Court'}: Amtsgericht München</p>
-                <p>{language === 'de' ? 'Registernummer' : 'Register Number'}: HRB 123456</p>
-              </div>
-            </section>
 
             {/* VAT ID */}
             <section>
@@ -79,17 +68,6 @@ const Imprint = () => {
               <p className="text-muted-foreground mt-1">DE123456789</p>
             </section>
 
-            {/* Responsible for Content */}
-            <section>
-              <h2 className="font-display text-base font-semibold mb-2">
-                {language === 'de' ? 'Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV' : 'Responsible for Content'}
-              </h2>
-              <div className="text-muted-foreground space-y-1">
-                <p>Max Mustermann</p>
-                <p>Musterstraße 123</p>
-                <p>80331 München</p>
-              </div>
-            </section>
 
             {/* Dispute Resolution */}
             <section>
