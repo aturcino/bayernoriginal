@@ -104,7 +104,7 @@ const Privacy = () => {
                     tools.google.com/dlpage/gaoptout
                   </a>.
                 </li>
-                <li>Weitere Tools (z.B. Hotjar): Nur bei Einwilligung.</li>
+                
               </ul>
             </section>
 
