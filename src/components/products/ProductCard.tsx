@@ -13,14 +13,13 @@ export function ProductCard({ product }: ProductCardProps) {
   const name = language === 'de' ? product.name_de : product.name_en;
   const description = language === 'de' ? product.description_de : product.description_en;
 
-  const productLink = product.affiliate_url || `/products/${product.slug}`;
-  const isExternal = !!product.affiliate_url;
+  const hasLink = !!product.affiliate_url;
 
   return (
     <article className="group">
-      {isExternal ? (
+      {hasLink ? (
         <a 
-          href={productLink}
+          href={product.affiliate_url!}
           rel="noopener noreferrer"
           className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4"
         >
@@ -33,18 +32,15 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </a>
       ) : (
-        <Link 
-          to={productLink}
-          className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4"
-        >
+        <div className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4">
           {product.image_url && (
             <img
               src={product.image_url}
               alt={name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-full object-cover"
             />
           )}
-        </Link>
+        </div>
       )}
 
       <div className="space-y-1 md:space-y-2">
@@ -58,18 +54,16 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
         
         <h3 className="font-display font-medium text-sm md:text-base leading-tight">
-          {isExternal ? (
+          {hasLink ? (
             <a 
-              href={productLink} 
+              href={product.affiliate_url!} 
               rel="noopener noreferrer"
               className="hover:text-primary transition-colors"
             >
               {name}
             </a>
           ) : (
-            <Link to={productLink} className="hover:text-primary transition-colors">
-              {name}
-            </Link>
+            <span>{name}</span>
           )}
         </h3>
         
