@@ -37,7 +37,7 @@ const translations: Translations = {
 
   // Featured
   'featured.title': { en: 'Featured Products', de: 'Ausgewählte Produkte' },
-  'featured.subtitle': { en: 'Hand-picked favorites from our curated collection', de: 'Handverlesene Favoriten aus unserer kuratierten Kollektion' },
+  'featured.subtitle': { en: 'Hand-picked favorites from our curated collection, directly from our trusted partners', de: 'Handverlesene Favoriten aus unserer kuratierten Kollektion, direkt von unseren vertrauenswürdigen Partnern' },
   'featured.viewAll': { en: 'View All', de: 'Alle ansehen' },
 
   // Brands
