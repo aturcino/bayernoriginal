@@ -39,9 +39,6 @@ const Privacy = () => {
                 <p>E-Mail: contact@bayernoriginal.de</p>
                 <p>USt-IdNr.:</p>
               </address>
-              <p className="mt-4">
-                Kontaktdaten des Datenschutzbeauftragten: Der Verantwortliche ist der Datenschutzbeauftragte. (s. oben)
-              </p>
             </section>
 
             {/* 1 */}
