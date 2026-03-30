@@ -16,95 +16,161 @@ const Privacy = () => {
       />
       <div className="container-wide py-16 md:py-24">
         <div className="max-w-3xl mx-auto">
-          <div className="bg-muted border border-border rounded-lg p-4 mb-8 text-xs text-muted-foreground">
-            ⚠️ {isDE ? 'ENTWURF – Diese Datenschutzerklärung ist Platzhalterinhalt und wurde noch nicht rechtlich geprüft.' : 'DRAFT – This privacy policy is placeholder content and has not been legally reviewed.'}
-          </div>
 
-          <h1 className="font-display text-2xl md:text-3xl font-semibold mb-8">
-            {isDE ? 'Datenschutzerklärung' : 'Privacy Policy'}
+          <h1 className="font-display text-2xl md:text-3xl font-semibold mb-2">
+            Datenschutzerklärung
           </h1>
 
+          <p className="text-sm text-muted-foreground mb-8">
+            <strong>Stand: März 2026</strong>
+          </p>
+
           <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
+
+            {/* Intro */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 1 Verantwortlicher' : '1. Data Controller'}
-              </h2>
               <p>
-                {isDE
-                  ? 'Verantwortlicher für die Datenverarbeitung auf dieser Website ist BayernOriginal. Kontaktdaten entnehmen Sie bitte unserem Impressum.'
-                  : 'The data controller for this website is BayernOriginal. Please refer to our Imprint for contact details.'}
+                Gemäß Art. 13 und 14 DSGVO informieren wir Sie über die Verarbeitung personenbezogener Daten auf unserer Website <strong>bayernoriginal.de</strong> (im Folgenden „Website"). Als Verantwortlicher i.S.d. DSGVO ist:
+              </p>
+              <address className="not-italic mt-4 space-y-1">
+                <p className="font-medium text-foreground">BayernOriginal</p>
+                <p>Adnan Turcinovic</p>
+                <p>Hansjakobstrasse 123B, 81825 München</p>
+                <p>E-Mail: contact@bayernoriginal.de</p>
+                <p>USt-IdNr.:</p>
+              </address>
+              <p className="mt-4">
+                Kontaktdaten des Datenschutzbeauftragten: Der Verantwortliche ist der Datenschutzbeauftragte. (s. oben)
               </p>
             </section>
 
+            {/* 1 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 2 Erhebung und Speicherung personenbezogener Daten' : '2. Collection and Storage of Personal Data'}
-              </h2>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">1. Allgemeines</h2>
               <p>
-                {isDE
-                  ? 'Beim Besuch unserer Website werden automatisch Informationen an den Server übermittelt. Diese Informationen werden temporär in einem sogenannten Logfile gespeichert und umfassen u.a. die IP-Adresse, Datum und Uhrzeit des Zugriffs sowie die aufgerufene Seite.'
-                  : 'When you visit our website, information is automatically transmitted to the server. This information is temporarily stored in a log file and includes your IP address, date and time of access, and the page visited.'}
+                Wir verarbeiten personenbezogene Daten nur rechtmäßig, transparent und beschränkt auf das Notwendige. Rechtsgrundlage ist Art. 6 DSGVO (Einwilligung, Vertragserfüllung, berechtigtes Interesse) oder gesetzliche Pflichten.
               </p>
             </section>
 
+            {/* 2 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 3 Zweck der Datenverarbeitung' : '3. Purpose of Data Processing'}
-              </h2>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">2. Server-Logfiles</h2>
               <p>
-                {isDE
-                  ? 'Wir verarbeiten personenbezogene Daten zur Gewährleistung eines reibungslosen Verbindungsaufbaus, zur komfortablen Nutzung der Website, zur Auswertung der Systemsicherheit und -stabilität sowie zu administrativen Zwecken.'
-                  : 'We process personal data to ensure a smooth connection, comfortable use of the website, evaluation of system security and stability, and for administrative purposes.'}
+                Beim Aufruf speichern wir automatisch Daten wie IP-Adresse, Datum/Uhrzeit, Browser, Referrer und aufgerufene Seiten (Logfiles) für 7 Tage <strong>auf Servern von Lovable Cloud (lovable.dev), unserem Hosting-Provider</strong>. Zweck: Systemsicherheit, Funktionalität (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Löschung danach automatisch. <strong>Lovable Cloud verarbeitet diese Daten ausschließlich im Auftrag des Verantwortlichen (Art. 28 DSGVO) und hat keinen Zugriff auf personenbezogene Inhalte.</strong>
               </p>
             </section>
 
+            {/* 3 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 4 Cookies' : '4. Cookies'}
-              </h2>
-              <p>
-                {isDE
-                  ? 'Unsere Website verwendet Cookies. Dabei handelt es sich um kleine Textdateien, die Ihr Browser automatisch erstellt und auf Ihrem Endgerät speichert. Cookies richten auf Ihrem Endgerät keinen Schaden an und enthalten keine Viren.'
-                  : 'Our website uses cookies. These are small text files that your browser automatically creates and stores on your device. Cookies do not cause any damage to your device and do not contain viruses.'}
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">3. Cookies</h2>
+              <p className="mb-4">
+                Wir setzen essentielle Cookies (z.B. Session-Cookies) für Funktionalität (Art. 6 Abs. 1 lit. b DSGVO). Nicht-essentielle Cookies (z.B. Analyse-) nur mit Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 TTDSG). Cookie-Banner ermöglicht Verwaltung. Details:
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs border border-border">
+                  <thead>
+                    <tr className="bg-muted">
+                      <th className="text-left p-2 border-b border-border font-semibold text-foreground">Cookie-Typ</th>
+                      <th className="text-left p-2 border-b border-border font-semibold text-foreground">Anbieter</th>
+                      <th className="text-left p-2 border-b border-border font-semibold text-foreground">Zweck</th>
+                      <th className="text-left p-2 border-b border-border font-semibold text-foreground">Speicherdauer</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="p-2 border-b border-border">Essentiell</td>
+                      <td className="p-2 border-b border-border">BayernOriginal</td>
+                      <td className="p-2 border-b border-border">Website-Funktion</td>
+                      <td className="p-2 border-b border-border">Session</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 border-b border-border">Analyse</td>
+                      <td className="p-2 border-b border-border">Google Analytics</td>
+                      <td className="p-2 border-b border-border">Nutzungsanalyse</td>
+                      <td className="p-2 border-b border-border">14 Monate</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4">
+                Widerspruch: Löschen Sie Cookies im Browser oder nutzen Cookie-Banner.
               </p>
             </section>
 
+            {/* 4 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 5 Analyse-Tools' : '5. Analytics Tools'}
-              </h2>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">4. Analyse-Tools</h2>
+              <ul className="list-disc list-inside space-y-2">
+                <li>
+                  <strong>Google Analytics (GA4)</strong>: IP-anonymisiert, US-Transfer mit Standardvertragsklauseln. Zweck: Nutzungsstatistiken (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Opt-Out:{' '}
+                  <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    tools.google.com/dlpage/gaoptout
+                  </a>.
+                </li>
+                <li>Weitere Tools (z.B. Hotjar): Nur bei Einwilligung.</li>
+              </ul>
+            </section>
+
+            {/* 5 */}
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">5. Kontaktformular & E-Mail</h2>
               <p>
-                {isDE
-                  ? 'Wir verwenden möglicherweise Analyse-Tools zur statistischen Auswertung der Besucherzugriffe. Details zu den eingesetzten Tools und deren Datenschutzbestimmungen werden hier ergänzt, sobald verfügbar.'
-                  : 'We may use analytics tools for statistical evaluation of visitor access. Details about the tools used and their privacy policies will be added here once available.'}
+                Bei Nutzung (z.B. „Contact"-Seite) speichern wir Name, E-Mail, Nachricht für Bearbeitung (Art. 6 Abs. 1 lit. b/f DSGVO). Keine Weitergabe. Löschung nach Abschluss.
               </p>
             </section>
 
+            {/* 6 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 6 Ihre Rechte' : '6. Your Rights'}
-              </h2>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">6. Newsletter</h2>
               <p>
-                {isDE
-                  ? 'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Bitte wenden Sie sich hierfür an die im Impressum genannten Kontaktdaten.'
-                  : 'You have the right to access, rectification, deletion, restriction of processing, data portability, and objection. Please contact us using the details provided in our Imprint.'}
+                Über „Abonnieren" erfassen wir E-Mail für Marketing (Art. 6 Abs. 1 lit. a DSGVO). Double-Opt-In, Abmeldung jederzeit per Link. Kein Verkauf von Daten.
               </p>
             </section>
 
+            {/* 7 */}
             <section>
-              <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 7 Änderung der Datenschutzerklärung' : '7. Changes to This Privacy Policy'}
-              </h2>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">7. Affiliate-Links & Externe Inhalte</h2>
               <p>
-                {isDE
-                  ? 'Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen umzusetzen.'
-                  : 'We reserve the right to update this Privacy Policy to comply with current legal requirements or to reflect changes to our services.'}
+                Produkt-/Marken-Links (z.B. Awin, Idealo) leiten zu Partnern weiter. Wir erfassen keine Daten dabei, Partner haben eigene Datenschutzregeln. Embeds (z.B. Karten): Laden nur bei Einwilligung.
               </p>
             </section>
 
-            <p className="text-xs text-muted-foreground/60 pt-4 border-t border-border">
-              {isDE ? 'Stand: Februar 2026' : 'Last updated: February 2026'}
-            </p>
+            {/* 8 */}
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">8. Ihre Rechte (Art. 15–22 DSGVO)</h2>
+              <ul className="list-disc list-inside space-y-1 mb-3">
+                <li>Auskunft, Berichtigung, Löschung („Recht auf Vergessenwerden"), Einschränkung, Übertragbarkeit, Widerspruch.</li>
+                <li>Widerruf Einwilligung jederzeit (zukünftig).</li>
+              </ul>
+              <p>
+                Kontaktieren Sie uns per E-Mail. Beschwerde bei der Aufsichtsbehörde: Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.
+              </p>
+            </section>
+
+            {/* 9 */}
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">9. Datensicherheit</h2>
+              <p>
+                <strong>Die Website wird auf Lovable Cloud (lovable.dev) gehostet, einem Dienst mit SSL/TLS-Verschlüsselung (HTTPS), Zugriffsbeschränkungen und regelmäßigen Sicherheitsupdates.</strong> Keine automatisierte Entscheidung (Art. 22).
+              </p>
+            </section>
+
+            {/* 10 */}
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">10. Drittländer-Transfer</h2>
+              <p>
+                Bei US-Tools (z.B. Google): EU-US Data Privacy Framework oder Standardvertragsklauseln. <strong>Lovable Cloud-Server befinden sich in der EU; keine Transfers.</strong>
+              </p>
+            </section>
+
+            {/* 11 */}
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">11. Änderungen</h2>
+              <p>
+                Wir passen diese Erklärung bei Bedarf an und informieren auf der Website.
+              </p>
+            </section>
+
           </div>
         </div>
       </div>
