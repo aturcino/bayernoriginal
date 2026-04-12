@@ -74,7 +74,7 @@ const structuredData = {
           "@type": "TouristAttraction",
           "name": "Franconian Wine Region",
           "description": "Rolling vineyards, riverside charm, and world-class Franconian wines."
-        },
+        }
       ]
     },
     {
