@@ -12,8 +12,6 @@ import chiemsee from '@/assets/destinations/chiemsee.jpg';
 import starnbergersee from '@/assets/destinations/starnbergersee.jpg';
 import wuerzburg from '@/assets/destinations/wuerzburg.jpg';
 import volkach from '@/assets/destinations/volkach.jpg';
-import bavarianForest from '@/assets/destinations/bavarian-forest.jpg';
-import zwiesel from '@/assets/destinations/zwiesel.jpg';
 import fuessen from '@/assets/destinations/fuessen.jpg';
 import walchensee from '@/assets/destinations/walchensee.jpg';
 import lindau from '@/assets/destinations/lindau.jpg';
@@ -38,8 +36,6 @@ export const destinationImages: Record<string, string> = {
   'starnberger-see': starnbergersee,
   wuerzburg,
   volkach,
-  bodenmais: bavarianForest,
-  zwiesel,
   fuessen,
   walchensee,
   lindau,
