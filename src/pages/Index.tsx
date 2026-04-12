@@ -38,7 +38,7 @@ const structuredData = {
       "@id": "https://bayernoriginal.de/#destination",
       "name": "Bavaria, Germany",
       "alternateName": "Bayern, Deutschland",
-      "description": "From Alpine peaks and crystal-clear lakes to medieval cities, Franconian vineyards, and the ancient Bavarian Forest — discover one of Europe's most diverse travel regions.",
+      "description": "From Alpine peaks and crystal-clear lakes to medieval cities and Franconian vineyards — discover one of Europe's most diverse travel regions.",
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": 48.7904,
@@ -75,11 +75,6 @@ const structuredData = {
           "name": "Franconian Wine Region",
           "description": "Rolling vineyards, riverside charm, and world-class Franconian wines."
         },
-        {
-          "@type": "TouristAttraction",
-          "name": "Bavarian Forest National Park",
-          "description": "Ancient woodland, misty trails, and untouched nature in Germany's oldest national park."
-        }
       ]
     },
     {

@@ -6,7 +6,7 @@ import catAlpineTowns from '@/assets/destinations/cat-alpine-towns.jpg';
 import catHistoricCities from '@/assets/destinations/cat-historic-cities.jpg';
 import catLakeDestinations from '@/assets/destinations/cat-lake-destinations.jpg';
 import catFranconianWine from '@/assets/destinations/cat-franconian-wine.jpg';
-import catBavarianForest from '@/assets/destinations/cat-bavarian-forest.jpg';
+
 import catMajorCities from '@/assets/destinations/cat-major-cities.jpg';
 
 interface DestinationTile {
@@ -72,18 +72,6 @@ const tiles: DestinationTile[] = [
     altDe: 'Fränkische Weinstadt mit Terrassenweingärten am Main',
   },
   {
-    slug: 'bavarian-forest',
-    titleEn: 'Bavarian Forest',
-    titleDe: 'Bayerischer Wald',
-    teaserEn: 'Ancient woodland, misty trails, and untouched nature in Germany\'s oldest national park.',
-    teaserDe: 'Urwald, neblige Pfade und unberührte Natur in Deutschlands ältestem Nationalpark.',
-    ctaEn: 'Explore the Forest',
-    ctaDe: 'Den Wald entdecken',
-    image: catBavarianForest,
-    altEn: 'Misty hiking trail through the ancient Bavarian Forest national park',
-    altDe: 'Nebliger Wanderweg durch den Nationalpark Bayerischer Wald',
-  },
-  {
     slug: 'major-cities',
     titleEn: 'Major Cities',
     titleDe: 'Großstädte',
@@ -105,8 +93,8 @@ export function DestinationsShowcase() {
     : "Discover Bavaria's Most Beautiful Destinations";
 
   const introText = language === 'de'
-    ? 'Von den schneebedeckten Gipfeln der Alpen über glitzernde Seen und historische Altstädte bis hin zu fränkischen Weinbergen und den mystischen Wäldern des Bayerischen Waldes — Bayern bietet eine unvergleichliche Vielfalt an Reisezielen für jeden Geschmack.'
-    : 'From the snow-capped peaks of the Alps and shimmering lakes to medieval old towns, Franconian vineyards, and the mystical depths of the Bavarian Forest — Bavaria offers an unparalleled diversity of travel destinations for every taste.';
+    ? 'Von den schneebedeckten Gipfeln der Alpen über glitzernde Seen und historische Altstädte bis hin zu fränkischen Weinbergen — Bayern bietet eine unvergleichliche Vielfalt an Reisezielen für jeden Geschmack.'
+    : 'From the snow-capped peaks of the Alps and shimmering lakes to medieval old towns and Franconian vineyards — Bavaria offers an unparalleled diversity of travel destinations for every taste.';
 
   return (
     <section className="py-12 md:py-24">
