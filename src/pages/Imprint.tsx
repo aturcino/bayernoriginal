@@ -58,7 +58,7 @@ const Imprint = () => {
                   ? 'Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz' 
                   : 'VAT identification number according to § 27 a of the German VAT Act'}:
               </p>
-              <p className="text-muted-foreground mt-1">148/162/31818-00001</p>
+              <p className="text-muted-foreground mt-1">DE461296737-00001</p>
             </section>
 
 
