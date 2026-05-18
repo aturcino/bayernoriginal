@@ -21,6 +21,7 @@ import Imprint from "./pages/Imprint";
 import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
 import DestinationCategory from "./pages/DestinationCategory";
+import Regions from "./pages/Regions";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -54,6 +55,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/products" element={<Products />} />
             <Route path="/brands" element={<Brands />} />
+            <Route path="/makers" element={<Brands />} />
+            <Route path="/regions" element={<Regions />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />

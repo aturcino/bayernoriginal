@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
@@ -8,15 +8,29 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useProducts } from '@/hooks/useProducts';
+import { REGIONS } from '@/data/regions';
 import { cn } from '@/lib/utils';
 
 const Brands = () => {
   const { t, language } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
-  const [activeRegion, setActiveRegion] = useState('');
+  const [activeRegionKey, setActiveRegionKey] = useState(searchParams.get('region') || '');
   const [searchExpanded, setSearchExpanded] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
+
+  useEffect(() => {
+    setActiveRegionKey(searchParams.get('region') || '');
+  }, [searchParams]);
+
+  const setRegion = (key: string) => {
+    if (key) {
+      setSearchParams({ region: key });
+    } else {
+      setSearchParams({});
+    }
+  };
 
   const { data: brands, isLoading: brandsLoading } = useBrands();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
@@ -36,7 +50,7 @@ const Brands = () => {
       
       const matchesCategory = activeCategory === '' || 
         brand.brand_categories?.some(bc => bc.categories?.slug === activeCategory);
-      const matchesRegion = activeRegion === '' || brand.region === activeRegion;
+      const matchesRegion = activeRegionKey === '' || (brand as any).region_key === activeRegionKey;
 
       return matchesSearch && matchesCategory && matchesRegion;
     });
@@ -61,7 +75,7 @@ const Brands = () => {
       // Tertiary sort: alphabetical
       return a.name.localeCompare(b.name);
     });
-  }, [brands, searchQuery, activeCategory, activeRegion, language]);
+  }, [brands, searchQuery, activeCategory, activeRegionKey, language]);
 
   const getBrandProductCount = (brandId: string) => {
     return products?.filter(p => p.brand_id === brandId).length || 0;
@@ -164,7 +178,38 @@ const Brands = () => {
           />
         </div>
 
-        {/* Filters Panel */}
+        {/* Region pills (always visible) */}
+        <div className="mb-4 md:mb-6">
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setRegion('')}
+              className={cn(
+                'px-3 py-1.5 text-sm rounded-full transition-colors',
+                activeRegionKey === ''
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+              )}
+            >
+              {language === 'de' ? 'Alle Regionen' : 'All regions'}
+            </button>
+            {REGIONS.map((r) => (
+              <button
+                key={r.key}
+                onClick={() => setRegion(activeRegionKey === r.key ? '' : r.key)}
+                className={cn(
+                  'px-3 py-1.5 text-sm rounded-full transition-colors',
+                  activeRegionKey === r.key
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                )}
+              >
+                {language === 'de' ? r.nameDe : r.nameEn}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Category filters */}
         <div
           className={cn(
             'overflow-hidden transition-all duration-300 ease-in-out',
@@ -181,7 +226,7 @@ const Brands = () => {
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
               )}
             >
-              All
+              {language === 'de' ? 'Alle Kategorien' : 'All categories'}
             </button>
             {categories?.slice(0, 4).map((cat) => {
               const catName = language === 'de' ? cat.name_de : cat.name_en;
@@ -308,7 +353,7 @@ const Brands = () => {
             <p className="text-muted-foreground">No brands found matching your criteria.</p>
             <Button 
               variant="outline" 
-              onClick={() => { setSearchQuery(''); setActiveCategory(''); setActiveRegion(''); setSearchExpanded(false); }} 
+              onClick={() => { setSearchQuery(''); setActiveCategory(''); setRegion(''); setSearchExpanded(false); }} 
               className="mt-4"
             >
               Clear filters
