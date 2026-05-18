@@ -13,14 +13,13 @@ export function ProductCard({ product }: ProductCardProps) {
   const name = language === 'de' ? product.name_de : product.name_en;
   const description = language === 'de' ? product.description_de : product.description_en;
 
-  const hasLink = !!product.affiliate_url;
+  const hasBrand = !!brand;
 
   return (
     <article className="group">
-      {hasLink ? (
-        <a
-          href={product.affiliate_url!}
-          rel="noopener noreferrer"
+      {hasBrand ? (
+        <Link
+          to={`/brands/${brand!.slug}`}
           className="block relative aspect-[4/5] md:aspect-square overflow-hidden bg-muted mb-3 md:mb-4 border border-border"
         >
           {product.image_url && (
@@ -30,7 +29,7 @@ export function ProductCard({ product }: ProductCardProps) {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           )}
-        </a>
+        </Link>
       ) : (
         <div className="block relative aspect-[4/5] md:aspect-square overflow-hidden bg-muted mb-3 md:mb-4 border border-border">
           {product.image_url && (
@@ -67,22 +66,14 @@ export function ProductCard({ product }: ProductCardProps) {
         </p>
 
         <div className="pt-1">
-          {hasLink ? (
-            <a
-              href={product.affiliate_url!}
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-medium text-primary hover:text-alpine-green-dark transition-colors"
-            >
-              {t('product.visitMaker')} →
-            </a>
-          ) : brand ? (
+          {brand && (
             <Link
               to={`/brands/${brand.slug}`}
               className="inline-flex items-center text-sm font-medium text-primary hover:text-alpine-green-dark transition-colors"
             >
               {t('product.visitMaker')} →
             </Link>
-          ) : null}
+          )}
         </div>
       </div>
     </article>
