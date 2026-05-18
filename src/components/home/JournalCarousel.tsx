@@ -105,9 +105,9 @@ export function JournalCarousel() {
                             <CalendarDays className="h-10 w-10" />
                           </div>
                         )}
-                        {category && (
+                        {categoryName && (
                           <span className="absolute top-3 left-3 badge-category bg-background/90">
-                            {category}
+                            {categoryName}
                           </span>
                         )}
                       </div>
