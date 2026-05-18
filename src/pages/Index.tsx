@@ -51,7 +51,7 @@ const Index = () => {
       </Helmet>
       <HeroSection />
       <MakerOfTheWeek />
-      <BrowseByRegion />
+      
       <FeaturedProducts />
       <DestinationsShowcase />
       <JournalCarousel />
