@@ -100,8 +100,13 @@ const ForBrands = () => {
             {c.tiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`flex flex-col p-8 bg-card border ${tier.highlight ? 'border-primary ring-1 ring-primary' : 'border-border'}`}
+                className={`relative flex flex-col p-8 bg-card border ${tier.highlight ? 'border-primary ring-1 ring-primary' : 'border-border'}`}
               >
+                {tier.highlight && (
+                  <span className="absolute -top-3 left-8 inline-block px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-wider rounded-full">
+                    {c.popular}
+                  </span>
+                )}
                 <h3 className="font-display text-2xl font-semibold mb-2">{tier.name}</h3>
                 <p className="font-display text-3xl text-primary mb-6">{tier.price}</p>
                 <ul className="space-y-3 mb-8 flex-1">
@@ -137,6 +142,21 @@ const ForBrands = () => {
               </blockquote>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 md:py-24 bg-background border-t border-border">
+        <div className="container-wide max-w-3xl">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.faqTitle}</h2>
+          <dl className="divide-y divide-border border-y border-border">
+            {c.faq.map((item) => (
+              <div key={item.q} className="py-6">
+                <dt className="font-display text-lg md:text-xl font-semibold mb-2">{item.q}</dt>
+                <dd className="text-muted-foreground leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
