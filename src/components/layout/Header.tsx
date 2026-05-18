@@ -16,7 +16,7 @@ export function Header() {
   const navLinks = [
     { href: '/brands', label: t('nav.makers') },
     { href: '/blog', label: t('nav.journal') },
-    { href: '/destinations', label: t('nav.regions') },
+    { href: '/regions', label: t('nav.regions') },
     { href: '/products?category=food', label: t('nav.foodDrink') },
   ];
 
