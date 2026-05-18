@@ -25,14 +25,36 @@ const ForBrands = () => {
         { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
       ],
       popular: 'Most popular',
-      faqTitle: 'Common questions',
-      faq: [
-        { q: 'How long is the commitment?', a: 'Monthly, cancel anytime. No long-term contracts.' },
-        { q: 'Who writes the editorial story?', a: 'We write it based on a short briefing from you; no effort required on your side.' },
-        { q: 'How much traffic does BayernOriginal get?', a: "We're growing fast, contact us for current numbers and referral data." },
-        { q: 'Can I upgrade or downgrade my plan?', a: 'Yes, anytime. Just get in touch.' },
-        { q: 'What does "featured" placement mean?', a: 'Your brand appears at the top of the homepage makers section and in the category you belong to.' },
-        { q: 'Are the testimonials from real makers?', a: "These are illustrative examples. We'll be happy to connect you with current partners on request." },
+      faqEyebrow: 'Support & FAQ',
+      faqTitle: 'Common\nquestions',
+      faqIntro: 'Everything you need to know about partnering with BayernOriginal.',
+      faqContactLine: "Can't find what you're looking for?",
+      faqContactCta: 'Contact our team',
+      faqGroups: [
+        {
+          id: 'membership',
+          label: 'Membership & Plans',
+          items: [
+            { q: 'How long is the commitment?', tag: 'Flexibility', a: 'Monthly, cancel anytime. No long-term contracts — you stay because it works, not because you have to.' },
+            { q: 'Can I upgrade or downgrade my plan?', tag: 'Plans', a: 'Yes, anytime. Just get in touch and the change takes effect from your next billing cycle.' },
+          ],
+        },
+        {
+          id: 'visibility',
+          label: 'Visibility & Reach',
+          items: [
+            { q: 'How much traffic does BayernOriginal get?', tag: 'Audience', a: "We're growing fast. Contact us for current numbers and the referral data we share with partners." },
+            { q: 'What does "featured" placement mean?', tag: 'Placement', a: 'Your brand appears at the top of the homepage makers section and at the top of the category you belong to.' },
+          ],
+        },
+        {
+          id: 'content',
+          label: 'Content & Trust',
+          items: [
+            { q: 'Who writes the editorial story?', tag: 'Editorial', a: 'We do — based on a short briefing from you. No drafts to write, no effort on your side beyond a conversation.' },
+            { q: 'Are the testimonials from real makers?', tag: 'Trust', a: "These are illustrative examples. We'll happily connect you with current partners on request." },
+          ],
+        },
       ],
       formTitle: 'Tell us about your brand',
       sentMsg: 'Thanks — we’ll be in touch within 48 hours.',
@@ -53,14 +75,36 @@ const ForBrands = () => {
         { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
       ],
       popular: 'Am beliebtesten',
-      faqTitle: 'Häufige Fragen',
-      faq: [
-        { q: 'Wie lange ist die Laufzeit?', a: 'Monatlich, jederzeit kündbar. Keine Langzeitverträge.' },
-        { q: 'Wer schreibt die Editorial-Story?', a: 'Wir schreiben sie auf Basis eines kurzen Briefings von Ihnen; kein Aufwand auf Ihrer Seite.' },
-        { q: 'Wie viel Traffic hat BayernOriginal?', a: 'Wir wachsen schnell — kontaktieren Sie uns für aktuelle Zahlen und Referral-Daten.' },
-        { q: 'Kann ich meinen Plan upgraden oder downgraden?', a: 'Ja, jederzeit. Melden Sie sich einfach bei uns.' },
-        { q: 'Was bedeutet „Featured“-Platzierung?', a: 'Ihre Marke erscheint oben im Macher-Bereich der Startseite und in Ihrer Kategorie.' },
-        { q: 'Sind die Testimonials von echten Machern?', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+      faqEyebrow: 'Support & FAQ',
+      faqTitle: 'Häufige\nFragen',
+      faqIntro: 'Alles, was Sie über eine Partnerschaft mit BayernOriginal wissen müssen.',
+      faqContactLine: 'Nicht das gefunden, was Sie suchen?',
+      faqContactCta: 'Kontaktieren Sie uns',
+      faqGroups: [
+        {
+          id: 'membership',
+          label: 'Mitgliedschaft & Pläne',
+          items: [
+            { q: 'Wie lange ist die Laufzeit?', tag: 'Flexibilität', a: 'Monatlich, jederzeit kündbar. Keine Langzeitverträge — Sie bleiben, weil es funktioniert.' },
+            { q: 'Kann ich meinen Plan upgraden oder downgraden?', tag: 'Pläne', a: 'Ja, jederzeit. Melden Sie sich einfach bei uns; die Änderung gilt ab dem nächsten Abrechnungszeitraum.' },
+          ],
+        },
+        {
+          id: 'visibility',
+          label: 'Sichtbarkeit & Reichweite',
+          items: [
+            { q: 'Wie viel Traffic hat BayernOriginal?', tag: 'Publikum', a: 'Wir wachsen schnell. Kontaktieren Sie uns für aktuelle Zahlen und die Referral-Daten, die wir mit Partnern teilen.' },
+            { q: 'Was bedeutet „Featured"-Platzierung?', tag: 'Platzierung', a: 'Ihre Marke erscheint oben im Macher-Bereich der Startseite und oben in Ihrer Kategorie.' },
+          ],
+        },
+        {
+          id: 'content',
+          label: 'Inhalt & Vertrauen',
+          items: [
+            { q: 'Wer schreibt die Editorial-Story?', tag: 'Redaktion', a: 'Wir — auf Basis eines kurzen Briefings von Ihnen. Keine Entwürfe, kein Aufwand außer einem Gespräch.' },
+            { q: 'Sind die Testimonials von echten Machern?', tag: 'Vertrauen', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+          ],
+        },
       ],
       formTitle: 'Erzählen Sie uns von Ihrer Marke',
       sentMsg: 'Danke — wir melden uns innerhalb von 48 Stunden.',
