@@ -24,6 +24,7 @@ export interface Destination {
   content_en: string | null;
   content_de: string | null;
   region: string | null;
+  region_key: string | null;
   image_url: string | null;
   latitude: number | null;
   longitude: number | null;

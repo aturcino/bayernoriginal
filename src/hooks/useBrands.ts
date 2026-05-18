@@ -12,6 +12,7 @@ export interface Brand {
   logo_url: string | null;
   cover_image_url: string | null;
   region: string | null;
+  region_key: string | null;
   website: string | null;
   subscription_tier: 'free' | 'premium' | 'enterprise';
   subscription_expires_at: string | null;
