@@ -97,6 +97,29 @@ const Products = () => {
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
       <div className="container-wide py-4 md:py-12">
+        {/* Active brand filter banner */}
+        {activeBrand && brands && (() => {
+          const b = brands.find((x) => x.slug === activeBrand);
+          if (!b) return null;
+          return (
+            <div className="mb-4 md:mb-6 flex items-center gap-3 text-sm">
+              <span className="text-muted-foreground">
+                {language === 'de' ? 'Produkte von' : 'Showing products by'}
+              </span>
+              <span className="inline-flex items-center gap-2 px-3 py-1 bg-card border border-border rounded-full">
+                <span className="font-medium">{b.name}</span>
+                <button
+                  onClick={() => updateFilter('brand', '')}
+                  aria-label="Clear brand filter"
+                  className="text-muted-foreground hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </span>
+            </div>
+          );
+        })()}
+
         {/* Mobile Header - Compact */}
         <div className="flex items-center justify-between mb-4 md:mb-8">
           <div>
