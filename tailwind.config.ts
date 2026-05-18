@@ -47,7 +47,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Custom FromBayern palette - Bavarian blue & white
         cream: {
           DEFAULT: "hsl(var(--cream))",
           dark: "hsl(var(--cream-dark))",
@@ -56,6 +55,17 @@ export default {
           DEFAULT: "hsl(var(--charcoal))",
           light: "hsl(var(--charcoal-light))",
         },
+        "alpine-green": {
+          DEFAULT: "hsl(var(--alpine-green))",
+          light: "hsl(var(--alpine-green-light))",
+          dark: "hsl(var(--alpine-green-dark))",
+        },
+        honey: {
+          DEFAULT: "hsl(var(--honey))",
+          light: "hsl(var(--honey-light))",
+          dark: "hsl(var(--honey-dark))",
+        },
+        // legacy aliases
         "bavarian-blue": {
           DEFAULT: "hsl(var(--bavarian-blue))",
           light: "hsl(var(--bavarian-blue-light))",
@@ -82,7 +92,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Fraunces', 'serif'],
+        display: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
         body: ['DM Sans', 'sans-serif'],
       },
       borderRadius: {

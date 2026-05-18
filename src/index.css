@@ -2,122 +2,130 @@
 @tailwind components;
 @tailwind utilities;
 
-/* FromBayern Design System
-   Bavarian blue and white - clean, proud, traditional
-   Colors in HSL format only
+/* BayernOriginal Design System
+   Warm editorial cream + alpine green + amber honey
+   Magazine-meets-maker-directory aesthetic
 */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 @layer base {
   :root {
-    /* Bavarian blue and white palette */
-    --background: 210 40% 98%;
-    --foreground: 215 25% 15%;
+    /* Warm cream + editorial palette */
+    --background: 38 35% 95%;        /* #F7F4EF warm cream */
+    --foreground: 30 15% 15%;        /* warm near-black */
 
-    --card: 210 35% 96%;
-    --card-foreground: 215 25% 15%;
+    --card: 38 30% 97%;
+    --card-foreground: 30 15% 15%;
 
-    --popover: 210 40% 98%;
-    --popover-foreground: 215 25% 15%;
+    --popover: 38 35% 95%;
+    --popover-foreground: 30 15% 15%;
 
-    /* Bavarian blue primary */
-    --primary: 210 80% 45%;
-    --primary-foreground: 210 40% 98%;
+    /* Alpine green primary */
+    --primary: 89 57% 20%;           /* #2D5016 */
+    --primary-foreground: 38 40% 96%;
 
-    /* Light blue secondary */
-    --secondary: 210 50% 92%;
-    --secondary-foreground: 210 60% 30%;
+    /* Soft warm secondary */
+    --secondary: 38 25% 88%;
+    --secondary-foreground: 30 15% 15%;
 
-    /* Muted cool grays */
-    --muted: 210 25% 93%;
-    --muted-foreground: 215 15% 45%;
+    /* Warm muted neutrals */
+    --muted: 35 20% 90%;
+    --muted-foreground: 30 10% 40%;
 
-    /* Soft accent */
-    --accent: 210 40% 94%;
-    --accent-foreground: 215 25% 15%;
+    /* Honey/amber accent */
+    --accent: 35 78% 41%;            /* #BA7517 */
+    --accent-foreground: 38 40% 96%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 38 40% 96%;
 
-    --border: 210 25% 88%;
-    --input: 210 25% 88%;
-    --ring: 210 80% 45%;
+    /* Warm 1px borders */
+    --border: 35 20% 82%;
+    --input: 35 20% 82%;
+    --ring: 89 57% 20%;
 
     --radius: 0.5rem;
 
-    /* Custom tokens */
-    --cream: 210 40% 98%;
-    --cream-dark: 210 30% 94%;
-    --charcoal: 215 25% 15%;
-    --charcoal-light: 215 20% 30%;
-    --bavarian-blue: 210 80% 45%;
-    --bavarian-blue-light: 210 70% 60%;
-    --bavarian-blue-dark: 210 85% 35%;
-    --sky: 200 60% 75%;
-    --sky-light: 200 50% 90%;
-    --sky-dark: 200 50% 40%;
-    --gold: 45 85% 55%;
-    --gold-light: 45 70% 85%;
+    /* Custom semantic tokens */
+    --cream: 38 35% 95%;
+    --cream-dark: 35 25% 88%;
+    --charcoal: 30 15% 15%;
+    --charcoal-light: 30 12% 28%;
+    --alpine-green: 89 57% 20%;
+    --alpine-green-light: 89 40% 32%;
+    --alpine-green-dark: 89 60% 14%;
+    --honey: 35 78% 41%;
+    --honey-light: 38 70% 60%;
+    --honey-dark: 32 75% 32%;
+    /* Legacy aliases */
+    --bavarian-blue: 89 57% 20%;
+    --bavarian-blue-light: 89 40% 32%;
+    --bavarian-blue-dark: 89 60% 14%;
+    --sky: 38 35% 95%;
+    --sky-light: 38 30% 97%;
+    --sky-dark: 35 20% 82%;
+    --gold: 35 78% 41%;
+    --gold-light: 38 70% 60%;
 
-    /* Typography */
-    --font-display: 'Fraunces', serif;
+    /* Typography — editorial serif + sans */
+    --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
     --font-body: 'DM Sans', sans-serif;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.03);
-    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.05), 0 2px 4px -2px hsl(215 25% 15% / 0.05);
-    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.08), 0 4px 6px -4px hsl(215 25% 15% / 0.05);
-    --shadow-xl: 0 20px 25px -5px hsl(215 25% 15% / 0.1), 0 8px 10px -6px hsl(215 25% 15% / 0.05);
+    /* Soft, almost no-shadow (we use borders instead) */
+    --shadow-sm: 0 0 0 1px hsl(35 20% 82% / 0.6);
+    --shadow-md: 0 0 0 1px hsl(35 20% 82% / 0.7);
+    --shadow-lg: 0 0 0 1px hsl(35 20% 78% / 0.8);
+    --shadow-xl: 0 0 0 1px hsl(35 20% 75% / 0.9);
 
-    /* Sidebar - keeping for compatibility */
-    --sidebar-background: 210 40% 98%;
-    --sidebar-foreground: 215 25% 15%;
-    --sidebar-primary: 210 80% 45%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 210 40% 94%;
-    --sidebar-accent-foreground: 215 25% 15%;
-    --sidebar-border: 210 25% 88%;
-    --sidebar-ring: 210 80% 45%;
+    /* Sidebar */
+    --sidebar-background: 38 35% 95%;
+    --sidebar-foreground: 30 15% 15%;
+    --sidebar-primary: 89 57% 20%;
+    --sidebar-primary-foreground: 38 40% 96%;
+    --sidebar-accent: 35 25% 90%;
+    --sidebar-accent-foreground: 30 15% 15%;
+    --sidebar-border: 35 20% 82%;
+    --sidebar-ring: 89 57% 20%;
   }
 
   .dark {
-    --background: 215 30% 10%;
-    --foreground: 210 30% 95%;
+    --background: 30 18% 10%;
+    --foreground: 38 25% 92%;
 
-    --card: 215 25% 14%;
-    --card-foreground: 210 30% 95%;
+    --card: 30 18% 14%;
+    --card-foreground: 38 25% 92%;
 
-    --popover: 215 30% 10%;
-    --popover-foreground: 210 30% 95%;
+    --popover: 30 18% 10%;
+    --popover-foreground: 38 25% 92%;
 
-    --primary: 210 70% 55%;
-    --primary-foreground: 215 30% 10%;
+    --primary: 89 45% 45%;
+    --primary-foreground: 30 18% 10%;
 
-    --secondary: 210 25% 20%;
-    --secondary-foreground: 210 30% 85%;
+    --secondary: 30 15% 20%;
+    --secondary-foreground: 38 25% 92%;
 
-    --muted: 215 20% 18%;
-    --muted-foreground: 210 20% 60%;
+    --muted: 30 12% 18%;
+    --muted-foreground: 38 15% 65%;
 
-    --accent: 210 35% 20%;
-    --accent-foreground: 210 30% 95%;
+    --accent: 35 75% 50%;
+    --accent-foreground: 30 18% 10%;
 
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 210 30% 95%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 38 25% 92%;
 
-    --border: 215 20% 20%;
-    --input: 215 20% 20%;
-    --ring: 210 70% 55%;
+    --border: 30 15% 22%;
+    --input: 30 15% 22%;
+    --ring: 89 45% 45%;
 
-    --sidebar-background: 215 30% 10%;
-    --sidebar-foreground: 210 30% 95%;
-    --sidebar-primary: 210 70% 55%;
-    --sidebar-primary-foreground: 215 30% 10%;
-    --sidebar-accent: 210 35% 20%;
-    --sidebar-accent-foreground: 210 30% 95%;
-    --sidebar-border: 215 20% 20%;
-    --sidebar-ring: 210 70% 55%;
+    --sidebar-background: 30 18% 10%;
+    --sidebar-foreground: 38 25% 92%;
+    --sidebar-primary: 89 45% 45%;
+    --sidebar-primary-foreground: 30 18% 10%;
+    --sidebar-accent: 30 15% 20%;
+    --sidebar-accent-foreground: 38 25% 92%;
+    --sidebar-border: 30 15% 22%;
+    --sidebar-ring: 89 45% 45%;
   }
 }
 
@@ -137,7 +145,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    @apply tracking-tight font-semibold;
+    @apply tracking-tight;
+    font-weight: 600;
   }
 
   h1 {
@@ -167,24 +176,35 @@
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-bavarian-blue to-bavarian-blue-dark;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-alpine-green-dark;
   }
 
   .card-hover {
-    @apply transition-all duration-300 ease-out hover:shadow-lg hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out hover:border-primary/40;
   }
 
   .link-underline {
     @apply relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
   }
 
-  /* Clean section backgrounds - no patterns */
   .section-alt {
-    background-color: hsl(var(--muted) / 0.5);
+    background-color: hsl(var(--cream-dark) / 0.5);
   }
 
   .section-primary {
-    background-color: hsl(var(--primary) / 0.03);
+    background-color: hsl(var(--primary) / 0.04);
+  }
+
+  .badge-region {
+    @apply inline-flex items-center px-2.5 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-sm;
+    background-color: hsl(var(--honey) / 0.12);
+    color: hsl(var(--honey-dark));
+  }
+
+  .badge-category {
+    @apply inline-flex items-center px-2.5 py-1 text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-sm;
+    background-color: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
   }
 }
 
