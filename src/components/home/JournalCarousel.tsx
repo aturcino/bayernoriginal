@@ -85,6 +85,9 @@ export function JournalCarousel() {
                     })
                   : null;
                 const category = (article as any).category;
+                const categoryName = category
+                  ? (language === 'de' ? category.name_de : category.name_en)
+                  : null;
 
                 return (
                   <div key={article.id} className="min-w-0 shrink-0 grow-0 pl-6 basis-[90%] sm:basis-1/2 lg:basis-[40%]">
@@ -102,9 +105,9 @@ export function JournalCarousel() {
                             <CalendarDays className="h-10 w-10" />
                           </div>
                         )}
-                        {category && (
+                        {categoryName && (
                           <span className="absolute top-3 left-3 badge-category bg-background/90">
-                            {category}
+                            {categoryName}
                           </span>
                         )}
                       </div>
