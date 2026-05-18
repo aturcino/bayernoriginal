@@ -25,14 +25,36 @@ const ForBrands = () => {
         { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
       ],
       popular: 'Most popular',
-      faqTitle: 'Common questions',
-      faq: [
-        { q: 'How long is the commitment?', a: 'Monthly, cancel anytime. No long-term contracts.' },
-        { q: 'Who writes the editorial story?', a: 'We write it based on a short briefing from you; no effort required on your side.' },
-        { q: 'How much traffic does BayernOriginal get?', a: "We're growing fast, contact us for current numbers and referral data." },
-        { q: 'Can I upgrade or downgrade my plan?', a: 'Yes, anytime. Just get in touch.' },
-        { q: 'What does "featured" placement mean?', a: 'Your brand appears at the top of the homepage makers section and in the category you belong to.' },
-        { q: 'Are the testimonials from real makers?', a: "These are illustrative examples. We'll be happy to connect you with current partners on request." },
+      faqEyebrow: 'Support & FAQ',
+      faqTitle: 'Common\nquestions',
+      faqIntro: 'Everything you need to know about partnering with BayernOriginal.',
+      faqContactLine: "Can't find what you're looking for?",
+      faqContactCta: 'Contact our team',
+      faqGroups: [
+        {
+          id: 'membership',
+          label: 'Membership & Plans',
+          items: [
+            { q: 'How long is the commitment?', tag: 'Flexibility', a: 'Monthly, cancel anytime. No long-term contracts — you stay because it works, not because you have to.' },
+            { q: 'Can I upgrade or downgrade my plan?', tag: 'Plans', a: 'Yes, anytime. Just get in touch and the change takes effect from your next billing cycle.' },
+          ],
+        },
+        {
+          id: 'visibility',
+          label: 'Visibility & Reach',
+          items: [
+            { q: 'How much traffic does BayernOriginal get?', tag: 'Audience', a: "We're growing fast. Contact us for current numbers and the referral data we share with partners." },
+            { q: 'What does "featured" placement mean?', tag: 'Placement', a: 'Your brand appears at the top of the homepage makers section and at the top of the category you belong to.' },
+          ],
+        },
+        {
+          id: 'content',
+          label: 'Content & Trust',
+          items: [
+            { q: 'Who writes the editorial story?', tag: 'Editorial', a: 'We do — based on a short briefing from you. No drafts to write, no effort on your side beyond a conversation.' },
+            { q: 'Are the testimonials from real makers?', tag: 'Trust', a: "These are illustrative examples. We'll happily connect you with current partners on request." },
+          ],
+        },
       ],
       formTitle: 'Tell us about your brand',
       sentMsg: 'Thanks — we’ll be in touch within 48 hours.',
@@ -53,14 +75,36 @@ const ForBrands = () => {
         { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
       ],
       popular: 'Am beliebtesten',
-      faqTitle: 'Häufige Fragen',
-      faq: [
-        { q: 'Wie lange ist die Laufzeit?', a: 'Monatlich, jederzeit kündbar. Keine Langzeitverträge.' },
-        { q: 'Wer schreibt die Editorial-Story?', a: 'Wir schreiben sie auf Basis eines kurzen Briefings von Ihnen; kein Aufwand auf Ihrer Seite.' },
-        { q: 'Wie viel Traffic hat BayernOriginal?', a: 'Wir wachsen schnell — kontaktieren Sie uns für aktuelle Zahlen und Referral-Daten.' },
-        { q: 'Kann ich meinen Plan upgraden oder downgraden?', a: 'Ja, jederzeit. Melden Sie sich einfach bei uns.' },
-        { q: 'Was bedeutet „Featured“-Platzierung?', a: 'Ihre Marke erscheint oben im Macher-Bereich der Startseite und in Ihrer Kategorie.' },
-        { q: 'Sind die Testimonials von echten Machern?', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+      faqEyebrow: 'Support & FAQ',
+      faqTitle: 'Häufige\nFragen',
+      faqIntro: 'Alles, was Sie über eine Partnerschaft mit BayernOriginal wissen müssen.',
+      faqContactLine: 'Nicht das gefunden, was Sie suchen?',
+      faqContactCta: 'Kontaktieren Sie uns',
+      faqGroups: [
+        {
+          id: 'membership',
+          label: 'Mitgliedschaft & Pläne',
+          items: [
+            { q: 'Wie lange ist die Laufzeit?', tag: 'Flexibilität', a: 'Monatlich, jederzeit kündbar. Keine Langzeitverträge — Sie bleiben, weil es funktioniert.' },
+            { q: 'Kann ich meinen Plan upgraden oder downgraden?', tag: 'Pläne', a: 'Ja, jederzeit. Melden Sie sich einfach bei uns; die Änderung gilt ab dem nächsten Abrechnungszeitraum.' },
+          ],
+        },
+        {
+          id: 'visibility',
+          label: 'Sichtbarkeit & Reichweite',
+          items: [
+            { q: 'Wie viel Traffic hat BayernOriginal?', tag: 'Publikum', a: 'Wir wachsen schnell. Kontaktieren Sie uns für aktuelle Zahlen und die Referral-Daten, die wir mit Partnern teilen.' },
+            { q: 'Was bedeutet „Featured"-Platzierung?', tag: 'Platzierung', a: 'Ihre Marke erscheint oben im Macher-Bereich der Startseite und oben in Ihrer Kategorie.' },
+          ],
+        },
+        {
+          id: 'content',
+          label: 'Inhalt & Vertrauen',
+          items: [
+            { q: 'Wer schreibt die Editorial-Story?', tag: 'Redaktion', a: 'Wir — auf Basis eines kurzen Briefings von Ihnen. Keine Entwürfe, kein Aufwand außer einem Gespräch.' },
+            { q: 'Sind die Testimonials von echten Machern?', tag: 'Vertrauen', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+          ],
+        },
       ],
       formTitle: 'Erzählen Sie uns von Ihrer Marke',
       sentMsg: 'Danke — wir melden uns innerhalb von 48 Stunden.',
@@ -145,18 +189,77 @@ const ForBrands = () => {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-16 md:py-24 bg-background border-t border-border">
-        <div className="container-wide max-w-3xl">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.faqTitle}</h2>
-          <dl className="divide-y divide-border border-y border-border">
-            {c.faq.map((item) => (
-              <div key={item.q} className="py-6">
-                <dt className="font-display text-lg md:text-xl font-semibold mb-2">{item.q}</dt>
-                <dd className="text-muted-foreground leading-relaxed">{item.a}</dd>
+      {/* FAQ — editorial side-nav layout */}
+      <section id="faq" className="py-20 md:py-28 bg-background border-t border-border">
+        <div className="container-wide max-w-6xl">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
+            {/* Sticky sidebar */}
+            <aside className="md:col-span-4 lg:col-span-3">
+              <div className="md:sticky md:top-24 space-y-8">
+                <div className="space-y-3">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary/70">
+                    {c.faqEyebrow}
+                  </span>
+                  <h2 className="font-display text-4xl md:text-5xl font-semibold text-primary leading-[1.05] tracking-tight whitespace-pre-line">
+                    {c.faqTitle}
+                  </h2>
+                  <p className="text-muted-foreground text-base leading-relaxed pt-2">
+                    {c.faqIntro}
+                  </p>
+                </div>
+
+                <nav className="flex flex-col space-y-4 pt-8 border-t border-border">
+                  {c.faqGroups.map((g) => (
+                    <a
+                      key={g.id}
+                      href={`#${g.id}`}
+                      className="group inline-flex items-center gap-3 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-current opacity-60 group-hover:opacity-100 group-hover:scale-125 transition-all" />
+                      {g.label}
+                    </a>
+                  ))}
+                </nav>
+
+                <div className="pt-8 border-t border-border">
+                  <p className="text-xs italic text-muted-foreground">{c.faqContactLine}</p>
+                  <a
+                    href="#contact"
+                    className="inline-block mt-2 text-sm font-semibold text-primary border-b border-primary pb-0.5 hover:border-transparent transition-all"
+                  >
+                    {c.faqContactCta}
+                  </a>
+                </div>
               </div>
-            ))}
-          </dl>
+            </aside>
+
+            {/* Q&A column */}
+            <div className="md:col-span-8 lg:col-span-9 space-y-16">
+              {c.faqGroups.map((group, gIdx) => (
+                <div
+                  key={group.id}
+                  id={group.id}
+                  className={`space-y-12 scroll-mt-24 ${gIdx > 0 ? 'border-t border-border pt-16' : ''}`}
+                >
+                  {group.items.map((item) => (
+                    <div key={item.q} className="flex flex-col gap-5">
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="font-display text-2xl md:text-3xl font-medium text-primary leading-tight">
+                          {item.q}
+                        </h3>
+                        <span className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground px-2 py-1 border border-border rounded shrink-0">
+                          {item.tag}
+                        </span>
+                      </div>
+                      <p className="text-lg text-foreground/80 leading-relaxed max-w-2xl">
+                        {item.a}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
