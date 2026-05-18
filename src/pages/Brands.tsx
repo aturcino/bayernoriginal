@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
@@ -8,15 +8,29 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useProducts } from '@/hooks/useProducts';
+import { REGIONS, getRegionLabel } from '@/data/regions';
 import { cn } from '@/lib/utils';
 
 const Brands = () => {
   const { t, language } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
-  const [activeRegion, setActiveRegion] = useState('');
+  const [activeRegionKey, setActiveRegionKey] = useState(searchParams.get('region') || '');
   const [searchExpanded, setSearchExpanded] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(true);
+
+  useEffect(() => {
+    setActiveRegionKey(searchParams.get('region') || '');
+  }, [searchParams]);
+
+  const setRegion = (key: string) => {
+    if (key) {
+      setSearchParams({ region: key });
+    } else {
+      setSearchParams({});
+    }
+  };
 
   const { data: brands, isLoading: brandsLoading } = useBrands();
   const { data: categories, isLoading: categoriesLoading } = useCategories();
