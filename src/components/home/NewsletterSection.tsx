@@ -42,8 +42,6 @@ export function NewsletterSection() {
               </button>
             </form>
           )}
-
-          <p className="mt-6 text-sm text-primary-foreground/60">{t('news.trust')}</p>
         </div>
       </div>
     </section>
