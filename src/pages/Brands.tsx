@@ -8,7 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useProducts } from '@/hooks/useProducts';
-import { REGIONS, getRegionLabel } from '@/data/regions';
+import { REGIONS } from '@/data/regions';
 import { cn } from '@/lib/utils';
 
 const Brands = () => {
