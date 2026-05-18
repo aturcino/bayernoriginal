@@ -1,8 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
-import { MapPin, ExternalLink, ArrowLeft, Loader2 } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowLeft, Loader2, ArrowRight } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
-import { ProductCard } from '@/components/products/ProductCard';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrand } from '@/hooks/useBrands';
