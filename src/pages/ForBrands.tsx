@@ -24,6 +24,16 @@ const ForBrands = () => {
         { quote: '“Within a month of being featured we tripled our direct website traffic from German visitors.”', name: 'Elena, ceramic studio in Chiemgau' },
         { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
       ],
+      popular: 'Most popular',
+      faqTitle: 'Common questions',
+      faq: [
+        { q: 'How long is the commitment?', a: 'Monthly, cancel anytime. No long-term contracts.' },
+        { q: 'Who writes the editorial story?', a: 'We write it based on a short briefing from you; no effort required on your side.' },
+        { q: 'How much traffic does BayernOriginal get?', a: "We're growing fast, contact us for current numbers and referral data." },
+        { q: 'Can I upgrade or downgrade my plan?', a: 'Yes, anytime. Just get in touch.' },
+        { q: 'What does "featured" placement mean?', a: 'Your brand appears at the top of the homepage makers section and in the category you belong to.' },
+        { q: 'Are the testimonials from real makers?', a: "These are illustrative examples. We'll be happy to connect you with current partners on request." },
+      ],
       formTitle: 'Tell us about your brand',
       sentMsg: 'Thanks — we’ll be in touch within 48 hours.',
       labels: { name: 'Your name', brand: 'Brand name', email: 'Email', message: 'About your craft', send: 'Send inquiry' },
@@ -41,6 +51,16 @@ const ForBrands = () => {
       testimonials: [
         { quote: '„Innerhalb eines Monats nach unserem Feature hat sich unser deutscher Direkt-Traffic verdreifacht.“', name: 'Elena, Keramikstudio im Chiemgau' },
         { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
+      ],
+      popular: 'Am beliebtesten',
+      faqTitle: 'Häufige Fragen',
+      faq: [
+        { q: 'Wie lange ist die Laufzeit?', a: 'Monatlich, jederzeit kündbar. Keine Langzeitverträge.' },
+        { q: 'Wer schreibt die Editorial-Story?', a: 'Wir schreiben sie auf Basis eines kurzen Briefings von Ihnen; kein Aufwand auf Ihrer Seite.' },
+        { q: 'Wie viel Traffic hat BayernOriginal?', a: 'Wir wachsen schnell — kontaktieren Sie uns für aktuelle Zahlen und Referral-Daten.' },
+        { q: 'Kann ich meinen Plan upgraden oder downgraden?', a: 'Ja, jederzeit. Melden Sie sich einfach bei uns.' },
+        { q: 'Was bedeutet „Featured“-Platzierung?', a: 'Ihre Marke erscheint oben im Macher-Bereich der Startseite und in Ihrer Kategorie.' },
+        { q: 'Sind die Testimonials von echten Machern?', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
       ],
       formTitle: 'Erzählen Sie uns von Ihrer Marke',
       sentMsg: 'Danke — wir melden uns innerhalb von 48 Stunden.',
@@ -80,8 +100,13 @@ const ForBrands = () => {
             {c.tiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`flex flex-col p-8 bg-card border ${tier.highlight ? 'border-primary ring-1 ring-primary' : 'border-border'}`}
+                className={`relative flex flex-col p-8 bg-card border ${tier.highlight ? 'border-primary ring-1 ring-primary' : 'border-border'}`}
               >
+                {tier.highlight && (
+                  <span className="absolute -top-3 left-8 inline-block px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold uppercase tracking-wider rounded-full">
+                    {c.popular}
+                  </span>
+                )}
                 <h3 className="font-display text-2xl font-semibold mb-2">{tier.name}</h3>
                 <p className="font-display text-3xl text-primary mb-6">{tier.price}</p>
                 <ul className="space-y-3 mb-8 flex-1">
@@ -117,6 +142,21 @@ const ForBrands = () => {
               </blockquote>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 md:py-24 bg-background border-t border-border">
+        <div className="container-wide max-w-3xl">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.faqTitle}</h2>
+          <dl className="divide-y divide-border border-y border-border">
+            {c.faq.map((item) => (
+              <div key={item.q} className="py-6">
+                <dt className="font-display text-lg md:text-xl font-semibold mb-2">{item.q}</dt>
+                <dd className="text-muted-foreground leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

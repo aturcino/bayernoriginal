@@ -18,8 +18,9 @@ export function Footer() {
   ];
 
   const companyLinks = [
-    { href: '/about', label: t('nav.about') },
     { href: '/contact', label: 'Contact' },
+    { href: '/about', label: t('nav.about') },
+    { href: '/blog', label: t('nav.journal') },
     { href: '/imprint', label: t('footer.imprint') },
   ];
 

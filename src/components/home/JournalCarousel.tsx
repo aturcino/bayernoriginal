@@ -50,7 +50,8 @@ export function JournalCarousel() {
     );
   }
 
-  if (!articles || articles.length === 0) return null;
+  const homepageArticles = articles?.slice(0, 3);
+  if (!homepageArticles || homepageArticles.length === 0) return null;
 
   return (
     <section className="py-12 md:py-24 bg-background border-t border-border">
@@ -76,7 +77,7 @@ export function JournalCarousel() {
         <div className="relative group">
           <div ref={emblaRef} className="overflow-hidden">
             <div className="flex -ml-6">
-              {articles.map((article) => {
+              {homepageArticles.map((article) => {
                 const title = language === 'de' ? article.title_de : article.title_en;
                 const excerpt = language === 'de' ? article.excerpt_de : article.excerpt_en;
                 const date = article.published_at
