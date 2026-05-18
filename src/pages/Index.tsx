@@ -2,11 +2,14 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
-import { ValueProps } from '@/components/home/ValueProps';
+import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
+import { BrowseByRegion } from '@/components/home/BrowseByRegion';
 import { FeaturedProducts } from '@/components/home/FeaturedProducts';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
 import { JournalCarousel } from '@/components/home/JournalCarousel';
+import { NewsletterSection } from '@/components/home/NewsletterSection';
 import { FeaturedBrands } from '@/components/home/FeaturedBrands';
+import { ValueProps } from '@/components/home/ValueProps';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const structuredData = {
@@ -17,103 +20,43 @@ const structuredData = {
       "@id": "https://bayernoriginal.de/#website",
       "url": "https://bayernoriginal.de",
       "name": "BayernOriginal",
-      "description": "Explore Bavaria's top travel destinations, authentic local products, and curated brands.",
-      "inLanguage": ["en", "de"],
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://bayernoriginal.de/products?search={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "description": "An independent editorial platform celebrating authentic Bavarian makers, craft, and culture.",
+      "inLanguage": ["en", "de"]
     },
     {
       "@type": "Organization",
       "@id": "https://bayernoriginal.de/#organization",
       "name": "BayernOriginal",
       "url": "https://bayernoriginal.de",
-      "logo": "https://bayernoriginal.de/favicon.ico",
-      "sameAs": []
-    },
-    {
-      "@type": "TouristDestination",
-      "@id": "https://bayernoriginal.de/#destination",
-      "name": "Bavaria, Germany",
-      "alternateName": "Bayern, Deutschland",
-      "description": "From Alpine peaks and crystal-clear lakes to medieval cities and Franconian vineyards — discover one of Europe's most diverse travel regions.",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 48.7904,
-        "longitude": 11.4979
-      },
-      "containedInPlace": {
-        "@type": "Country",
-        "name": "Germany"
-      },
-      "touristType": [
-        "Cultural tourism",
-        "Nature tourism",
-        "Food & drink tourism",
-        "Adventure tourism"
-      ],
-      "includesAttraction": [
-        {
-          "@type": "TouristAttraction",
-          "name": "Bavarian Alps",
-          "description": "Charming Alpine towns surrounded by dramatic peaks and lush green meadows."
-        },
-        {
-          "@type": "TouristAttraction",
-          "name": "Historic Bavarian Cities",
-          "description": "Medieval architecture, cobblestone streets, and centuries of Bavarian heritage."
-        },
-        {
-          "@type": "TouristAttraction",
-          "name": "Bavarian Lakes",
-          "description": "Crystal-clear Alpine lakes framed by mountains, perfect for relaxation and water sports."
-        },
-        {
-          "@type": "TouristAttraction",
-          "name": "Franconian Wine Region",
-          "description": "Rolling vineyards, riverside charm, and world-class Franconian wines."
-        }
-      ]
-    },
-    {
-      "@type": "CollectionPage",
-      "@id": "https://bayernoriginal.de/#webpage",
-      "url": "https://bayernoriginal.de",
-      "name": "BayernOriginal — Discover Bavaria's Destinations, Products & Brands",
-      "isPartOf": { "@id": "https://bayernoriginal.de/#website" },
-      "about": { "@id": "https://bayernoriginal.de/#destination" },
-      "provider": { "@id": "https://bayernoriginal.de/#organization" },
-      "description": "Explore Bavaria's top travel destinations, authentic local products, and curated brands. Discover Alpine towns, lakes, historic cities, and Franconian wine regions.",
-      "inLanguage": ["en", "de"]
+      "logo": "https://bayernoriginal.de/favicon.ico"
     }
   ]
 };
 
 const Index = () => {
   const { language } = useLanguage();
-  
+
   return (
     <Layout>
-      <SEO 
+      <SEO
         title={language === 'de' ? 'Startseite' : 'Home'}
-        description={language === 'de' 
-          ? 'Entdecken Sie Bayerns schönste Reiseziele, authentische Produkte und lokale Marken. Alpenstädte, Seen, historische Städte und fränkische Weinorte erleben.'
-          : 'Explore Bavaria\'s top travel destinations, authentic local products, and curated brands. Discover Alpine towns, lakes, historic cities, and Franconian wine regions.'
+        description={language === 'de'
+          ? 'Bayerns beste Macher, für Sie entdeckt. Authentische Handwerker, Produzenten und Künstler aus ganz Bayern — mit ihren Geschichten.'
+          : "Bavaria's best makers, found for you. Authentic craftspeople, producers, and artisans across Bavaria — with their stories."
         }
         url="/"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
       <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
       <HeroSection />
+      <MakerOfTheWeek />
+      <BrowseByRegion />
       <FeaturedProducts />
       <DestinationsShowcase />
       <JournalCarousel />
+      <NewsletterSection />
       <FeaturedBrands />
       <ValueProps />
     </Layout>

@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X, ChevronDown } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useCategories } from '@/hooks/useCategories';
 import { cn } from '@/lib/utils';
 
 export function Header() {
@@ -11,18 +10,14 @@ export function Header() {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-  
-  const { data: categories } = useCategories();
 
-  // Hide header search on pages that have their own search
   const hideSearch = location.pathname === '/products' || location.pathname === '/brands';
 
   const navLinks = [
-    { href: '/products', label: t('nav.products'), hasSubmenu: true },
-    { href: '/brands', label: t('nav.brands'), hasSubmenu: false },
-    { href: '/destinations', label: t('nav.destinations'), hasSubmenu: false },
-    { href: '/blog', label: 'Journal', hasSubmenu: false },
+    { href: '/brands', label: t('nav.makers') },
+    { href: '/blog', label: t('nav.journal') },
+    { href: '/destinations', label: t('nav.regions') },
+    { href: '/products?category=food', label: t('nav.foodDrink') },
   ];
 
   return (
@@ -30,45 +25,67 @@ export function Header() {
       <div className="container-wide">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <span className="font-display text-xl md:text-2xl font-semibold tracking-tight">
-              Bayern<span className="text-primary">Original</span>
+              Bayern<span className="text-primary italic">Original</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation - removed, links now only in mobile menu */}
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-7 ml-10 mr-auto">
+            {navLinks.map((link) => {
+              const active = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={cn(
+                    'text-sm font-medium tracking-wide transition-colors',
+                    active ? 'text-primary' : 'text-foreground/80 hover:text-primary',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 md:gap-4">
-            {/* Search - hidden on Products/Brands pages */}
+          <div className="flex items-center gap-2 md:gap-3">
             {!hideSearch && (
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="text-muted-foreground hover:text-foreground"
+                className="text-foreground/70 hover:text-primary"
               >
                 <Search className="h-5 w-5" />
                 <span className="sr-only">{t('nav.search')}</span>
               </Button>
             )}
 
-            {/* Language Toggle */}
             <Button
               variant="ghost"
               size="sm"
               onClick={toggleLanguage}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground min-w-[40px]"
+              className="text-sm font-medium text-foreground/70 hover:text-primary min-w-[40px]"
             >
               {language === 'en' ? 'DE' : 'EN'}
             </Button>
 
-            {/* Mobile Menu Toggle */}
+            {/* For Brands CTA */}
+            <Link
+              to="/for-brands"
+              className="hidden md:inline-flex items-center px-4 py-2 text-sm font-medium border border-primary text-primary rounded-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+            >
+              {t('nav.forBrands')}
+            </Link>
+
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-muted-foreground hover:text-foreground"
+              className="md:hidden text-foreground/70"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -87,7 +104,7 @@ export function Header() {
             <input
               type="text"
               placeholder={t('nav.search') + '...'}
-              className="w-full pl-10 pr-4 py-2 bg-muted rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pl-10 pr-4 py-2 bg-muted rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
         </div>
@@ -99,66 +116,24 @@ export function Header() {
             isMenuOpen ? 'max-h-[500px]' : 'max-h-0 border-t-0'
           )}
         >
-          <nav className="flex flex-col py-4 gap-3">
+          <nav className="flex flex-col py-4 gap-1">
             {navLinks.map((link) => (
-              <div key={link.href}>
-                {link.hasSubmenu ? (
-                  <>
-                    <div className="flex items-center">
-                      <Link
-                        to={link.href}
-                        onClick={() => setIsMenuOpen(false)}
-                        className="flex-1 px-2 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                      <button
-                        onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
-                        className="p-3 text-muted-foreground hover:text-foreground"
-                      >
-                        <ChevronDown className={cn(
-                          "h-4 w-4 transition-transform duration-200",
-                          isCategoriesOpen && "rotate-180"
-                        )} />
-                      </button>
-                    </div>
-                    <div
-                      className={cn(
-                        'overflow-hidden transition-all duration-200 ease-in-out',
-                        isCategoriesOpen ? 'max-h-96' : 'max-h-0'
-                      )}
-                    >
-                      <div className="pl-4 pb-2 space-y-1">
-                        {categories?.map((category) => {
-                          const categoryName = language === 'de' ? category.name_de : category.name_en;
-                          return (
-                            <Link
-                              key={category.id}
-                              to={`/products?category=${category.slug}`}
-                              onClick={() => {
-                                setIsMenuOpen(false);
-                                setIsCategoriesOpen(false);
-                              }}
-                              className="block px-2 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-                            >
-                              {categoryName}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <Link
-                    to={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="px-2 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </div>
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className="px-2 py-3 text-base font-medium text-foreground/80 hover:text-primary hover:bg-muted rounded-sm transition-colors"
+              >
+                {link.label}
+              </Link>
             ))}
+            <Link
+              to="/for-brands"
+              onClick={() => setIsMenuOpen(false)}
+              className="mt-2 px-3 py-3 text-base font-medium border border-primary text-primary rounded-sm text-center"
+            >
+              {t('nav.forBrands')}
+            </Link>
           </nav>
         </div>
       </div>

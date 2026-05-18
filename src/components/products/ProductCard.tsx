@@ -7,9 +7,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const brand = product.brands_public;
-  
+
   const name = language === 'de' ? product.name_de : product.name_en;
   const description = language === 'de' ? product.description_de : product.description_en;
 
@@ -18,10 +18,10 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group">
       {hasLink ? (
-        <a 
+        <a
           href={product.affiliate_url!}
           rel="noopener noreferrer"
-          className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4"
+          className="block relative aspect-[4/5] md:aspect-square overflow-hidden bg-muted mb-3 md:mb-4 border border-border"
         >
           {product.image_url && (
             <img
@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </a>
       ) : (
-        <div className="block relative aspect-[4/5] md:aspect-square overflow-hidden rounded-lg md:rounded-xl bg-card mb-2 md:mb-4">
+        <div className="block relative aspect-[4/5] md:aspect-square overflow-hidden bg-muted mb-3 md:mb-4 border border-border">
           {product.image_url && (
             <img
               src={product.image_url}
@@ -43,40 +43,46 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
       )}
 
-      <div className="space-y-1 md:space-y-2">
+      <div className="space-y-2">
+        <div className="flex flex-wrap gap-1.5">
+          {product.region && <span className="badge-region">{product.region}</span>}
+          {product.categories && (
+            <span className="badge-category">
+              {language === 'de' ? product.categories.name_de : product.categories.name_en}
+            </span>
+          )}
+        </div>
+
         {brand && (
-          <Link 
+          <Link
             to={`/brands/${brand.slug}`}
-            className="text-[10px] md:text-xs font-medium text-primary hover:underline"
+            className="block font-display text-base md:text-lg font-semibold leading-tight hover:text-primary transition-colors"
           >
             {brand.name}
           </Link>
         )}
-        
-        <h3 className="font-display font-medium text-sm md:text-base leading-tight">
-          {hasLink ? (
-            <a 
-              href={product.affiliate_url!} 
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors"
-            >
-              {name}
-            </a>
-          ) : (
-            <span>{name}</span>
-          )}
-        </h3>
-        
-        {description && (
-          <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 hidden md:block">
-            {description}
-          </p>
-        )}
 
-        <div className="pt-1 md:pt-2">
-          <span className="font-display font-semibold text-sm md:text-lg">
-            €{product.price}
-          </span>
+        <p className="text-xs md:text-sm text-muted-foreground line-clamp-2">
+          {description || name}
+        </p>
+
+        <div className="pt-1">
+          {hasLink ? (
+            <a
+              href={product.affiliate_url!}
+              rel="noopener noreferrer"
+              className="inline-flex items-center text-sm font-medium text-primary hover:text-alpine-green-dark transition-colors"
+            >
+              {t('product.visitMaker')} →
+            </a>
+          ) : brand ? (
+            <Link
+              to={`/brands/${brand.slug}`}
+              className="inline-flex items-center text-sm font-medium text-primary hover:text-alpine-green-dark transition-colors"
+            >
+              {t('product.visitMaker')} →
+            </Link>
+          ) : null}
         </div>
       </div>
     </article>

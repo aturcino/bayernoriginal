@@ -10,7 +10,7 @@ export function FeaturedBrands() {
 
   if (isLoading) {
     return (
-      <section className="bavarian-pattern-strong py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <div className="container-wide flex justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
         </div>
@@ -19,13 +19,10 @@ export function FeaturedBrands() {
   }
 
   const featuredBrands = brands?.slice(0, 4) || [];
-
-  if (featuredBrands.length === 0) {
-    return null;
-  }
+  if (featuredBrands.length === 0) return null;
 
   return (
-    <section className="bavarian-pattern-strong py-10 md:py-20">
+    <section className="py-10 md:py-20 section-alt">
       <div className="container-wide">
         <div className="flex items-end justify-between mb-6 md:mb-12 gap-2">
           <div>
@@ -36,7 +33,7 @@ export function FeaturedBrands() {
               {t('brands.subtitle')}
             </p>
           </div>
-          <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0">
+          <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0 text-primary">
             <Link to="/brands">
               <span className="hidden sm:inline">{t('common.viewAll')}</span>
               <span className="sm:hidden">All</span>
@@ -48,16 +45,15 @@ export function FeaturedBrands() {
         <div className="grid grid-cols-2 gap-4 md:gap-6">
           {featuredBrands.map((brand, index) => {
             const description = language === 'de' ? brand.description_de : brand.description_en;
-            
+
             return (
               <Link
                 key={brand.id}
                 to={`/brands/${brand.slug}`}
-                className="group relative overflow-hidden rounded-2xl bg-card card-hover animate-fade-in-up"
+                className="group relative overflow-hidden bg-card border border-border card-hover animate-fade-in-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                {/* Cover Image */}
-                <div className="relative h-48 md:h-56 overflow-hidden">
+                <div className="relative h-48 md:h-56 overflow-hidden bg-muted">
                   {brand.cover_image_url && (
                     <img
                       src={brand.cover_image_url}
@@ -65,44 +61,27 @@ export function FeaturedBrands() {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" />
-                  
-                  {brand.is_featured && (
-                    <span className="absolute top-3 right-3 px-2 py-1 text-xs font-medium bg-gold text-charcoal rounded-md">
-                      Featured
-                    </span>
-                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 to-transparent" />
                 </div>
 
-                {/* Content */}
-                <div className="relative p-6 -mt-12">
-                  {/* Logo */}
-                  <div className="w-16 h-16 rounded-xl bg-background shadow-elevated overflow-hidden mb-4">
-                    {brand.logo_url && (
-                      <img
-                        src={brand.logo_url}
-                        alt={`${brand.name} logo`}
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </div>
-
-                  <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
-                    {brand.name}
-                  </h3>
-                  
+                <div className="relative p-5 md:p-6">
                   {brand.region && (
-                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {brand.region}
-                    </div>
+                    <span className="badge-region mb-3">{brand.region}</span>
                   )}
 
+                  <h3 className="font-display text-xl md:text-2xl font-semibold mb-2 group-hover:text-primary transition-colors leading-tight">
+                    {brand.name}
+                  </h3>
+
                   {description && (
-                    <p className="text-sm text-muted-foreground line-clamp-2">
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                       {description}
                     </p>
                   )}
+
+                  <span className="inline-flex items-center text-sm font-medium text-primary">
+                    {t('brands.visit')} →
+                  </span>
                 </div>
               </Link>
             );

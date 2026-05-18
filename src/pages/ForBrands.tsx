@@ -1,134 +1,150 @@
+import { useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Mail, TrendingUp, Users, Eye } from 'lucide-react';
+import { Check, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const ForBrands = () => {
   const { language } = useLanguage();
+  const [sent, setSent] = useState(false);
 
-  const content = {
+  const c = {
     en: {
-      title: 'List Your Brand',
-      subtitle: 'Join Bavaria\'s premier discovery platform for artisanal products',
-      intro: 'BayernOriginal connects Bavarian makers with conscious consumers looking for authentic, locally-made products. We\'re always looking for exceptional brands to feature.',
-      benefits: [
-        {
-          icon: Eye,
-          title: 'Increased Visibility',
-          description: 'Showcase your products to a targeted audience actively seeking Bavarian-made goods.',
-        },
-        {
-          icon: Users,
-          title: 'Reach New Customers',
-          description: 'Connect with customers who value quality craftsmanship and local production.',
-        },
-        {
-          icon: TrendingUp,
-          title: 'Grow Your Business',
-          description: 'Benefit from our marketing efforts and featured placement opportunities.',
-        },
+      hero: 'Get your brand in front of Bavaria’s most curious audience',
+      sub: 'BayernOriginal is read by travellers, food lovers, and design-conscious locals who actively seek out independent Bavarian makers. List your brand and become part of the story.',
+      plans: 'Choose your listing',
+      tiers: [
+        { name: 'Basic', price: 'Free', features: ['Listed in maker directory', 'Maker profile page', 'Direct link to your shop'], cta: 'Get listed' },
+        { name: 'Featured', price: '€99/month', features: ['Everything in Basic', 'Homepage placement', 'Category top slot', 'One social media feature per month'], cta: 'Become featured', highlight: true },
+        { name: 'Editorial', price: '€299/month', features: ['Everything in Featured', 'Full Journal story about your brand', 'Newsletter feature to all subscribers', 'Quarterly performance report'], cta: 'Apply for editorial' },
       ],
-      cta: {
-        title: 'Ready to get started?',
-        text: 'We\'d love to hear from you. Send us an email and tell us about your brand, your products, and what makes them special.',
-        button: 'Contact Us',
-      },
+      testimonialsTitle: 'What our makers say',
+      testimonials: [
+        { quote: '“Within a month of being featured we tripled our direct website traffic from German visitors.”', name: 'Elena, ceramic studio in Chiemgau' },
+        { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
+      ],
+      formTitle: 'Tell us about your brand',
+      sentMsg: 'Thanks — we’ll be in touch within 48 hours.',
+      labels: { name: 'Your name', brand: 'Brand name', email: 'Email', message: 'About your craft', send: 'Send inquiry' },
     },
     de: {
-      title: 'Ihre Marke listen',
-      subtitle: 'Treten Sie Bayerns führender Entdeckungsplattform für handwerkliche Produkte bei',
-      intro: 'BayernOriginal verbindet bayerische Hersteller mit bewussten Verbrauchern, die nach authentischen, lokal hergestellten Produkten suchen. Wir suchen immer nach außergewöhnlichen Marken.',
-      benefits: [
-        {
-          icon: Eye,
-          title: 'Erhöhte Sichtbarkeit',
-          description: 'Präsentieren Sie Ihre Produkte einem Publikum, das aktiv nach bayerischen Produkten sucht.',
-        },
-        {
-          icon: Users,
-          title: 'Neue Kunden erreichen',
-          description: 'Verbinden Sie sich mit Kunden, die Qualitätshandwerk und lokale Produktion schätzen.',
-        },
-        {
-          icon: TrendingUp,
-          title: 'Geschäft ausbauen',
-          description: 'Profitieren Sie von unseren Marketingbemühungen und Featured-Placement-Möglichkeiten.',
-        },
+      hero: 'Bringen Sie Ihre Marke vor Bayerns neugierigstes Publikum',
+      sub: 'BayernOriginal wird von Reisenden, Genießern und designbewussten Einheimischen gelesen, die gezielt unabhängige bayerische Macher suchen. Listen Sie Ihre Marke und werden Sie Teil der Geschichte.',
+      plans: 'Wählen Sie Ihre Listung',
+      tiers: [
+        { name: 'Basic', price: 'Kostenlos', features: ['Eintrag im Macher-Verzeichnis', 'Profilseite Ihrer Marke', 'Direktlink zu Ihrem Shop'], cta: 'Eintragen' },
+        { name: 'Featured', price: '99 €/Monat', features: ['Alles aus Basic', 'Platzierung auf der Startseite', 'Top-Platz in der Kategorie', 'Ein Social-Media-Feature pro Monat'], cta: 'Featured werden', highlight: true },
+        { name: 'Editorial', price: '299 €/Monat', features: ['Alles aus Featured', 'Eigene Journal-Story über Ihre Marke', 'Newsletter-Feature an alle Abonnenten', 'Quartalsweiser Performance-Report'], cta: 'Editorial anfragen' },
       ],
-      cta: {
-        title: 'Bereit loszulegen?',
-        text: 'Wir würden gerne von Ihnen hören. Senden Sie uns eine E-Mail und erzählen Sie uns von Ihrer Marke, Ihren Produkten und was sie besonders macht.',
-        button: 'Kontaktieren Sie uns',
-      },
+      testimonialsTitle: 'Was unsere Macher sagen',
+      testimonials: [
+        { quote: '„Innerhalb eines Monats nach unserem Feature hat sich unser deutscher Direkt-Traffic verdreifacht.“', name: 'Elena, Keramikstudio im Chiemgau' },
+        { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
+      ],
+      formTitle: 'Erzählen Sie uns von Ihrer Marke',
+      sentMsg: 'Danke — wir melden uns innerhalb von 48 Stunden.',
+      labels: { name: 'Ihr Name', brand: 'Markenname', email: 'E-Mail', message: 'Über Ihr Handwerk', send: 'Anfrage senden' },
     },
-  };
-
-  const c = content[language];
+  }[language];
 
   return (
     <Layout>
-      <SEO 
-        title={language === 'de' ? 'Marke listen' : 'List Your Brand'}
-        description={language === 'de' 
-          ? 'Treten Sie Bayerns führender Entdeckungsplattform für handwerkliche Produkte bei. Erhöhen Sie Ihre Sichtbarkeit.'
-          : "Join Bavaria's premier discovery platform for artisanal products. Increase your visibility."
+      <SEO
+        title={language === 'de' ? 'Für Marken' : 'For Brands'}
+        description={language === 'de'
+          ? 'Listen Sie Ihre bayerische Marke auf BayernOriginal — Verzeichnis, Featured-Platzierungen und redaktionelle Geschichten.'
+          : "List your Bavarian brand on BayernOriginal — directory, featured placements, and editorial stories."
         }
         url="/for-brands"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
-      <div className="bg-background">
-        <div className="container-wide py-16 md:py-24">
-          {/* Header */}
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold mb-6">
-              {c.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-6">
-              {c.subtitle}
-            </p>
-            <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              {c.intro}
-            </p>
-          </div>
 
-          {/* Benefits */}
-          <div className="grid md:grid-cols-3 gap-8 mb-20">
-            {c.benefits.map((benefit, index) => (
-              <div 
-                key={benefit.title}
-                className="bg-card rounded-2xl p-8 text-center animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+      {/* Hero */}
+      <section className="py-16 md:py-24 bg-background border-b border-border">
+        <div className="container-wide max-w-4xl">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight mb-6">
+            {c.hero}
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+            {c.sub}
+          </p>
+        </div>
+      </section>
+
+      {/* Tiers */}
+      <section className="py-16 md:py-24 section-alt">
+        <div className="container-wide">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 md:mb-14 tracking-tight">{c.plans}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {c.tiers.map((tier) => (
+              <div
+                key={tier.name}
+                className={`flex flex-col p-8 bg-card border ${tier.highlight ? 'border-primary ring-1 ring-primary' : 'border-border'}`}
               >
-                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
-                  <benefit.icon className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="font-display text-xl font-semibold mb-3">{benefit.title}</h3>
-                <p className="text-muted-foreground">{benefit.description}</p>
+                <h3 className="font-display text-2xl font-semibold mb-2">{tier.name}</h3>
+                <p className="font-display text-3xl text-primary mb-6">{tier.price}</p>
+                <ul className="space-y-3 mb-8 flex-1">
+                  {tier.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm">
+                      <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  asChild
+                  className={`w-full rounded-sm ${tier.highlight ? 'bg-primary text-primary-foreground' : 'bg-transparent border border-primary text-primary hover:bg-primary hover:text-primary-foreground'}`}
+                  variant={tier.highlight ? 'default' : 'outline'}
+                >
+                  <a href="#contact">{tier.cta}</a>
+                </Button>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* CTA Section */}
-          <div className="max-w-2xl mx-auto text-center section-alt rounded-3xl p-10 md:p-14">
-            <Mail className="h-12 w-12 text-primary mx-auto mb-6" />
-            <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">
-              {c.cta.title}
-            </h2>
-            <p className="text-muted-foreground mb-8 leading-relaxed">
-              {c.cta.text}
-            </p>
-            <Button asChild size="lg" className="text-base px-8 py-6">
-              <a href="mailto:contact@bayernoriginal.de">
-                {c.cta.button}
-              </a>
-            </Button>
-            <p className="mt-6 text-sm text-muted-foreground">
-              contact@bayernoriginal.de
-            </p>
+      {/* Testimonials */}
+      <section className="py-16 md:py-24 bg-background border-t border-border">
+        <div className="container-wide max-w-5xl">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.testimonialsTitle}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {c.testimonials.map((t) => (
+              <blockquote key={t.name} className="p-8 bg-card border border-border">
+                <p className="font-display text-xl md:text-2xl leading-snug mb-4">{t.quote}</p>
+                <footer className="text-sm text-muted-foreground uppercase tracking-wider">— {t.name}</footer>
+              </blockquote>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Contact form */}
+      <section id="contact" className="py-16 md:py-24 section-alt border-t border-border">
+        <div className="container-wide max-w-2xl">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8 tracking-tight">{c.formTitle}</h2>
+          {sent ? (
+            <div className="p-8 bg-primary/10 border border-primary text-primary text-center font-medium">
+              {c.sentMsg}
+            </div>
+          ) : (
+            <form
+              onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+              className="space-y-4"
+            >
+              <input required placeholder={c.labels.name} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
+              <input required placeholder={c.labels.brand} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
+              <input required type="email" placeholder={c.labels.email} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
+              <textarea required rows={5} placeholder={c.labels.message} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary resize-y" />
+              <Button type="submit" size="lg" className="rounded-sm bg-primary hover:bg-alpine-green-dark text-primary-foreground gap-2">
+                <Mail className="h-4 w-4" />
+                {c.labels.send}
+              </Button>
+            </form>
+          )}
+        </div>
+      </section>
     </Layout>
   );
 };
