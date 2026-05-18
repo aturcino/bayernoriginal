@@ -151,30 +151,57 @@ const BrandDetail = () => {
           </div>
         </div>
 
-        {/* Products */}
-        <div>
-          <h2 className="font-display text-2xl font-semibold mb-6">
-            {t('common.products')} ({brandProducts?.length || 0})
-          </h2>
-
-          {brandProducts && brandProducts.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
-              {brandProducts.map((product, index) => (
-                <div 
-                  key={product.id}
-                  className="animate-fade-in-up"
-                  style={{ animationDelay: `${index * 0.05}s` }}
-                >
-                  <ProductCard product={product} />
-                </div>
-              ))}
+        {/* What they make — light product reference strip */}
+        {brandProducts && brandProducts.length > 0 && (
+          <section className="mt-12">
+            <div className="flex items-baseline justify-between mb-5">
+              <h2 className="text-xs uppercase tracking-[0.18em] text-muted-foreground font-medium">
+                {language === 'de' ? 'Was sie machen' : 'What they make'}
+                <span className="ml-2 text-muted-foreground/60">· {brandProducts.length}</span>
+              </h2>
             </div>
-          ) : (
-            <p className="text-muted-foreground text-center py-8">
-              No products available yet.
-            </p>
-          )}
-        </div>
+
+            <div className="flex gap-3 md:gap-4 overflow-x-auto md:flex-wrap pb-2 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
+              {brandProducts.slice(0, 8).map((product) => {
+                const name = language === 'de' ? product.name_de : product.name_en;
+                return (
+                  <Link
+                    key={product.id}
+                    to={`/products?brand=${brand.slug}`}
+                    className="group shrink-0 w-24 md:w-28"
+                    aria-label={name}
+                  >
+                    <div className="aspect-square w-full bg-muted overflow-hidden rounded-sm border border-border/60">
+                      {product.image_url ? (
+                        <img
+                          src={product.image_url}
+                          alt={name}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full" />
+                      )}
+                    </div>
+                    <p className="mt-2 text-xs text-foreground/80 leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                      {name}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <Link
+              to={`/products?brand=${brand.slug}`}
+              className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:underline"
+            >
+              {language === 'de'
+                ? `Alle Produkte von ${brand.name} ansehen`
+                : `Browse all products from ${brand.name}`}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
+        )}
       </div>
     </Layout>
   );
