@@ -22,15 +22,11 @@ export function JournalCarousel() {
 
   const [canScrollPrev, setCanScrollPrev] = React.useState(false);
   const [canScrollNext, setCanScrollNext] = React.useState(false);
-  const [selectedSnap, setSelectedSnap] = React.useState(0);
-  const [snapCount, setSnapCount] = React.useState(0);
 
   const onSelect = React.useCallback(() => {
     if (!emblaApi) return;
     setCanScrollPrev(emblaApi.canScrollPrev());
     setCanScrollNext(emblaApi.canScrollNext());
-    setSelectedSnap(emblaApi.selectedScrollSnap());
-    setSnapCount(emblaApi.scrollSnapList().length);
   }, [emblaApi]);
 
   React.useEffect(() => {
@@ -38,22 +34,11 @@ export function JournalCarousel() {
     onSelect();
     emblaApi.on('select', onSelect);
     emblaApi.on('reInit', onSelect);
-    return () => {
-      emblaApi.off('select', onSelect);
-    };
+    return () => { emblaApi.off('select', onSelect); };
   }, [emblaApi, onSelect]);
 
   const scrollPrev = React.useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = React.useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-
-  // Keyboard navigation
-  const handleKeyDown = React.useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollPrev(); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); scrollNext(); }
-    },
-    [scrollPrev, scrollNext],
-  );
 
   if (isLoading) {
     return (
@@ -68,63 +53,43 @@ export function JournalCarousel() {
   if (!articles || articles.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-20 bg-background">
+    <section className="py-12 md:py-24 bg-background border-t border-border">
       <div className="container-wide">
-        {/* Header */}
-        <div className="flex items-end justify-between mb-6 md:mb-12 gap-2">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-8 md:mb-12 gap-4">
           <div>
-            <h2 className="font-display text-2xl md:text-4xl font-semibold mb-1 md:mb-2">
-              {language === 'de' ? 'Aus dem Journal' : 'From the Journal'}
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold mb-2 md:mb-3 tracking-tight">
+              {t('journal.title')}
             </h2>
-            <p className="text-muted-foreground text-sm md:text-base">
-              {language === 'de'
-                ? 'Geschichten, Guides & Einblicke aus Bayern'
-                : 'Stories, guides & insights from Bavaria'}
+            <p className="text-muted-foreground text-base md:text-lg">
+              {t('journal.subtitle')}
             </p>
           </div>
-          <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0">
-            <Link to="/blog">
-              <span className="hidden sm:inline">{language === 'de' ? 'Alle Artikel' : 'All articles'}</span>
-              <span className="sm:hidden">All</span>
-              <ArrowRight className="h-3 w-3 md:h-4 md:w-4" />
-            </Link>
-          </Button>
+          <Link
+            to="/blog"
+            className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors rounded-sm shrink-0"
+          >
+            {t('journal.allArticles')}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        {/* Carousel */}
-        <div
-          className="relative group"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label={language === 'de' ? 'Journal Artikel' : 'Journal Articles'}
-          onKeyDownCapture={handleKeyDown}
-          tabIndex={0}
-        >
+        <div className="relative group">
           <div ref={emblaRef} className="overflow-hidden">
-            <div className="flex -ml-4">
-              {articles.map((article, idx) => {
+            <div className="flex -ml-6">
+              {articles.map((article) => {
                 const title = language === 'de' ? article.title_de : article.title_en;
                 const excerpt = language === 'de' ? article.excerpt_de : article.excerpt_en;
                 const date = article.published_at
-                  ? format(new Date(article.published_at), 'd. MMM yyyy', {
+                  ? format(new Date(article.published_at), 'd MMM yyyy', {
                       locale: language === 'de' ? de : enUS,
                     })
                   : null;
+                const category = (article as any).category;
 
                 return (
-                  <div
-                    key={article.id}
-                    className="min-w-0 shrink-0 grow-0 pl-4 basis-[85%] sm:basis-1/2 lg:basis-1/3"
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${idx + 1} / ${articles.length}`}
-                  >
-                    <Link
-                      to={`/blog/${article.slug}`}
-                      className="block rounded-2xl overflow-hidden bg-card card-hover h-full"
-                    >
-                      {/* Image */}
-                      <div className="relative aspect-video overflow-hidden bg-muted">
+                  <div key={article.id} className="min-w-0 shrink-0 grow-0 pl-6 basis-[90%] sm:basis-1/2 lg:basis-[40%]">
+                    <Link to={`/blog/${article.slug}`} className="block group/card">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-muted border border-border mb-5">
                         {article.image_url ? (
                           <img
                             src={article.image_url}
@@ -137,26 +102,27 @@ export function JournalCarousel() {
                             <CalendarDays className="h-10 w-10" />
                           </div>
                         )}
-                        {date && (
-                          <span className="absolute top-3 left-3 px-2.5 py-1 text-xs font-medium bg-background/80 backdrop-blur-sm text-foreground rounded-md">
-                            {date}
+                        {category && (
+                          <span className="absolute top-3 left-3 badge-category bg-background/90">
+                            {category}
                           </span>
                         )}
                       </div>
 
-                      {/* Text content */}
-                      <div className="p-5">
-                        <h3 className="font-display text-lg font-semibold leading-snug line-clamp-2 mb-2 group-hover/card:text-primary transition-colors">
+                      <div>
+                        <h3 className="font-display text-2xl md:text-3xl font-semibold leading-tight line-clamp-2 mb-3 group-hover/card:text-primary transition-colors tracking-tight">
                           {title}
                         </h3>
                         {excerpt && (
-                          <p className="text-sm text-muted-foreground line-clamp-2">
+                          <p className="text-muted-foreground line-clamp-2 mb-4 leading-relaxed">
                             {excerpt}
                           </p>
                         )}
-                        <span className="inline-block mt-3 text-sm font-medium text-primary">
-                          {language === 'de' ? 'Weiterlesen →' : 'Read more →'}
-                        </span>
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground uppercase tracking-wider">
+                          {date && <span>{date}</span>}
+                          <span>·</span>
+                          <span>4 min read</span>
+                        </div>
                       </div>
                     </Link>
                   </div>
@@ -165,16 +131,14 @@ export function JournalCarousel() {
             </div>
           </div>
 
-          {/* Navigation arrows */}
           <Button
             variant="outline"
             size="icon"
             className={cn(
-              'absolute -left-3 md:-left-5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-background/90 backdrop-blur-sm shadow-medium z-10 transition-opacity',
+              'absolute -left-3 md:-left-5 top-1/3 -translate-y-1/2 h-10 w-10 rounded-full bg-background border-border z-10 transition-opacity',
               !canScrollPrev && 'opacity-0 pointer-events-none',
             )}
             onClick={scrollPrev}
-            aria-label={language === 'de' ? 'Vorheriger Artikel' : 'Previous article'}
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
@@ -182,21 +146,13 @@ export function JournalCarousel() {
             variant="outline"
             size="icon"
             className={cn(
-              'absolute -right-3 md:-right-5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-full bg-background/90 backdrop-blur-sm shadow-medium z-10 transition-opacity',
+              'absolute -right-3 md:-right-5 top-1/3 -translate-y-1/2 h-10 w-10 rounded-full bg-background border-border z-10 transition-opacity',
               !canScrollNext && 'opacity-0 pointer-events-none',
             )}
             onClick={scrollNext}
-            aria-label={language === 'de' ? 'Nächster Artikel' : 'Next article'}
           >
             <ArrowRight className="h-4 w-4" />
           </Button>
-
-          {/* Slide counter */}
-          {snapCount > 1 && (
-            <div className="flex justify-center mt-4 text-xs text-muted-foreground" aria-live="polite">
-              {selectedSnap + 1} / {snapCount}
-            </div>
-          )}
         </div>
       </div>
     </section>

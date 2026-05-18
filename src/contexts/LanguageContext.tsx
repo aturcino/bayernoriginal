@@ -12,22 +12,28 @@ interface Translations {
 const translations: Translations = {
   // Navigation
   'nav.home': { en: 'Home', de: 'Startseite' },
-  'nav.products': { en: 'Products', de: 'Produkte' },
-  'nav.brands': { en: 'Brands', de: 'Marken' },
+  'nav.products': { en: 'Makers', de: 'Macher' },
+  'nav.makers': { en: 'Makers', de: 'Macher' },
+  'nav.brands': { en: 'Makers', de: 'Macher' },
   'nav.about': { en: 'About', de: 'Über uns' },
-  'nav.forBrands': { en: 'List Your Brand', de: 'Marke listen' },
+  'nav.forBrands': { en: 'For Brands', de: 'Für Marken' },
   'nav.search': { en: 'Search', de: 'Suchen' },
-  'nav.destinations': { en: 'Destinations', de: 'Reiseziele' },
-  
+  'nav.destinations': { en: 'Regions', de: 'Regionen' },
+  'nav.regions': { en: 'Regions', de: 'Regionen' },
+  'nav.foodDrink': { en: 'Food & Drink', de: 'Essen & Trinken' },
+
   // Hero
   'hero.tagline': { en: 'Discover Bavaria', de: 'Bayern entdecken' },
-  'hero.title': { en: 'Curated products from Bavarian makers', de: 'Kuratierte Produkte bayerischer Hersteller' },
-  'hero.subtitle': { en: 'Discover authentic, locally crafted goods from the heart of Bavaria. Quality, tradition, and modern design—all in one place.', de: 'Entdecken Sie authentische, lokal gefertigte Waren aus dem Herzen Bayerns. Qualität, Tradition und modernes Design—alles an einem Ort.' },
-  'hero.cta': { en: 'Explore Products', de: 'Produkte entdecken' },
-  'hero.cta.secondary': { en: 'Meet the Brands', de: 'Marken kennenlernen' },
+  'hero.title': { en: "Bavaria's best makers, found for you.", de: 'Bayerns beste Macher, für Sie entdeckt.' },
+  'hero.subtitle': {
+    en: "We find the craftspeople, producers, and artisans behind Bavaria's finest goods — and bring their stories to you.",
+    de: 'Wir finden die Handwerker, Produzenten und Künstler hinter Bayerns feinsten Erzeugnissen — und bringen Ihnen ihre Geschichten näher.',
+  },
+  'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
+  'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },
 
   // Categories
-  'categories.title': { en: 'Shop by Category', de: 'Nach Kategorie stöbern' },
+  'categories.title': { en: 'Browse by Category', de: 'Nach Kategorie stöbern' },
   'categories.food': { en: 'Food & Drink', de: 'Essen & Trinken' },
   'categories.home': { en: 'Home & Living', de: 'Wohnen & Leben' },
   'categories.fashion': { en: 'Fashion', de: 'Mode' },
@@ -35,28 +41,71 @@ const translations: Translations = {
   'categories.gifts': { en: 'Gifts', de: 'Geschenke' },
   'categories.beauty': { en: 'Beauty', de: 'Schönheit' },
 
-  // Featured
-  'featured.title': { en: 'Featured Products', de: 'Ausgewählte Produkte' },
-  'featured.subtitle': { en: 'Hand-picked favorites from our curated collection, directly from our trusted partners', de: 'Handverlesene Favoriten aus unserer kuratierten Kollektion, direkt von unseren vertrauenswürdigen Partnern' },
+  // Featured Makers
+  'featured.title': { en: 'Featured Makers', de: 'Ausgewählte Macher' },
+  'featured.subtitle': {
+    en: 'Handpicked craftspeople and producers from across Bavaria',
+    de: 'Handverlesene Handwerker und Produzenten aus ganz Bayern',
+  },
   'featured.viewAll': { en: 'View All', de: 'Alle ansehen' },
+  'featured.visit': { en: 'Visit maker', de: 'Macher besuchen' },
 
   // Brands
-  'brands.title': { en: 'Featured Brands', de: 'Ausgewählte Marken' },
-  'brands.subtitle': { en: 'Meet the makers behind the products', de: 'Lernen Sie die Macher hinter den Produkten kennen' },
-  'brands.visit': { en: 'Visit Brand', de: 'Marke besuchen' },
+  'brands.title': { en: 'Featured Makers', de: 'Ausgewählte Macher' },
+  'brands.subtitle': {
+    en: 'Meet the people behind the craft',
+    de: 'Lernen Sie die Menschen hinter dem Handwerk kennen',
+  },
+  'brands.visit': { en: 'Visit maker', de: 'Macher besuchen' },
 
-  // Product
-  'product.buyOn': { en: 'Buy on', de: 'Kaufen bei' },
+  // Product / maker card
+  'product.buyOn': { en: 'Visit on', de: 'Besuchen bei' },
   'product.madeIn': { en: 'Made in', de: 'Hergestellt in' },
   'product.by': { en: 'by', de: 'von' },
+  'product.visitMaker': { en: 'Visit maker', de: 'Macher besuchen' },
+
+  // Maker of the Week
+  'maker.weekLabel': { en: 'Maker of the week', de: 'Macher der Woche' },
+  'maker.meet': { en: 'Meet them', de: 'Kennenlernen' },
+
+  // Browse by Region
+  'region.title': { en: 'Browse by Region', de: 'Nach Region stöbern' },
+  'region.subtitle': {
+    en: 'Explore Bavaria through the people who make things here',
+    de: 'Entdecken Sie Bayern durch die Menschen, die hier Dinge erschaffen',
+  },
+  'region.makers': { en: 'makers', de: 'Macher' },
+
+  // Destinations / Makers by Region
+  'destinations.title': { en: 'Makers by Region', de: 'Macher nach Region' },
+  'destinations.subtitle': {
+    en: 'Explore Bavaria through the people who make things here',
+    de: 'Entdecken Sie Bayern durch die Menschen, die hier Dinge erschaffen',
+  },
+
+  // Newsletter big section
+  'news.title': { en: 'One Bavarian maker, every week.', de: 'Ein bayerischer Macher, jede Woche.' },
+  'news.subtitle': {
+    en: 'No spam. Just a short story about someone making something extraordinary in Bavaria.',
+    de: 'Kein Spam. Nur eine kurze Geschichte über jemanden, der in Bayern etwas Außergewöhnliches erschafft.',
+  },
+  'news.placeholder': { en: 'your@email.com', de: 'deine@email.de' },
+  'news.button': { en: 'Subscribe', de: 'Abonnieren' },
+  'news.trust': { en: 'Join 0 readers — be the first.', de: 'Werde Leser Nr. 1 — sei der Erste.' },
 
   // Footer
-  'footer.tagline': { en: 'A curated independent platform for Bavaria travel & product inspiration', de: 'Eine kuratierte unabhängige Plattform für Bayern Reise- & Produktinspiration' },
+  'footer.tagline': {
+    en: 'An independent editorial platform celebrating authentic Bavarian makers, craft, and culture.',
+    de: 'Eine unabhängige redaktionelle Plattform, die authentische bayerische Macher, Handwerk und Kultur feiert.',
+  },
   'footer.discover': { en: 'Discover', de: 'Entdecken' },
   'footer.forBrands': { en: 'For Brands', de: 'Für Marken' },
   'footer.company': { en: 'Company', de: 'Unternehmen' },
   'footer.newsletter': { en: 'Stay updated', de: 'Bleiben Sie informiert' },
-  'footer.newsletterText': { en: 'Get the latest from Bavarian makers', de: 'Erhalten Sie Neuigkeiten von bayerischen Herstellern' },
+  'footer.newsletterText': {
+    en: 'One maker story in your inbox each week.',
+    de: 'Eine Macher-Geschichte pro Woche in Ihrem Posteingang.',
+  },
   'footer.subscribe': { en: 'Subscribe', de: 'Abonnieren' },
   'footer.email': { en: 'Your email', de: 'Ihre E-Mail' },
   'footer.rights': { en: 'All rights reserved', de: 'Alle Rechte vorbehalten' },
@@ -67,17 +116,26 @@ const translations: Translations = {
   // Common
   'common.learnMore': { en: 'Learn More', de: 'Mehr erfahren' },
   'common.viewAll': { en: 'View All', de: 'Alle ansehen' },
-  'common.products': { en: 'Products', de: 'Produkte' },
-  'common.brand': { en: 'Brand', de: 'Marke' },
+  'common.products': { en: 'Makers', de: 'Macher' },
+  'common.brand': { en: 'Maker', de: 'Macher' },
   'common.region': { en: 'Region', de: 'Region' },
 
   // Value Props
   'value.local.title': { en: 'Locally Made', de: 'Lokal hergestellt' },
-  'value.local.desc': { en: 'Every product is crafted in Bavaria by local artisans and producers', de: 'Jedes Produkt wird in Bayern von lokalen Handwerkern hergestellt' },
+  'value.local.desc': {
+    en: 'Every maker we feature works and crafts in Bavaria.',
+    de: 'Jeder vorgestellte Macher arbeitet und fertigt in Bayern.',
+  },
   'value.curated.title': { en: 'Carefully Curated', de: 'Sorgfältig kuratiert' },
-  'value.curated.desc': { en: 'We select only the finest products that meet our quality standards', de: 'Wir wählen nur die besten Produkte aus, die unseren Qualitätsstandards entsprechen' },
-  'value.direct.title': { en: 'Direct to Maker', de: 'Direkt zum Hersteller' },
-  'value.direct.desc': { en: 'Shop directly from the brands—we connect you with the source', de: 'Kaufen Sie direkt bei den Marken—wir verbinden Sie mit der Quelle' },
+  'value.curated.desc': {
+    en: 'We feature only craftspeople we have personally vetted.',
+    de: 'Wir zeigen nur Handwerker, die wir persönlich geprüft haben.',
+  },
+  'value.direct.title': { en: 'Discover the Makers Directly', de: 'Direkt zu den Machern' },
+  'value.direct.desc': {
+    en: 'Click through straight to the maker — we never get in the way.',
+    de: 'Klicken Sie direkt zum Macher durch — wir stellen uns nie dazwischen.',
+  },
 
   // Auth
   'auth.login': { en: 'Log In', de: 'Anmelden' },
@@ -106,7 +164,12 @@ const translations: Translations = {
   // Journal
   'nav.journal': { en: 'Journal', de: 'Journal' },
   'journal.title': { en: 'Journal', de: 'Journal' },
+  'journal.subtitle': {
+    en: 'Stories, recipes, and craft guides from across Bavaria',
+    de: 'Geschichten, Rezepte und Handwerks-Guides aus ganz Bayern',
+  },
   'journal.all': { en: 'All', de: 'Alle' },
+  'journal.allArticles': { en: 'All articles', de: 'Alle Artikel' },
   'journal.readMore': { en: 'Read', de: 'Lesen' },
   'journal.backToJournal': { en: 'Back to Journal', de: 'Zurück zum Journal' },
   'journal.discoverMore': { en: 'Discover more articles', de: 'Weitere Artikel entdecken' },
