@@ -116,7 +116,7 @@ const translations: Translations = {
   // Common
   'common.learnMore': { en: 'Learn More', de: 'Mehr erfahren' },
   'common.viewAll': { en: 'View All', de: 'Alle ansehen' },
-  'common.products': { en: 'Makers', de: 'Macher' },
+  'common.products': { en: 'Products', de: 'Produkte' },
   'common.brand': { en: 'Maker', de: 'Macher' },
   'common.region': { en: 'Region', de: 'Region' },
 
