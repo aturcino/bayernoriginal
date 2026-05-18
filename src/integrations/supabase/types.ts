@@ -118,6 +118,7 @@ export type Database = {
           logo_url: string | null
           name: string
           region: string | null
+          region_key: string | null
           slug: string
           story_de: string | null
           story_en: string | null
@@ -137,6 +138,7 @@ export type Database = {
           logo_url?: string | null
           name: string
           region?: string | null
+          region_key?: string | null
           slug: string
           story_de?: string | null
           story_en?: string | null
@@ -156,6 +158,7 @@ export type Database = {
           logo_url?: string | null
           name?: string
           region?: string | null
+          region_key?: string | null
           slug?: string
           story_de?: string | null
           story_en?: string | null
@@ -262,6 +265,7 @@ export type Database = {
           name_en: string
           population: number | null
           region: string | null
+          region_key: string | null
           slug: string
           sort_order: number | null
           teaser_de: string | null
@@ -285,6 +289,7 @@ export type Database = {
           name_en: string
           population?: number | null
           region?: string | null
+          region_key?: string | null
           slug: string
           sort_order?: number | null
           teaser_de?: string | null
@@ -308,6 +313,7 @@ export type Database = {
           name_en?: string
           population?: number | null
           region?: string | null
+          region_key?: string | null
           slug?: string
           sort_order?: number | null
           teaser_de?: string | null
@@ -624,9 +630,11 @@ export type Database = {
           logo_url: string | null
           name: string | null
           region: string | null
+          region_key: string | null
           slug: string | null
           story_de: string | null
           story_en: string | null
+          subscription_tier: string | null
           updated_at: string | null
           website: string | null
         }
@@ -641,9 +649,11 @@ export type Database = {
           logo_url?: string | null
           name?: string | null
           region?: string | null
+          region_key?: string | null
           slug?: string | null
           story_de?: string | null
           story_en?: string | null
+          subscription_tier?: string | null
           updated_at?: string | null
           website?: string | null
         }
@@ -658,9 +668,11 @@ export type Database = {
           logo_url?: string | null
           name?: string | null
           region?: string | null
+          region_key?: string | null
           slug?: string | null
           story_de?: string | null
           story_en?: string | null
+          subscription_tier?: string | null
           updated_at?: string | null
           website?: string | null
         }
