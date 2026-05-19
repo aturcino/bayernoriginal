@@ -15,6 +15,14 @@ const iconMap: { [key: string]: React.ElementType } = {
   Calendar,
 };
 
+// Per-article OG images (1216x640, optimized for social previews).
+// Keyed by canonical slug; matched against slug, slug_en, and slug_de.
+const OG_IMAGES: Record<string, string> = {
+  'last-family-lederhosen-tailor-garmisch': '/og/journal-lederhosen-tailor.jpg',
+  'chiemgau-finest-dairy': '/og/journal-chiemgau-dairy.jpg',
+  'handmade-in-bavaria-2026': '/og/journal-handmade-bavaria-2026.jpg',
+};
+
 const JournalArticle = () => {
   const { slug } = useParams<{ slug: string }>();
   const { language } = useLanguage();
@@ -72,6 +80,11 @@ const JournalArticle = () => {
   const paragraphs = content.split('\n\n').filter(p => p.trim());
 
   const articleUrl = `https://www.bayernoriginal.de/blog/${localizedSlugValue}`;
+  const ogPath =
+    OG_IMAGES[article.slug] ||
+    (article.slug_en && OG_IMAGES[article.slug_en]) ||
+    (article.slug_de && OG_IMAGES[article.slug_de]);
+  const ogImage = ogPath ? `https://www.bayernoriginal.de${ogPath}` : article.image_url || undefined;
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -107,7 +120,7 @@ const JournalArticle = () => {
         url={`/blog/${localizedSlugValue}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
         type="article"
-        image={article.image_url || undefined}
+        image={ogImage}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
