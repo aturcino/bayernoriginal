@@ -1,65 +1,56 @@
-# GA4 + GDPR Cookie Consent
+## Maker data audit — issues found
 
-## Goal
-Replace placeholder GA4 setup with a real measurement ID that loads **only after** the visitor grants consent through a TTDSG/GDPR-compliant banner.
+Scope: 18 active brands in the database. Verified description_en, description_de, region label, region_key (must be one of: oberbayern, chiemgau, allgaeu, franken, bayerischer-wald, garmisch-zugspitze), and brand_categories.
 
-## Prerequisite
-You did not provide a GA4 Measurement ID. Before implementation:
-- Either share the ID (format `G-XXXXXXXXXX`) in chat, or
-- I'll store it as a build/runtime value you can paste in.
+### A. Missing categories (tag) — must fix
+These brands have NO category assigned, so they won't appear under any tag filter:
 
-Recommended: provide the ID directly — it's a public identifier, safe to commit.
+| Brand | Suggested category |
+|---|---|
+| LOWA | `fashion` (footwear) |
+| Maisel & Friends | `food` |
+| Riedenburger | `food` |
 
-## 1. Remove unconditional GA4 from `index.html`
-Delete the existing `gtag` script block. Analytics must NOT load before consent.
+### B. Missing German description
+| Brand | Issue |
+|---|---|
+| Herrmannsdorfer Landwerkstätten | description_de is NULL |
+| Imkerei Schad | description_de is NULL |
 
-## 2. Consent state module (`src/lib/consent.ts`)
-- `getConsent()` / `setConsent(value: 'granted' | 'denied')` backed by `localStorage` (`bo_consent_v1`).
-- Stores `{ analytics: 'granted'|'denied', timestamp, version }`.
-- Emits a `consent-change` CustomEvent so the GA loader can react.
-- `hasDecision()` to decide whether to show the banner.
+Proposed DE translations:
+- Herrmannsdorfer: *„Bio-Bauernhof in Bayern, der Fleisch, Wurst, Käse, Brot und regionale Spezialitäten in traditioneller Handwerkskunst herstellt."*
+- Imkerei Schad: *„Familiengeführte bayerische Imkerei, die Honig und Bienenprodukte herstellt."*
 
-## 3. GA4 loader (`src/lib/analytics.ts`)
-- `initGA4()`: if consent = granted and not already loaded, inject `gtag.js` with the real measurement ID, push `js` + `config` with `anonymize_ip: true`, `allow_google_signals: false`, `allow_ad_personalization_signals: false`.
-- `trackPageview(path)`: SPA pageview helper.
-- Listens to the `consent-change` event — loads GA on grant, no-op on deny.
-- On revoke: sets `window['ga-disable-G-XXX'] = true` so further hits are dropped.
+### C. Wrong region_key (geography mismatch)
+| Brand | Location | Current key | Correct key |
+|---|---|---|---|
+| Gewürze Lodner | Lauingen (Schwaben/Donau) | `allgaeu` | closest fit: `allgaeu` is wrong, no Schwaben key exists → recommend `allgaeu` stays only if we redefine, otherwise move to `oberbayern`. **Also**: description says "from Regensburg" — contradicts location field. |
+| Imkerei Schad | Gundelfingen a.d. Donau (Schwaben) | `allgaeu` | same Schwaben gap — closest: `allgaeu` |
+| Händlmaier | Regensburg (Oberpfalz) | `bayerischer-wald` | acceptable proxy, but could also be reconsidered |
 
-## 4. SPA pageview hook
-Add a small effect in `App.tsx` (inside `BrowserRouter`) that calls `trackPageview` on every `location.pathname` change — only fires if consent granted.
+Note: We don't have a `schwaben` or `oberpfalz` region_key. If we want Lodner/Schad mapped correctly, we may need to add one — otherwise leave as the nearest neighbour.
 
-## 5. Consent banner (`src/components/consent/CookieBanner.tsx`)
-- Bottom-fixed bar, max-width container, editorial styling matching site (Fraunces heading, DM Sans body, Bavarian blue accent).
-- Renders only when `hasDecision()` is false.
-- Three equal-weight buttons: **Accept**, **Reject**, **Settings** (Settings opens a small dialog explaining the single Analytics category with a toggle + Save).
-- Bilingual via `useLanguage()` (`t('consent.*')` keys added to `LanguageContext`).
-- Short copy + link to `/privacy`.
-- Mounted once in `Layout.tsx` so it appears on every route.
+### D. Description / website mismatch
+- **Gewürze Lodner** — description says "from Regensburg" but region field is "Lauingen, Bavaria". Pick one (the website lodner.shop is registered in Lauingen). Suggest updating description to "Lauingen" instead of "Regensburg".
+- **BayerwaldHofladen** — description calls it a "bio apiary producing raw organic honey". The website is a general regional farm shop covering many products, not strictly an apiary. Suggest broadening to: *"Family-run organic farm shop in the Bavarian Forest offering regional honey, preserves and Bavarian Forest specialities."*
 
-## 6. Re-open consent later
-- Add a "Cookie settings" link in `Footer.tsx` that re-opens the settings dialog, so users can change their mind (required by GDPR).
+### E. Region label cleanup (cosmetic, optional)
+Inconsistent free-text "region" column. Some are city-only, some are "City, Bavaria", some just "Bavaria":
+- "Bavaria" only: Alpenclassics, LOWA, Maisel & Friends, Riedenburger → could be replaced with city (e.g., Maisel = Bayreuth, Riedenburger = Riedenburg, LOWA = Jetzendorf).
+- Mixed formats elsewhere ("Munich" vs "Seeon-Seebruck, Bavaria"). Recommend standardising to `City, Region` (e.g., "Munich, Oberbayern").
 
-## 7. Privacy page update
-Append a short section to `src/pages/Privacy.tsx` (EN + DE) describing: GA4 used, IP anonymized, only after consent, how to revoke via footer link, data sent to Google (US — standard contractual clauses).
+### F. Everything else looks fine
+Baldauf Käse, Camba Bavaria, Elly Seidl, Hofbräu München, Lantenhammer, Lebkuchen Schmidt, Pureposition, sigikid, Alpenclassics — descriptions, region_key, and tags consistent.
 
-## Technical notes
-- No new dependencies — pure React + Tailwind + shadcn `Dialog`/`Button`.
-- GA4 ID stored as a constant in `src/lib/analytics.ts` (public, safe to commit). Easy to swap.
-- Consent version field allows forcing re-consent later by bumping the constant.
-- LocalStorage key namespaced `bo_consent_v1`.
-- No tracking, no GA script, no cookies set before user clicks Accept — TTDSG-compliant.
+---
 
-## Files touched
-- `index.html` — remove inline GA snippet
-- `src/lib/consent.ts` (new)
-- `src/lib/analytics.ts` (new)
-- `src/components/consent/CookieBanner.tsx` (new)
-- `src/components/consent/CookieSettingsDialog.tsx` (new)
-- `src/components/layout/Layout.tsx` — mount banner
-- `src/components/layout/Footer.tsx` — add "Cookie settings" link
-- `src/contexts/LanguageContext.tsx` — add `consent.*` translations
-- `src/App.tsx` — SPA pageview tracking on route change
-- `src/pages/Privacy.tsx` — GA4 disclosure paragraph (EN+DE)
+## Proposed fix plan
 
-## Out of scope
-Marketing/ads categories, Google Consent Mode v2 signals, server-side GTM — can be added later if you start running paid ads.
+1. **Add missing categories** for LOWA (fashion), Maisel & Friends (food), Riedenburger (food).
+2. **Backfill description_de** for Herrmannsdorfer and Imkerei Schad with the translations above.
+3. **Fix Gewürze Lodner** description (Regensburg → Lauingen) to match location.
+4. **Rewrite BayerwaldHofladen** description to reflect general farm shop, not apiary only.
+5. **(Optional)** Standardise the free-text `region` column to "City, Region" everywhere, and replace bare "Bavaria" with the actual town.
+6. **(Optional, larger)** Add `schwaben` and `oberpfalz` to the allowed `region_key` enum (requires updating the `validate_region_key` trigger + filter UI) — only if we want Lodner/Schad/Händlmaier mapped accurately.
+
+Tell me which of 1–6 to apply and I'll write the migration.
