@@ -65,11 +65,6 @@ const ForBrands = () => {
         { name: 'Featured', price: '99 €/Monat', features: ['Alles aus Basic', 'Platzierung auf der Startseite', 'Top-Platz in der Kategorie', 'Ein Social-Media-Feature pro Monat'], cta: 'Featured werden', highlight: true },
         { name: 'Editorial', price: '299 €/Monat', features: ['Alles aus Featured', 'Eigene Journal-Story über Ihre Marke', 'Newsletter-Feature an alle Abonnenten', 'Quartalsweiser Performance-Report'], cta: 'Editorial anfragen' },
       ],
-      testimonialsTitle: 'Was unsere Macher sagen',
-      testimonials: [
-        { quote: '„Innerhalb eines Monats nach unserem Feature hat sich unser deutscher Direkt-Traffic verdreifacht.“', name: 'Elena, Keramikstudio im Chiemgau' },
-        { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
-      ],
       popular: 'Am beliebtesten',
       faqEyebrow: 'Support & FAQ',
       faqTitle: 'Häufige\nFragen',
