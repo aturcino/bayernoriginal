@@ -3,11 +3,11 @@ import { SEO } from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
 import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
-import { FeaturedProducts } from '@/components/home/FeaturedProducts';
+import { FeaturedMakers } from '@/components/home/FeaturedMakers';
+import { CatalogHighlights } from '@/components/home/CatalogHighlights';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
 import { JournalCarousel } from '@/components/home/JournalCarousel';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
-import { FeaturedBrands } from '@/components/home/FeaturedBrands';
 import { ValueProps } from '@/components/home/ValueProps';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -51,12 +51,12 @@ const Index = () => {
       </Helmet>
       <HeroSection />
       <MakerOfTheWeek />
-      
-      <FeaturedProducts />
+
+      <FeaturedMakers />
       <DestinationsShowcase />
       <JournalCarousel />
+      <CatalogHighlights />
       <NewsletterSection />
-      <FeaturedBrands />
       <ValueProps />
     </Layout>
   );
