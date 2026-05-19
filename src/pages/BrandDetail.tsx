@@ -115,7 +115,7 @@ const BrandDetail = () => {
 
 
       {/* A) HERO BANNER */}
-      <section className="relative h-[320px] w-full overflow-hidden bg-charcoal">
+      <section className="relative h-[360px] w-full overflow-hidden bg-charcoal">
         {brand.cover_image_url && (
           <img
             src={brand.cover_image_url}
