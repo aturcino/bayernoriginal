@@ -93,7 +93,7 @@ const ForBrands = () => {
           label: 'Inhalt & Vertrauen',
           items: [
             { q: 'Wer schreibt die Editorial-Story?', tag: 'Redaktion', a: 'Wir — auf Basis eines kurzen Briefings von Ihnen. Keine Entwürfe, kein Aufwand außer einem Gespräch.' },
-            { q: 'Sind die Testimonials von echten Machern?', tag: 'Vertrauen', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+            
           ],
         },
       ],
