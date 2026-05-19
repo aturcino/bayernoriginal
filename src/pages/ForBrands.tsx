@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Check, Mail } from 'lucide-react';
+import { Check, Mail, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const ForBrands = () => {
@@ -13,6 +13,17 @@ const ForBrands = () => {
     en: {
       hero: 'Get your brand in front of Bavaria’s most curious audience',
       sub: 'BayernOriginal is read by travellers, food lovers, and design-conscious locals who actively seek out independent Bavarian makers. List your brand and become part of the story.',
+      founding: {
+        eyebrow: 'Founding Maker Programme · 10 spots',
+        title: 'Six months free — for the makers who help us launch.',
+        body: "We're looking for ten Bavarian makers to anchor the platform. In return for your story, you get our full Featured tier free for six months.",
+        giveLabel: 'You give us',
+        give: ['Your logo', 'A short quote about your craft', 'One Instagram post tagging @bayern.original'],
+        getLabel: 'You get',
+        get: ['Featured listing — 6 months free (€474 value)', 'Homepage placement', 'One Journal feature', 'Direct shop link'],
+        cta: 'Apply as a founding maker',
+        footnote: 'First 10 verified makers. Limited to one slot per category.',
+      },
       plans: 'Choose your listing',
       tiers: [
         { name: 'Basic', price: 'Free', features: ['Listed in maker directory', 'Maker profile page', 'Direct link to your shop'], cta: 'Get listed' },
@@ -59,6 +70,17 @@ const ForBrands = () => {
     de: {
       hero: 'Bringen Sie Ihre Marke vor Bayerns neugierigstes Publikum',
       sub: 'BayernOriginal wird von Reisenden, Genießern und designbewussten Einheimischen gelesen, die gezielt unabhängige bayerische Macher suchen. Listen Sie Ihre Marke und werden Sie Teil der Geschichte.',
+      founding: {
+        eyebrow: 'Gründungs-Macher · 10 Plätze',
+        title: 'Sechs Monate kostenlos — für die Macher, die uns starten helfen.',
+        body: 'Wir suchen zehn bayerische Macher, die unsere Plattform mit prägen. Im Gegenzug für Ihre Geschichte erhalten Sie unseren Featured-Tarif sechs Monate kostenlos.',
+        giveLabel: 'Sie geben uns',
+        give: ['Ihr Logo', 'Ein kurzes Zitat über Ihr Handwerk', 'Einen Instagram-Beitrag mit @bayern.original'],
+        getLabel: 'Sie bekommen',
+        get: ['Featured-Listung — 6 Monate kostenlos (Wert 474 €)', 'Platzierung auf der Startseite', 'Ein Journal-Feature', 'Direktlink zum Shop'],
+        cta: 'Als Gründungs-Macher bewerben',
+        footnote: 'Erste 10 geprüfte Macher. Maximal ein Platz pro Kategorie.',
+      },
       plans: 'Wählen Sie Ihre Listung',
       tiers: [
         { name: 'Basic', price: 'Kostenlos', features: ['Eintrag im Macher-Verzeichnis', 'Profilseite Ihrer Marke', 'Direktlink zu Ihrem Shop'], cta: 'Eintragen' },
