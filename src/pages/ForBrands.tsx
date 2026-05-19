@@ -19,11 +19,6 @@ const ForBrands = () => {
         { name: 'Featured', price: '€99/month', features: ['Everything in Basic', 'Homepage placement', 'Category top slot', 'One social media feature per month'], cta: 'Become featured', highlight: true },
         { name: 'Editorial', price: '€299/month', features: ['Everything in Featured', 'Full Journal story about your brand', 'Newsletter feature to all subscribers', 'Quarterly performance report'], cta: 'Apply for editorial' },
       ],
-      testimonialsTitle: 'What our makers say',
-      testimonials: [
-        { quote: '“Within a month of being featured we tripled our direct website traffic from German visitors.”', name: 'Elena, ceramic studio in Chiemgau' },
-        { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
-      ],
       popular: 'Most popular',
       faqEyebrow: 'Support & FAQ',
       faqTitle: 'Common\nquestions',
