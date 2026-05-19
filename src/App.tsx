@@ -13,6 +13,7 @@ import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
 import About from "./pages/About";
 import ForBrands from "./pages/ForBrands";
+import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import ComingSoon from "./pages/ComingSoon";
 import Terms from "./pages/Terms";
@@ -74,6 +75,7 @@ const App = () => (
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Journal />} />
             <Route path="/blog/:slug" element={<JournalArticle />} />
