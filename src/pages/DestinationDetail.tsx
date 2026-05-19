@@ -329,7 +329,7 @@ const DestinationDetail = () => {
         <section className="bg-secondary py-14 md:py-20">
           <div className="container-wide">
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
-              {language === 'de' ? `Geschichten aus ${name}` : `Journal stories from ${name}`}
+              {language === 'de' ? `Geschichten von hier` : `Stories from this place`}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {journalItems.map((article) => {
