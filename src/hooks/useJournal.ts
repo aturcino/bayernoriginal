@@ -17,6 +17,8 @@ export interface JournalCategory {
 export interface JournalArticle {
   id: string;
   slug: string;
+  slug_en: string | null;
+  slug_de: string | null;
   category_id: string | null;
   title_en: string;
   title_de: string;
@@ -24,6 +26,10 @@ export interface JournalArticle {
   content_de: string;
   excerpt_en: string | null;
   excerpt_de: string | null;
+  seo_title_en: string | null;
+  seo_title_de: string | null;
+  seo_description_en: string | null;
+  seo_description_de: string | null;
   image_url: string | null;
   author: string | null;
   published_at: string | null;
@@ -31,6 +37,10 @@ export interface JournalArticle {
   created_at: string;
   updated_at: string;
   category?: JournalCategory;
+}
+
+export function localizedSlug(article: Pick<JournalArticle, 'slug' | 'slug_en' | 'slug_de'>, language: 'en' | 'de') {
+  return (language === 'de' ? article.slug_de : article.slug_en) || article.slug;
 }
 
 export function useJournalCategories() {
@@ -92,7 +102,7 @@ export function useJournalArticle(slug: string) {
           *,
           category:journal_categories(*)
         `)
-        .eq('slug', slug)
+        .or(`slug.eq.${slug},slug_en.eq.${slug},slug_de.eq.${slug}`)
         .eq('is_published', true)
         .maybeSingle();
 

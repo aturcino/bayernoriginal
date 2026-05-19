@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useJournalCategories, useJournalArticles } from '@/hooks/useJournal';
+import { useJournalCategories, useJournalArticles, localizedSlug } from '@/hooks/useJournal';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Heart, Hammer, Sparkles, Calendar, ArrowRight } from 'lucide-react';
@@ -109,7 +109,7 @@ const Journal = () => {
               return (
                 <Link 
                   key={article.id} 
-                  to={`/blog/${article.slug}`}
+                  to={`/blog/${localizedSlug(article, language)}`}
                   className="group animate-fade-in-up"
                   style={{ animationDelay: `${index * 0.05}s` }}
                 >

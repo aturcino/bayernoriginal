@@ -60,6 +60,9 @@ const JournalArticle = () => {
   const title = language === 'de' ? article.title_de : article.title_en;
   const content = language === 'de' ? article.content_de : article.content_en;
   const excerpt = language === 'de' ? article.excerpt_de : article.excerpt_en;
+  const seoTitle = (language === 'de' ? article.seo_title_de : article.seo_title_en) || title;
+  const seoDescription = (language === 'de' ? article.seo_description_de : article.seo_description_en) || excerpt || undefined;
+  const localizedSlugValue = (language === 'de' ? article.slug_de : article.slug_en) || article.slug;
   const CategoryIcon = article.category?.icon 
     ? iconMap[article.category.icon] || Heart 
     : Heart;
@@ -70,9 +73,9 @@ const JournalArticle = () => {
   return (
     <Layout>
       <SEO 
-        title={title}
-        description={excerpt || undefined}
-        url={`/blog/${article.slug}`}
+        title={seoTitle}
+        description={seoDescription}
+        url={`/blog/${localizedSlugValue}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
         type="article"
         image={article.image_url || undefined}
