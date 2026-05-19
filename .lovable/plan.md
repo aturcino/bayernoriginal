@@ -1,48 +1,65 @@
-## Context
+# GA4 + GDPR Cookie Consent
 
-The homepage currently has **two sections both titled "Featured Makers"**:
+## Goal
+Replace placeholder GA4 setup with a real measurement ID that loads **only after** the visitor grants consent through a TTDSG/GDPR-compliant banner.
 
-1. **`FeaturedProducts`** (top, the one in your screenshot) — renders `ProductCard`s, so it shows product packshots and product descriptions despite the "Makers" title and "Visit maker →" CTA. This is the visual mismatch.
-2. **`FeaturedBrands`** (further down) — already renders brand `cover_image_url`s correctly, but uses the identical title.
+## Prerequisite
+You did not provide a GA4 Measurement ID. Before implementation:
+- Either share the ID (format `G-XXXXXXXXXX`) in chat, or
+- I'll store it as a build/runtime value you can paste in.
 
-We'll convert the top section into a proper Maker showcase and remove the duplicate further down.
+Recommended: provide the ID directly — it's a public identifier, safe to commit.
 
-## Changes
+## 1. Remove unconditional GA4 from `index.html`
+Delete the existing `gtag` script block. Analytics must NOT load before consent.
 
-### 1. Convert the top "Featured Makers" section to use maker imagery
+## 2. Consent state module (`src/lib/consent.ts`)
+- `getConsent()` / `setConsent(value: 'granted' | 'denied')` backed by `localStorage` (`bo_consent_v1`).
+- Stores `{ analytics: 'granted'|'denied', timestamp, version }`.
+- Emits a `consent-change` CustomEvent so the GA loader can react.
+- `hasDecision()` to decide whether to show the banner.
 
-Rewrite `src/components/home/FeaturedProducts.tsx` (rename file to `FeaturedMakers.tsx` for clarity) so it:
+## 3. GA4 loader (`src/lib/analytics.ts`)
+- `initGA4()`: if consent = granted and not already loaded, inject `gtag.js` with the real measurement ID, push `js` + `config` with `anonymize_ip: true`, `allow_google_signals: false`, `allow_ad_personalization_signals: false`.
+- `trackPageview(path)`: SPA pageview helper.
+- Listens to the `consent-change` event — loads GA on grant, no-op on deny.
+- On revoke: sets `window['ga-disable-G-XXX'] = true` so further hits are dropped.
 
-- Uses `useFeaturedBrands()` instead of `useFeaturedProducts()`.
-- Renders an editorial maker card built around `brand.cover_image_url`:
-  - 4:5 image (mobile) / 4:3 (desktop), full-bleed, `object-cover`, subtle hover zoom.
-  - Below the image: small region label, brand name in Fraunces (h3), 2-line brand description (`description_en` / `description_de`).
-  - No "Visit maker →" CTA on the card (per memory rule — that CTA belongs on the brand detail page). Whole card links to `/brands/<slug>`.
-- Falls back to a clean solid color tile with the brand logo (or B+O monogram) when `cover_image_url` is missing — never a product photo.
-- Keeps the 3-up desktop / 2-up mobile grid and the existing "View all" link, pointing to `/brands` instead of `/products`.
+## 4. SPA pageview hook
+Add a small effect in `App.tsx` (inside `BrowserRouter`) that calls `trackPageview` on every `location.pathname` change — only fires if consent granted.
 
-### 2. Remove the duplicate `FeaturedBrands` section
+## 5. Consent banner (`src/components/consent/CookieBanner.tsx`)
+- Bottom-fixed bar, max-width container, editorial styling matching site (Fraunces heading, DM Sans body, Bavarian blue accent).
+- Renders only when `hasDecision()` is false.
+- Three equal-weight buttons: **Accept**, **Reject**, **Settings** (Settings opens a small dialog explaining the single Analytics category with a toggle + Save).
+- Bilingual via `useLanguage()` (`t('consent.*')` keys added to `LanguageContext`).
+- Short copy + link to `/privacy`.
+- Mounted once in `Layout.tsx` so it appears on every route.
 
-In `src/pages/Index.tsx`, remove the second `<FeaturedBrands />` render so the page no longer has two identically-titled sections. Keep `FeaturedBrands.tsx` in the repo for now (unused) in case we want to repurpose it.
+## 6. Re-open consent later
+- Add a "Cookie settings" link in `Footer.tsx` that re-opens the settings dialog, so users can change their mind (required by GDPR).
 
-### 3. Keep product discovery on the homepage
+## 7. Privacy page update
+Append a short section to `src/pages/Privacy.tsx` (EN + DE) describing: GA4 used, IP anonymized, only after consent, how to revoke via footer link, data sent to Google (US — standard contractual clauses).
 
-To avoid losing product surface area, add a single new section **"From the catalog"** (`featured.products.title`) lower on the page — between Journal and Newsletter — using the existing `ProductCard` component and `useFeaturedProducts(6)`. This section is honestly labelled as products, not makers.
-
-### 4. Editorial guardrails for cover images
-
-Add a short note to `mem://style/featured-makers-imagery` documenting the rule: cover images for makers must be workshop / atelier / maker-portrait shots, never product packshots. Future brand uploads in the admin should follow this.
+## Technical notes
+- No new dependencies — pure React + Tailwind + shadcn `Dialog`/`Button`.
+- GA4 ID stored as a constant in `src/lib/analytics.ts` (public, safe to commit). Easy to swap.
+- Consent version field allows forcing re-consent later by bumping the constant.
+- LocalStorage key namespaced `bo_consent_v1`.
+- No tracking, no GA script, no cookies set before user clicks Accept — TTDSG-compliant.
 
 ## Files touched
-
-```text
-src/components/home/FeaturedMakers.tsx   (new — replaces FeaturedProducts.tsx)
-src/components/home/FeaturedProducts.tsx (delete)
-src/pages/Index.tsx                       (swap import, remove duplicate FeaturedBrands, add catalog section)
-src/contexts/LanguageContext.tsx          (add 'featured.products.title' + subtitle keys EN/DE; tweak featured.subtitle wording for makers)
-mem://style/featured-makers-imagery       (new memory rule)
-```
+- `index.html` — remove inline GA snippet
+- `src/lib/consent.ts` (new)
+- `src/lib/analytics.ts` (new)
+- `src/components/consent/CookieBanner.tsx` (new)
+- `src/components/consent/CookieSettingsDialog.tsx` (new)
+- `src/components/layout/Layout.tsx` — mount banner
+- `src/components/layout/Footer.tsx` — add "Cookie settings" link
+- `src/contexts/LanguageContext.tsx` — add `consent.*` translations
+- `src/App.tsx` — SPA pageview tracking on route change
+- `src/pages/Privacy.tsx` — GA4 disclosure paragraph (EN+DE)
 
 ## Out of scope
-
-- Auditing or replacing the actual `cover_image_url` values in the database. Several featured brands today have packshot-style covers; that's a separate data/editorial pass. The new card will display whatever is stored — once you upload proper workshop images via the admin, the section will look editorial automatically.
+Marketing/ads categories, Google Consent Mode v2 signals, server-side GTM — can be added later if you start running paid ads.
