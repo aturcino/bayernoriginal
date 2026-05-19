@@ -368,31 +368,43 @@ const DestinationDetail = () => {
         </section>
       )}
 
-      {/* G) EXPLORE NEARBY REGIONS */}
-      <section className="bg-background py-14 md:py-20">
-        <div className="container-wide">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
-            {language === 'de' ? 'Nachbarregionen entdecken' : 'Explore nearby regions'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {nearbyRegions.map((r) => (
-              <Link
-                key={r.key}
-                to={`/brands?region=${r.key}`}
-                className="group block bg-card border border-border rounded-md p-6 card-hover"
-              >
-                <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary transition-colors flex items-center justify-between">
-                  {language === 'de' ? r.nameDe : r.nameEn}
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                </h3>
-                <p className="text-sm text-muted-foreground line-clamp-2">
-                  {language === 'de' ? r.teaserDe : r.teaserEn}
-                </p>
-              </Link>
-            ))}
+      {/* G) EXPLORE NEARBY */}
+      {nearbyDestinations.length > 0 && (
+        <section className="bg-background py-14 md:py-20">
+          <div className="container-wide">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+              {language === 'de' ? 'In der Nähe entdecken' : 'Explore nearby'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {nearbyDestinations.map((d) => {
+                const dName = language === 'de' ? d.name_de : d.name_en;
+                const dTeaser = language === 'de' ? d.teaser_de : d.teaser_en;
+                return (
+                  <Link
+                    key={d.id}
+                    to={`/destinations/${d.slug}`}
+                    className="group block bg-card border border-border rounded-md p-6 card-hover"
+                  >
+                    <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary transition-colors flex items-center justify-between gap-2">
+                      <span>{dName}</span>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary shrink-0" />
+                    </h3>
+                    {d.region && (
+                      <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
+                        <MapPin className="h-3 w-3" />
+                        {d.region}
+                      </p>
+                    )}
+                    {dTeaser && (
+                      <p className="text-sm text-muted-foreground line-clamp-2">{dTeaser}</p>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <ScrollToTopButton />
     </Layout>
