@@ -176,20 +176,6 @@ const ForBrands = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-24 bg-background border-t border-border">
-        <div className="container-wide max-w-5xl">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.testimonialsTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {c.testimonials.map((t) => (
-              <blockquote key={t.name} className="p-8 bg-card border border-border">
-                <p className="font-display text-xl md:text-2xl leading-snug mb-4">{t.quote}</p>
-                <footer className="text-sm text-muted-foreground uppercase tracking-wider">— {t.name}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ — editorial side-nav layout */}
       <section id="faq" className="py-20 md:py-28 bg-background border-t border-border">
