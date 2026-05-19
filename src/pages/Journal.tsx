@@ -109,7 +109,7 @@ const Journal = () => {
               return (
                 <Link 
                   key={article.id} 
-                  to={`/blog/${article.slug}`}
+                  to={`/blog/${localizedSlug(article, language)}`}
                   className="group animate-fade-in-up"
                   style={{ animationDelay: `${index * 0.05}s` }}
                 >
