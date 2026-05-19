@@ -150,6 +150,66 @@ const ForBrands = () => {
         </div>
       </section>
 
+      {/* Founding Maker programme — limited-time launch offer */}
+      <section className="py-16 md:py-20 bg-primary text-primary-foreground border-b border-primary">
+        <div className="container-wide max-w-5xl">
+          <div className="flex items-center gap-2 mb-6">
+            <Sparkles className="h-4 w-4" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
+              {c.founding.eyebrow}
+            </span>
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight mb-5 max-w-3xl">
+            {c.founding.title}
+          </h2>
+          <p className="text-base md:text-lg text-primary-foreground/85 leading-relaxed max-w-2xl mb-10">
+            {c.founding.body}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-10 pt-8 border-t border-primary-foreground/20">
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/70 mb-4">
+                {c.founding.giveLabel}
+              </h3>
+              <ul className="space-y-3">
+                {c.founding.give.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base">
+                    <span className="mt-2 w-1 h-1 rounded-full bg-primary-foreground/60 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/70 mb-4">
+                {c.founding.getLabel}
+              </h3>
+              <ul className="space-y-3">
+                {c.founding.get.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base">
+                    <Check className="h-4 w-4 mt-1 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-sm bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+            >
+              <a href="#contact">{c.founding.cta}</a>
+            </Button>
+            <p className="text-xs text-primary-foreground/70 italic">
+              {c.founding.footnote}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Tiers */}
       <section className="py-16 md:py-24 section-alt">
         <div className="container-wide">
