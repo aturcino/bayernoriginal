@@ -58,7 +58,8 @@ const ForBrands = () => {
       ],
       formTitle: 'Tell us about your brand',
       sentMsg: 'Thanks — we’ll be in touch within 48 hours.',
-      labels: { name: 'Your name', brand: 'Brand name', email: 'Email', message: 'About your craft', send: 'Send inquiry' },
+      labels: { name: 'Your name', brand: 'Brand name', website: 'Your website', email: 'Email', message: 'About your craft', send: 'Send inquiry' },
+      placeholders: { website: 'yourwebsite.com' },
     },
     de: {
       hero: 'Bringen Sie Ihre Marke vor Bayerns neugierigstes Publikum',
@@ -108,7 +109,8 @@ const ForBrands = () => {
       ],
       formTitle: 'Erzählen Sie uns von Ihrer Marke',
       sentMsg: 'Danke — wir melden uns innerhalb von 48 Stunden.',
-      labels: { name: 'Ihr Name', brand: 'Markenname', email: 'E-Mail', message: 'Über Ihr Handwerk', send: 'Anfrage senden' },
+      labels: { name: 'Ihr Name', brand: 'Markenname', website: 'Ihre Website', email: 'E-Mail', message: 'Über Ihr Handwerk', send: 'Anfrage senden' },
+      placeholders: { website: 'ihrewebsite.de' },
     },
   }[language];
 
@@ -278,6 +280,7 @@ const ForBrands = () => {
             >
               <input required placeholder={c.labels.name} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
               <input required placeholder={c.labels.brand} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
+              <input type="url" placeholder={c.placeholders.website} aria-label={c.labels.website} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
               <input required type="email" placeholder={c.labels.email} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary" />
               <textarea required rows={5} placeholder={c.labels.message} className="w-full px-4 py-3 bg-background border border-border rounded-sm focus:outline-none focus:border-primary resize-y" />
               <Button type="submit" size="lg" className="rounded-sm bg-primary hover:bg-alpine-green-dark text-primary-foreground gap-2">
