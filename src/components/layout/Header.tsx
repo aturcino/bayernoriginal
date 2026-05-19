@@ -17,7 +17,7 @@ export function Header() {
     { href: '/brands', label: t('nav.makers') },
     { href: '/blog', label: t('nav.journal') },
     { href: '/regions', label: t('nav.regions') },
-    { href: '/products?category=food', label: t('nav.foodDrink') },
+    { href: '/for-brands', label: t('nav.forBrands') },
   ];
 
   return (
