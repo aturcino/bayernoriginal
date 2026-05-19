@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -70,6 +71,34 @@ const JournalArticle = () => {
   // Convert newlines to paragraphs
   const paragraphs = content.split('\n\n').filter(p => p.trim());
 
+  const articleUrl = `https://www.bayernoriginal.de/blog/${localizedSlugValue}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: excerpt || seoDescription,
+    image: article.image_url ? [article.image_url] : undefined,
+    datePublished: article.published_at || undefined,
+    dateModified: article.published_at || undefined,
+    author: article.author ? { '@type': 'Person', name: article.author } : { '@type': 'Organization', name: 'BayernOriginal' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'BayernOriginal',
+      logo: { '@type': 'ImageObject', url: 'https://www.bayernoriginal.de/og-image.jpg' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+    inLanguage: language === 'de' ? 'de-DE' : 'en-US',
+  };
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bayernoriginal.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Journal', item: 'https://www.bayernoriginal.de/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
+    ],
+  };
+
   return (
     <Layout>
       <SEO 
@@ -80,6 +109,11 @@ const JournalArticle = () => {
         type="article"
         image={article.image_url || undefined}
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
+      </Helmet>
+
 
       <article className="container-wide py-12 md:py-20">
         {/* Back Link */}
