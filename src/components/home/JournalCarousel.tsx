@@ -92,7 +92,7 @@ export function JournalCarousel() {
 
                 return (
                   <div key={article.id} className="min-w-0 shrink-0 grow-0 pl-6 basis-[90%] sm:basis-1/2 lg:basis-[40%]">
-                    <Link to={`/blog/${article.slug}`} className="block group/card">
+                    <Link to={`/blog/${localizedSlug(article, language)}`} className="block group/card">
                       <div className="relative aspect-[16/10] overflow-hidden bg-muted border border-border mb-5">
                         {article.image_url ? (
                           <img
