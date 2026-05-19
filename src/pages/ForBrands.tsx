@@ -19,11 +19,6 @@ const ForBrands = () => {
         { name: 'Featured', price: '€99/month', features: ['Everything in Basic', 'Homepage placement', 'Category top slot', 'One social media feature per month'], cta: 'Become featured', highlight: true },
         { name: 'Editorial', price: '€299/month', features: ['Everything in Featured', 'Full Journal story about your brand', 'Newsletter feature to all subscribers', 'Quarterly performance report'], cta: 'Apply for editorial' },
       ],
-      testimonialsTitle: 'What our makers say',
-      testimonials: [
-        { quote: '“Within a month of being featured we tripled our direct website traffic from German visitors.”', name: 'Elena, ceramic studio in Chiemgau' },
-        { quote: '“The editorial story brought us our first international wholesale order.”', name: 'Markus, Franconian winery' },
-      ],
       popular: 'Most popular',
       faqEyebrow: 'Support & FAQ',
       faqTitle: 'Common\nquestions',
@@ -52,7 +47,7 @@ const ForBrands = () => {
           label: 'Content & Trust',
           items: [
             { q: 'Who writes the editorial story?', tag: 'Editorial', a: 'We do — based on a short briefing from you. No drafts to write, no effort on your side beyond a conversation.' },
-            { q: 'Are the testimonials from real makers?', tag: 'Trust', a: "These are illustrative examples. We'll happily connect you with current partners on request." },
+            
           ],
         },
       ],
@@ -69,11 +64,6 @@ const ForBrands = () => {
         { name: 'Basic', price: 'Kostenlos', features: ['Eintrag im Macher-Verzeichnis', 'Profilseite Ihrer Marke', 'Direktlink zu Ihrem Shop'], cta: 'Eintragen' },
         { name: 'Featured', price: '99 €/Monat', features: ['Alles aus Basic', 'Platzierung auf der Startseite', 'Top-Platz in der Kategorie', 'Ein Social-Media-Feature pro Monat'], cta: 'Featured werden', highlight: true },
         { name: 'Editorial', price: '299 €/Monat', features: ['Alles aus Featured', 'Eigene Journal-Story über Ihre Marke', 'Newsletter-Feature an alle Abonnenten', 'Quartalsweiser Performance-Report'], cta: 'Editorial anfragen' },
-      ],
-      testimonialsTitle: 'Was unsere Macher sagen',
-      testimonials: [
-        { quote: '„Innerhalb eines Monats nach unserem Feature hat sich unser deutscher Direkt-Traffic verdreifacht.“', name: 'Elena, Keramikstudio im Chiemgau' },
-        { quote: '„Die Editorial-Story brachte uns unsere erste internationale Großhandelsbestellung.“', name: 'Markus, Fränkisches Weingut' },
       ],
       popular: 'Am beliebtesten',
       faqEyebrow: 'Support & FAQ',
@@ -103,7 +93,7 @@ const ForBrands = () => {
           label: 'Inhalt & Vertrauen',
           items: [
             { q: 'Wer schreibt die Editorial-Story?', tag: 'Redaktion', a: 'Wir — auf Basis eines kurzen Briefings von Ihnen. Keine Entwürfe, kein Aufwand außer einem Gespräch.' },
-            { q: 'Sind die Testimonials von echten Machern?', tag: 'Vertrauen', a: 'Es handelt sich um illustrative Beispiele. Gerne stellen wir auf Anfrage Kontakt zu aktuellen Partnern her.' },
+            
           ],
         },
       ],
@@ -176,20 +166,6 @@ const ForBrands = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 md:py-24 bg-background border-t border-border">
-        <div className="container-wide max-w-5xl">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10 tracking-tight">{c.testimonialsTitle}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {c.testimonials.map((t) => (
-              <blockquote key={t.name} className="p-8 bg-card border border-border">
-                <p className="font-display text-xl md:text-2xl leading-snug mb-4">{t.quote}</p>
-                <footer className="text-sm text-muted-foreground uppercase tracking-wider">— {t.name}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FAQ — editorial side-nav layout */}
       <section id="faq" className="py-20 md:py-28 bg-background border-t border-border">
