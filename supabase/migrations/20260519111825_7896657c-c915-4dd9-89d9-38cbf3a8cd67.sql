@@ -1,0 +1,1 @@
+DELETE FROM public.journal_articles WHERE title_en IN ('The Ultimate Munich Späti Guide: 31 Late-Night Spots', 'Urban Life in Bavaria: Between History, Innovation and Everyday Rhythm', 'Is Bavaria a Lifestyle? Between Tradition, Pride and Modern Identity') OR slug IN ('ultimate-munich-spaeti-guide', 'urban-life-bavaria', 'is-bavaria-a-lifestyle');
