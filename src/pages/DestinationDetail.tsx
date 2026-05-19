@@ -54,7 +54,37 @@ const DestinationDetail = () => {
       .slice(0, 4) as NonNullable<typeof categories>;
   }, [cityMakers, categories]);
 
-  const journalItems = (articles || []).slice(0, 2);
+  const journalItems = useMemo(() => {
+    const all = articles || [];
+    if (all.length === 0) return [];
+    // Per-destination preferred article slugs
+    const PREFERRED: Record<string, string[]> = {
+      'garmisch-partenkirchen': ['last-family-lederhosen-tailor-garmisch'],
+      tegernsee: ['chiemgau-finest-dairy'],
+      chiemsee: ['chiemgau-finest-dairy'],
+      ruhpolding: ['chiemgau-finest-dairy'],
+    };
+    const preferred = (PREFERRED[slug || ''] || [])
+      .map((s) => all.find((a) => a.slug === s))
+      .filter(Boolean) as typeof all;
+    // Always include the "handmade in Bavaria" piece as a curated fallback
+    const fallback = all.find((a) => a.slug === 'handmade-in-bavaria-2026');
+    const seen = new Set(preferred.map((a) => a.id));
+    const result = [...preferred];
+    if (fallback && !seen.has(fallback.id)) {
+      result.push(fallback);
+      seen.add(fallback.id);
+    }
+    // Fill remaining with latest articles
+    for (const a of all) {
+      if (result.length >= 2) break;
+      if (!seen.has(a.id)) {
+        result.push(a);
+        seen.add(a.id);
+      }
+    }
+    return result.slice(0, 2);
+  }, [articles, slug]);
 
   const nearbyRegions = useMemo(() => {
     if (!regionKey) return REGIONS.slice(0, 3);
