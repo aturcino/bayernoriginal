@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useDestination } from '@/hooks/useDestinations';
+import { useDestination, useDestinations } from '@/hooks/useDestinations';
 import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useJournalArticles } from '@/hooks/useJournal';
@@ -86,10 +86,17 @@ const DestinationDetail = () => {
     return result.slice(0, 2);
   }, [articles, slug]);
 
-  const nearbyRegions = useMemo(() => {
-    if (!regionKey) return REGIONS.slice(0, 3);
-    return REGIONS.filter((r) => r.key !== regionKey).slice(0, 3);
-  }, [regionKey]);
+  const { data: allDestinations } = useDestinations();
+
+  const nearbyDestinations = useMemo(() => {
+    const sameRegion = (allDestinations || []).filter(
+      (d) => d.slug !== slug && regionKey && (d as any).region_key === regionKey,
+    );
+    const others = (allDestinations || []).filter(
+      (d) => d.slug !== slug && (!regionKey || (d as any).region_key !== regionKey),
+    );
+    return [...sameRegion, ...others].slice(0, 3);
+  }, [allDestinations, slug, regionKey]);
 
   if (isLoading) {
     return (
