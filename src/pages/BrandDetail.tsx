@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { MapPin, ExternalLink, ArrowRight, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
@@ -74,6 +75,30 @@ const BrandDetail = () => {
       ? `${brand.name}: ein bayerischer Macher${brand.region ? ` aus ${brand.region}` : ''}. Entdecken Sie die Geschichte auf BayernOriginal.`
       : `${brand.name}: a Bavarian maker${brand.region ? ` from ${brand.region}` : ''}. Discover their story on BayernOriginal.`);
 
+  const brandUrl = `https://www.bayernoriginal.de/brands/${brand.slug}`;
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: brand.name,
+    description: description || seoDescription,
+    url: brandUrl,
+    logo: brand.logo_url || undefined,
+    image: brand.cover_image_url || undefined,
+    sameAs: brand.website ? [brand.website] : undefined,
+    address: brand.region
+      ? { '@type': 'PostalAddress', addressRegion: brand.region, addressCountry: 'DE' }
+      : undefined,
+  };
+  const brandBreadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bayernoriginal.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Makers', item: 'https://www.bayernoriginal.de/brands' },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: brandUrl },
+    ],
+  };
+
   return (
     <Layout>
       <SEO
@@ -83,6 +108,11 @@ const BrandDetail = () => {
         url={`/brands/${brand.slug}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(brandBreadcrumbJsonLd)}</script>
+      </Helmet>
+
 
       {/* A) HERO BANNER */}
       <section className="relative h-[320px] w-full overflow-hidden bg-charcoal">
