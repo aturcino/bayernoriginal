@@ -63,7 +63,7 @@ const ForBrands = () => {
       tiers: [
         { name: 'Basic', price: 'Kostenlos', features: ['Eintrag im Macher-Verzeichnis', 'Profilseite Ihrer Marke', 'Direktlink zu Ihrem Shop'], cta: 'Eintragen' },
         { name: 'Featured', price: '79 €/Monat', features: ['Alles aus Basic', 'Platzierung auf der Startseite', 'Top-Platz in der Kategorie', 'Ein Social-Media-Feature pro Monat'], cta: 'Featured werden', highlight: true },
-        { name: 'Editorial', price: '279 €/Monat', features: ['Alles aus Featured', 'Eigene Journal-Story über Ihre Marke', 'Newsletter-Feature an alle Abonnenten', 'Quartalsweiser Performance-Report'], cta: 'Editorial anfragen' },
+        { name: 'Editorial', price: '199 €/Monat', features: ['Alles aus Featured', 'Eigene Journal-Story über Ihre Marke', 'Newsletter-Feature an alle Abonnenten', 'Quartalsweiser Performance-Report'], cta: 'Editorial anfragen' },
       ],
       popular: 'Am beliebtesten',
       faqEyebrow: 'Support & FAQ',
