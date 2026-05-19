@@ -1,22 +1,26 @@
 import { useParams, Link } from 'react-router-dom';
-import { MapPin, ExternalLink, ArrowLeft, Loader2, ArrowRight } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowRight, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useBrand } from '@/hooks/useBrands';
+import { useBrand, useBrands } from '@/hooks/useBrands';
 import { useProducts } from '@/hooks/useProducts';
+import { useJournalArticles } from '@/hooks/useJournal';
+import { withMakerUtm } from '@/lib/utm';
+import { format } from 'date-fns';
+import { de, enUS } from 'date-fns/locale';
 
 const BrandDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { language, t } = useLanguage();
-  
-  const { data: brand, isLoading: brandLoading } = useBrand(id || '');
-  const { data: brandProducts, isLoading: productsLoading } = useProducts({ brandSlug: id });
-  
-  const isLoading = brandLoading || productsLoading;
 
-  if (isLoading) {
+  const { data: brand, isLoading: brandLoading } = useBrand(id || '');
+  const { data: brandProducts } = useProducts({ brandSlug: id });
+  const { data: allBrands } = useBrands();
+  const { data: articles } = useJournalArticles();
+
+  if (brandLoading) {
     return (
       <Layout>
         <div className="container-wide py-16 flex justify-center">
@@ -30,9 +34,11 @@ const BrandDetail = () => {
     return (
       <Layout>
         <div className="container-wide py-16 text-center">
-          <h1 className="font-display text-2xl font-semibold mb-4">Brand not found</h1>
+          <h1 className="font-display text-2xl font-semibold mb-4">
+            {language === 'de' ? 'Macher nicht gefunden' : 'Maker not found'}
+          </h1>
           <Button asChild>
-            <Link to="/brands">Back to Brands</Link>
+            <Link to="/brands">{language === 'de' ? 'Zurück zu Machern' : 'Back to makers'}</Link>
           </Button>
         </div>
       </Layout>
@@ -41,168 +47,296 @@ const BrandDetail = () => {
 
   const description = language === 'de' ? brand.description_de : brand.description_en;
   const story = language === 'de' ? brand.story_de : brand.story_en;
-  const isPremium = brand.subscription_tier === 'premium' || brand.subscription_tier === 'enterprise';
-  const brandCategories = brand.brand_categories?.map(bc => bc.categories) || [];
+  const brandCategories = brand.brand_categories?.map((bc) => bc.categories).filter(Boolean) || [];
+  const primaryCategory = brandCategories[0];
+  const primaryCategoryName = primaryCategory
+    ? language === 'de' ? primaryCategory.name_de : primaryCategory.name_en
+    : null;
+
+  // Pull quote: first sentence of story, ~ first 180 chars
+  const pullQuote = story ? story.split(/(?<=\.)\s+/).slice(0, 1).join(' ').slice(0, 220) : null;
+
+  // Other makers from same region (excluding current)
+  const regionKey = (brand as any).region_key;
+  const nearbyMakers = (allBrands || [])
+    .filter((b) => b.id !== brand.id && (b as any).region_key && (b as any).region_key === regionKey)
+    .slice(0, 3);
+
+  // Journal — show 2 latest as "stories" (no maker-tag relation yet)
+  const journalItems = (articles || []).slice(0, 2);
+
+  const externalUrl = withMakerUtm(brand.website);
+
+  const seoTitle = `${brand.name} — ${language === 'de' ? 'Bayerischer Macher' : 'Bavarian Maker'}`;
+  const seoDescription =
+    description ||
+    (language === 'de'
+      ? `${brand.name}: ein bayerischer Macher${brand.region ? ` aus ${brand.region}` : ''}. Entdecken Sie die Geschichte auf BayernOriginal.`
+      : `${brand.name}: a Bavarian maker${brand.region ? ` from ${brand.region}` : ''}. Discover their story on BayernOriginal.`);
 
   return (
     <Layout>
-      <SEO 
-        title={brand.name}
-        description={description || `Discover products from ${brand.name}, a Bavarian maker from ${brand.region || 'Bavaria'}.`}
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
         image={brand.cover_image_url || undefined}
         url={`/brands/${brand.slug}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
-      {/* Hero Section */}
-      <div className="relative h-64 md:h-80 overflow-hidden">
+
+      {/* A) HERO BANNER */}
+      <section className="relative h-[320px] w-full overflow-hidden bg-charcoal">
         {brand.cover_image_url && (
           <img
             src={brand.cover_image_url}
             alt={brand.name}
-            className="w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-      </div>
-
-      <div className="container-wide -mt-24 relative z-10 pb-12">
-        {/* Back Link */}
-        <Link 
-          to="/brands"
-          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6 transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          All Brands
-        </Link>
-
-        {/* Brand Header */}
-        <div className="bg-card rounded-2xl p-6 md:p-8 shadow-elevated mb-8">
-          <div className="flex flex-col md:flex-row gap-6 md:items-start">
-            {/* Logo */}
-            <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden shadow-medium bg-background flex-shrink-0">
-              {brand.logo_url && (
-                <img
-                  src={brand.logo_url}
-                  alt={`${brand.name} logo`}
-                  className="w-full h-full object-cover"
-                />
-              )}
-            </div>
-
-            {/* Info */}
-            <div className="flex-1">
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mb-2">
-                <h1 className="font-display text-2xl md:text-3xl font-semibold">
-                  {brand.name}
-                </h1>
-                {isPremium && (
-                  <span className="inline-block px-2 py-1 text-xs font-medium bg-gold/20 text-gold-dark rounded-md w-fit">
-                    Featured Brand
-                  </span>
-                )}
-              </div>
-
+        <div className="absolute inset-0" style={{ background: 'hsl(30 18% 10% / 0.45)' }} />
+        <div className="absolute inset-0 flex items-end">
+          <div className="container-wide pb-10">
+            <h1 className="font-display text-white text-4xl md:text-5xl font-semibold leading-tight mb-4 drop-shadow-sm">
+              {brand.name}
+            </h1>
+            <div className="flex flex-wrap gap-2">
               {brand.region && (
-                <div className="flex items-center gap-1 text-muted-foreground mb-4">
-                  <MapPin className="h-4 w-4" />
+                <span className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-primary text-primary-foreground">
+                  <MapPin className="h-3 w-3" />
                   {brand.region}
-                </div>
+                </span>
               )}
-
-              {description && (
-                <p className="text-muted-foreground mb-4 max-w-2xl">
-                  {description}
-                </p>
-              )}
-
-              {story && (
-                <p className="text-sm text-muted-foreground mb-4 max-w-2xl">
-                  {story}
-                </p>
-              )}
-
-              {/* Categories */}
-              {brandCategories.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {brandCategories.map((cat) => {
-                    if (!cat) return null;
-                    const catName = language === 'de' ? cat.name_de : cat.name_en;
-                    return (
-                      <span
-                        key={cat.id}
-                        className="px-3 py-1 text-xs bg-muted rounded-full text-muted-foreground"
-                      >
-                        {catName}
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-
-              {brand.website && (
-                <Button asChild className="gap-2">
-                  <a href={brand.website} target="_blank" rel="noopener noreferrer">
-                    {t('brands.visit')}
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
+              {primaryCategoryName && (
+                <span className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-accent text-accent-foreground">
+                  {primaryCategoryName}
+                </span>
               )}
             </div>
           </div>
         </div>
+      </section>
 
-        {/* What they make — light product reference strip */}
-        {brandProducts && brandProducts.length > 0 && (
-          <section className="mt-12">
-            <div className="flex items-baseline justify-between mb-5">
-              <h2 className="text-xs uppercase tracking-[0.18em] text-muted-foreground font-medium">
-                {language === 'de' ? 'Was sie machen' : 'What they make'}
-                <span className="ml-2 text-muted-foreground/60">· {brandProducts.length}</span>
-              </h2>
+      {/* B) IDENTITY CARD */}
+      <section className="container-wide -mt-10 relative z-10">
+        <div className="bg-card border border-border rounded-lg p-4 md:p-6 shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <div className="w-[60px] h-[60px] rounded-md overflow-hidden bg-background border border-border flex-shrink-0">
+                {brand.logo_url && (
+                  <img src={brand.logo_url} alt={`${brand.name} logo`} className="w-full h-full object-cover" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-[22px] font-semibold leading-tight truncate">{brand.name}</h2>
+                {brand.region && (
+                  <div className="flex items-center gap-1 text-sm text-muted-foreground mt-0.5">
+                    <MapPin className="h-3.5 w-3.5" />
+                    <span className="truncate">{brand.region}</span>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="flex gap-3 md:gap-4 overflow-x-auto md:flex-wrap pb-2 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-none">
-              {brandProducts.slice(0, 8).map((product) => {
+            {externalUrl && (
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shrink-0">
+                <a href={externalUrl} target="_blank" rel="noopener noreferrer nofollow">
+                  {t('brands.visit')}
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </Button>
+            )}
+          </div>
+
+          {description && (
+            <p className="mt-4 italic font-display text-base md:text-lg text-foreground/80 leading-snug">
+              {description}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* C) THE STORY */}
+      {story && (
+        <section className="bg-secondary py-14 md:py-20 mt-12">
+          <div className="container-wide max-w-3xl">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+              {language === 'de' ? `Über ${brand.name}` : `About ${brand.name}`}
+            </h2>
+            <div className="prose prose-lg max-w-none text-foreground/90 leading-relaxed whitespace-pre-line">
+              {story}
+            </div>
+
+            {pullQuote && (
+              <blockquote className="mt-10 pl-6 border-l-[3px] border-accent">
+                <p className="font-display italic text-xl md:text-2xl text-foreground/90 leading-snug">
+                  "{pullQuote}"
+                </p>
+              </blockquote>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* D) WHAT THEY MAKE */}
+      {brandProducts && brandProducts.length > 0 && (
+        <section className="bg-background py-14 md:py-20">
+          <div className="container-wide">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+              {language === 'de' ? 'Aus der Werkstatt' : 'From the workshop'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {brandProducts.slice(0, 6).map((product) => {
                 const name = language === 'de' ? product.name_de : product.name_en;
+                const desc = language === 'de' ? product.description_de : product.description_en;
                 return (
-                  <Link
-                    key={product.id}
-                    to={`/products?brand=${brand.slug}`}
-                    className="group shrink-0 w-24 md:w-28"
-                    aria-label={name}
-                  >
-                    <div className="aspect-square w-full bg-muted overflow-hidden rounded-sm border border-border/60">
-                      {product.image_url ? (
+                  <article key={product.id} className="group">
+                    <div className="aspect-[4/5] bg-muted overflow-hidden rounded-md mb-4 border border-border">
+                      {product.image_url && (
                         <img
                           src={product.image_url}
                           alt={name}
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                      ) : (
-                        <div className="w-full h-full" />
                       )}
                     </div>
-                    <p className="mt-2 text-xs text-foreground/80 leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                      {name}
-                    </p>
+                    <h3 className="font-display text-xl font-semibold mb-1.5 leading-tight">{name}</h3>
+                    {desc && (
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{desc}</p>
+                    )}
+                    {externalUrl && (
+                      <a
+                        href={externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                      >
+                        {language === 'de' ? `Bei ${brand.name} ansehen` : `Find at ${brand.name}`}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* E) FROM THE JOURNAL */}
+      {journalItems.length > 0 && (
+        <section className="bg-secondary py-14 md:py-20">
+          <div className="container-wide">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+              {language === 'de' ? `Geschichten zu diesem Macher` : `Stories from this maker`}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              {journalItems.map((article) => {
+                const title = language === 'de' ? article.title_de : article.title_en;
+                const excerpt = language === 'de' ? article.excerpt_de : article.excerpt_en;
+                const date = article.published_at
+                  ? format(new Date(article.published_at), 'd MMM yyyy', {
+                      locale: language === 'de' ? de : enUS,
+                    })
+                  : null;
+                return (
+                  <Link key={article.id} to={`/blog/${article.slug}`} className="group block">
+                    <div className="aspect-[16/10] bg-muted overflow-hidden border border-border mb-4">
+                      {article.image_url && (
+                        <img
+                          src={article.image_url}
+                          alt={title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                      {title}
+                    </h3>
+                    {excerpt && (
+                      <p className="text-muted-foreground line-clamp-2 mb-2">{excerpt}</p>
+                    )}
+                    {date && (
+                      <span className="text-xs uppercase tracking-wider text-muted-foreground">{date}</span>
+                    )}
                   </Link>
                 );
               })}
             </div>
+          </div>
+        </section>
+      )}
 
-            <Link
-              to={`/products?brand=${brand.slug}`}
-              className="inline-flex items-center gap-2 mt-4 text-sm text-primary hover:underline"
-            >
+      {/* F) MORE MAKERS NEARBY */}
+      {nearbyMakers.length > 0 && (
+        <section className="bg-background py-14 md:py-20">
+          <div className="container-wide">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
               {language === 'de'
-                ? `Alle Produkte von ${brand.name} ansehen`
-                : `Browse all products from ${brand.name}`}
-              <ArrowRight className="h-4 w-4" />
+                ? `Weitere Macher aus ${brand.region || 'Bayern'}`
+                : `Other makers from ${brand.region || 'Bavaria'}`}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {nearbyMakers.map((m) => {
+                const mDesc = language === 'de' ? m.description_de : m.description_en;
+                return (
+                  <Link
+                    key={m.id}
+                    to={`/brands/${m.slug}`}
+                    className="group block bg-card border border-border rounded-md overflow-hidden card-hover"
+                  >
+                    <div className="aspect-[4/3] bg-muted overflow-hidden">
+                      {m.cover_image_url && (
+                        <img
+                          src={m.cover_image_url}
+                          alt={m.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl font-semibold mb-1 group-hover:text-primary transition-colors">
+                        {m.name}
+                      </h3>
+                      {m.region && (
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
+                          <MapPin className="h-3 w-3" />
+                          {m.region}
+                        </div>
+                      )}
+                      {mDesc && (
+                        <p className="text-sm text-muted-foreground line-clamp-2">{mDesc}</p>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* G) CTA STRIP */}
+      <section className="bg-primary text-primary-foreground py-12">
+        <div className="container-wide flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <p className="font-display text-2xl md:text-3xl leading-tight">
+            {language === 'de'
+              ? 'Sind Sie ein bayerischer Macher? Werden Sie Teil von BayernOriginal →'
+              : 'Are you a Bavarian maker? Join BayernOriginal →'}
+          </p>
+          <Button
+            asChild
+            size="lg"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground shrink-0"
+          >
+            <Link to="/for-brands">
+              {language === 'de' ? 'Marke eintragen' : 'List your brand'}
             </Link>
-          </section>
-        )}
-      </div>
+          </Button>
+        </div>
+      </section>
     </Layout>
   );
 };
