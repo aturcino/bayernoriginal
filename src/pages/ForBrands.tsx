@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Check, Mail } from 'lucide-react';
+import { Check, Mail, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const ForBrands = () => {
@@ -13,6 +13,17 @@ const ForBrands = () => {
     en: {
       hero: 'Get your brand in front of Bavaria’s most curious audience',
       sub: 'BayernOriginal is read by travellers, food lovers, and design-conscious locals who actively seek out independent Bavarian makers. List your brand and become part of the story.',
+      founding: {
+        eyebrow: 'Founding Maker Programme · 10 spots',
+        title: 'Six months free — for the makers who help us launch.',
+        body: "We're looking for ten Bavarian makers to anchor the platform. In return for your story, you get our full Featured tier free for six months.",
+        giveLabel: 'You give us',
+        give: ['Your logo', 'A short quote about your craft', 'One Instagram post tagging @bayern.original'],
+        getLabel: 'You get',
+        get: ['Featured listing — 6 months free (€474 value)', 'Homepage placement', 'One Journal feature', 'Direct shop link'],
+        cta: 'Apply as a founding maker',
+        footnote: 'First 10 verified makers. Limited to one slot per category.',
+      },
       plans: 'Choose your listing',
       tiers: [
         { name: 'Basic', price: 'Free', features: ['Listed in maker directory', 'Maker profile page', 'Direct link to your shop'], cta: 'Get listed' },
@@ -59,6 +70,17 @@ const ForBrands = () => {
     de: {
       hero: 'Bringen Sie Ihre Marke vor Bayerns neugierigstes Publikum',
       sub: 'BayernOriginal wird von Reisenden, Genießern und designbewussten Einheimischen gelesen, die gezielt unabhängige bayerische Macher suchen. Listen Sie Ihre Marke und werden Sie Teil der Geschichte.',
+      founding: {
+        eyebrow: 'Gründungs-Macher · 10 Plätze',
+        title: 'Sechs Monate kostenlos — für die Macher, die uns starten helfen.',
+        body: 'Wir suchen zehn bayerische Macher, die unsere Plattform mit prägen. Im Gegenzug für Ihre Geschichte erhalten Sie unseren Featured-Tarif sechs Monate kostenlos.',
+        giveLabel: 'Sie geben uns',
+        give: ['Ihr Logo', 'Ein kurzes Zitat über Ihr Handwerk', 'Einen Instagram-Beitrag mit @bayern.original'],
+        getLabel: 'Sie bekommen',
+        get: ['Featured-Listung — 6 Monate kostenlos (Wert 474 €)', 'Platzierung auf der Startseite', 'Ein Journal-Feature', 'Direktlink zum Shop'],
+        cta: 'Als Gründungs-Macher bewerben',
+        footnote: 'Erste 10 geprüfte Macher. Maximal ein Platz pro Kategorie.',
+      },
       plans: 'Wählen Sie Ihre Listung',
       tiers: [
         { name: 'Basic', price: 'Kostenlos', features: ['Eintrag im Macher-Verzeichnis', 'Profilseite Ihrer Marke', 'Direktlink zu Ihrem Shop'], cta: 'Eintragen' },
@@ -125,6 +147,66 @@ const ForBrands = () => {
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
             {c.sub}
           </p>
+        </div>
+      </section>
+
+      {/* Founding Maker programme — limited-time launch offer */}
+      <section className="py-16 md:py-20 bg-primary text-primary-foreground border-b border-primary">
+        <div className="container-wide max-w-5xl">
+          <div className="flex items-center gap-2 mb-6">
+            <Sparkles className="h-4 w-4" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
+              {c.founding.eyebrow}
+            </span>
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-tight mb-5 max-w-3xl">
+            {c.founding.title}
+          </h2>
+          <p className="text-base md:text-lg text-primary-foreground/85 leading-relaxed max-w-2xl mb-10">
+            {c.founding.body}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-10 pt-8 border-t border-primary-foreground/20">
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/70 mb-4">
+                {c.founding.giveLabel}
+              </h3>
+              <ul className="space-y-3">
+                {c.founding.give.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base">
+                    <span className="mt-2 w-1 h-1 rounded-full bg-primary-foreground/60 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-foreground/70 mb-4">
+                {c.founding.getLabel}
+              </h3>
+              <ul className="space-y-3">
+                {c.founding.get.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-base">
+                    <Check className="h-4 w-4 mt-1 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <Button
+              asChild
+              size="lg"
+              className="rounded-sm bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+            >
+              <a href="#contact">{c.founding.cta}</a>
+            </Button>
+            <p className="text-xs text-primary-foreground/70 italic">
+              {c.founding.footnote}
+            </p>
+          </div>
         </div>
       </section>
 
