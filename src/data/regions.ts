@@ -6,7 +6,9 @@ export type RegionKey =
   | 'allgaeu'
   | 'franken'
   | 'bayerischer-wald'
-  | 'garmisch-zugspitze';
+  | 'garmisch-zugspitze'
+  | 'schwaben'
+  | 'oberpfalz';
 
 export interface Region {
   key: RegionKey;
