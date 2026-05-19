@@ -1,49 +1,48 @@
-## Goal
+## Context
 
-Reposition the brand detail page from "mini-catalog" to "editorial maker profile with light product reference." Move the full product catalog browsing experience to `/products` (filterable by maker), keeping the brand page focused on story and a single primary CTA.
+The homepage currently has **two sections both titled "Featured Makers"**:
 
-## What changes on the brand page (`/brands/:slug`)
+1. **`FeaturedProducts`** (top, the one in your screenshot) — renders `ProductCard`s, so it shows product packshots and product descriptions despite the "Makers" title and "Visit maker →" CTA. This is the visual mismatch.
+2. **`FeaturedBrands`** (further down) — already renders brand `cover_image_url`s correctly, but uses the identical title.
 
-**Remove:** The full product grid (2/3/4-column `ProductCard` layout, ~155–178).
+We'll convert the top section into a proper Maker showcase and remove the duplicate further down.
 
-**Replace with:** A compact "What they make" strip — a single horizontal row of 3–6 small product thumbnails (square, ~80–96px), each captioned with the product name only. No price, no description, no card chrome, no animation cascade.
+## Changes
 
-- Strip header: small label "What they make · 12 products" (count from `brandProducts.length`).
-- Each thumbnail links to `/products?brand={slug}` (the filtered catalog), not to the product itself — there is no product detail page, and routing to the same brand page would be pointless.
-- Overflow handled with horizontal scroll on mobile, simple wrap on desktop.
-- Below the strip: a quiet text link "Browse all products from {brand.name} →" pointing to `/products?brand={slug}`.
-- If the maker has 0 products: hide the strip entirely (no empty state).
+### 1. Convert the top "Featured Makers" section to use maker imagery
 
-**Keep:** Hero image, back link, logo, name, region, description, story, category chips, "Visit maker" button (still the single dominant CTA).
+Rewrite `src/components/home/FeaturedProducts.tsx` (rename file to `FeaturedMakers.tsx` for clarity) so it:
 
-## What changes on `/products`
+- Uses `useFeaturedBrands()` instead of `useFeaturedProducts()`.
+- Renders an editorial maker card built around `brand.cover_image_url`:
+  - 4:5 image (mobile) / 4:3 (desktop), full-bleed, `object-cover`, subtle hover zoom.
+  - Below the image: small region label, brand name in Fraunces (h3), 2-line brand description (`description_en` / `description_de`).
+  - No "Visit maker →" CTA on the card (per memory rule — that CTA belongs on the brand detail page). Whole card links to `/brands/<slug>`.
+- Falls back to a clean solid color tile with the brand logo (or B+O monogram) when `cover_image_url` is missing — never a product photo.
+- Keeps the 3-up desktop / 2-up mobile grid and the existing "View all" link, pointing to `/brands` instead of `/products`.
 
-Add a `?brand=<slug>` URL filter (mirrors the existing `?region=` pattern on `/makers`):
-- When present, filter the product grid to that brand and show a small dismissible chip at the top: "Showing products by {brand.name} ×".
-- The existing `useProducts({ brandSlug })` hook already supports this — only the page-level wiring is needed.
+### 2. Remove the duplicate `FeaturedBrands` section
 
-## What does NOT change
+In `src/pages/Index.tsx`, remove the second `<FeaturedBrands />` render so the page no longer has two identically-titled sections. Keep `FeaturedBrands.tsx` in the repo for now (unused) in case we want to repurpose it.
 
-- `/products` page itself (still the full catalog).
-- `ProductCard` component (still used on `/products` and homepage).
-- Product → brand link behavior on cards (unchanged: still routes to `/brands/<slug>`).
-- Database, types, hooks API.
+### 3. Keep product discovery on the homepage
 
-## Files to edit
+To avoid losing product surface area, add a single new section **"From the catalog"** (`featured.products.title`) lower on the page — between Journal and Newsletter — using the existing `ProductCard` component and `useFeaturedProducts(6)`. This section is honestly labelled as products, not makers.
 
-- `src/pages/BrandDetail.tsx` — replace product grid with thumbnail strip + link.
-- `src/pages/Products.tsx` — read `?brand=` query param, apply filter, render active-filter chip.
-- (Optional) extract the new strip as `src/components/brands/MakerProductStrip.tsx` for reuse.
+### 4. Editorial guardrails for cover images
 
-## Why this matches the brand
+Add a short note to `mem://style/featured-makers-imagery` documenting the rule: cover images for makers must be workshop / atelier / maker-portrait shots, never product packshots. Future brand uploads in the admin should follow this.
 
-- Preserves editorial identity (memory: "calm, confident, authentic storytelling") — the page reads as a profile, not a shop.
-- Single conversion target ("Visit maker") is no longer diluted by a 4-up product wall.
-- Products still earn a presence (proof the maker exists and makes real things) but at editorial weight, not catalog weight.
-- Centralizing browsing on `/products` keeps the catalog experience consistent and filterable across all makers.
+## Files touched
+
+```text
+src/components/home/FeaturedMakers.tsx   (new — replaces FeaturedProducts.tsx)
+src/components/home/FeaturedProducts.tsx (delete)
+src/pages/Index.tsx                       (swap import, remove duplicate FeaturedBrands, add catalog section)
+src/contexts/LanguageContext.tsx          (add 'featured.products.title' + subtitle keys EN/DE; tweak featured.subtitle wording for makers)
+mem://style/featured-makers-imagery       (new memory rule)
+```
 
 ## Out of scope
 
-- No product detail pages.
-- No changes to the homepage product section.
-- No image regeneration or new photography.
+- Auditing or replacing the actual `cover_image_url` values in the database. Several featured brands today have packshot-style covers; that's a separate data/editorial pass. The new card will display whatever is stored — once you upload proper workshop images via the admin, the section will look editorial automatically.
