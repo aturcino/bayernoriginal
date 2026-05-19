@@ -129,7 +129,7 @@ const BrandDetail = () => {
             <h1 className="font-display text-white text-4xl md:text-5xl font-semibold leading-tight mb-4 drop-shadow-sm">
               {brand.name}
             </h1>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 mb-6">
               {brand.region && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-primary text-primary-foreground">
                   <MapPin className="h-3 w-3" />
