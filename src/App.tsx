@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { initGA4, trackPageview } from "@/lib/analytics";
@@ -67,7 +67,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/products" element={<Products />} />
-            <Route path="/brands" element={<Brands />} />
+            {/* /brands list is deprecated — /makers is canonical. Client-side redirect (Lovable hosting can't issue real 301s). */}
+            <Route path="/brands" element={<Navigate to="/makers" replace />} />
             <Route path="/makers" element={<Brands />} />
             <Route path="/regions" element={<Regions />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
