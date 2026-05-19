@@ -87,9 +87,36 @@ const DestinationDetail = () => {
   const content = language === 'de' ? destination.content_de : destination.content_en;
   const heroImg = destination.image_url || getDestinationImage(destination.slug);
 
-  const subtitle = language === 'de'
-    ? `Bayerns Hauptstadt — und die Macher, die sie ihr Zuhause nennen.`
-    : `Bavaria's capital — and the makers who call it home.`;
+  // Per-destination subtitles (always end with a reference to makers)
+  const SUBTITLES: Record<string, { en: string; de: string }> = {
+    munich: { en: "Bavaria's capital — and the makers who call it home.", de: 'Bayerns Hauptstadt — und die Macher, die sie ihr Zuhause nennen.' },
+    tegernsee: { en: "Bavaria's most beloved alpine lake — and the makers on its shores.", de: 'Bayerns beliebtester Alpensee — und die Macher an seinen Ufern.' },
+    'garmisch-partenkirchen': { en: 'At the foot of the Zugspitze — where Alpine craft lives.', de: 'Am Fuß der Zugspitze — wo alpines Handwerk zuhause ist.' },
+    nuremberg: { en: "Franconia's medieval heart — and its fiercely independent makers.", de: 'Frankens mittelalterliches Herz — und seine eigenwilligen Macher.' },
+    wuerzburg: { en: 'The gateway to Franconian wine country — and the craftspeople who shape it.', de: 'Das Tor zum fränkischen Weinland — und die Handwerker, die es prägen.' },
+    chiemsee: { en: 'Lakes, mountains, dairy — and the makers who call this valley home.', de: 'Seen, Berge, Milchwirtschaft — und die Macher, die dieses Tal ihr Zuhause nennen.' },
+    augsburg: { en: 'A Renaissance trading city — and the makers carrying its craft forward.', de: 'Eine Renaissance-Handelsstadt — und die Macher, die ihr Handwerk weitertragen.' },
+    bamberg: { en: 'A UNESCO town of brewers and bakers — and the makers who keep it alive.', de: 'Eine UNESCO-Stadt der Brauer und Bäcker — und die Macher, die sie lebendig halten.' },
+    berchtesgaden: { en: 'Alpine peaks and salt mines — and the makers shaped by both.', de: 'Alpine Gipfel und Salzbergwerke — und die Macher, die beide prägen.' },
+    regensburg: { en: 'A medieval Danube city — and the makers working in its shadow.', de: 'Eine mittelalterliche Donaustadt — und die Macher in ihrem Schatten.' },
+    ingolstadt: { en: 'Where Bavarian engineering meets craft — and the makers behind both.', de: 'Wo bayerisches Ingenieurwesen auf Handwerk trifft — und die Macher dahinter.' },
+    oberstdorf: { en: "Bavaria's southernmost village — and the alpine makers who call it home.", de: 'Bayerns südlichster Ort — und die alpinen Macher, die hier zuhause sind.' },
+    'rothenburg-ob-der-tauber': { en: 'A storybook walled town — and the makers behind its enduring craft.', de: 'Eine märchenhafte Stadt hinter Mauern — und die Macher hinter ihrem Handwerk.' },
+    'starnberger-see': { en: "Munich's lakeside escape — and the makers along its shores.", de: 'Münchens Seenflucht — und die Macher an seinen Ufern.' },
+    volkach: { en: 'A Franconian wine village — and the makers who tend its vines.', de: 'Ein fränkisches Weindorf — und die Macher, die seine Reben pflegen.' },
+    ruhpolding: { en: 'Alpine forests and biathlon trails — and the makers shaped by the mountains.', de: 'Alpine Wälder und Biathlon-Loipen — und die Macher, die die Berge prägen.' },
+    dinkelsbuehl: { en: 'A Romantic Road jewel — and the makers keeping its craft alive.', de: 'Ein Juwel der Romantischen Straße — und die Macher, die ihr Handwerk bewahren.' },
+    lindau: { en: 'Where Bavaria meets Lake Constance — and the makers along the water.', de: 'Wo Bayern auf den Bodensee trifft — und die Macher am Wasser.' },
+    mittenwald: { en: "Bavaria's village of violin makers — and the craftspeople who carry on.", de: 'Bayerns Dorf der Geigenbauer — und die Handwerker, die es weitertragen.' },
+    fuessen: { en: 'Beneath royal castles — and the alpine makers in their shadow.', de: 'Unterhalb königlicher Schlösser — und die alpinen Macher in ihrem Schatten.' },
+    walchensee: { en: 'A turquoise alpine lake — and the makers who quietly work its shores.', de: 'Ein türkisfarbener Bergsee — und die Macher, die still an seinen Ufern arbeiten.' },
+    passau: { en: 'A city of three rivers — and the makers along their banks.', de: 'Eine Stadt der drei Flüsse — und die Macher an ihren Ufern.' },
+  };
+  const subtitle = SUBTITLES[destination.slug]
+    ? SUBTITLES[destination.slug][language]
+    : language === 'de'
+      ? `${name} — und die Macher, die hier zuhause sind.`
+      : `${name} — and the makers who call it home.`;
 
   const seoTitle = `${name} — ${language === 'de' ? 'Bayerische Macher & Handwerk' : 'Bavarian Makers & Craft'}`;
   const seoDescription = (language === 'de' ? destination.teaser_de : destination.teaser_en)
