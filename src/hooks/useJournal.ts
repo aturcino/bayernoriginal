@@ -102,7 +102,7 @@ export function useJournalArticle(slug: string) {
           *,
           category:journal_categories(*)
         `)
-        .eq('slug', slug)
+        .or(`slug.eq.${slug},slug_en.eq.${slug},slug_de.eq.${slug}`)
         .eq('is_published', true)
         .maybeSingle();
 
