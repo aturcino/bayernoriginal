@@ -47,7 +47,7 @@ const ForBrands = () => {
           label: 'Content & Trust',
           items: [
             { q: 'Who writes the editorial story?', tag: 'Editorial', a: 'We do — based on a short briefing from you. No drafts to write, no effort on your side beyond a conversation.' },
-            { q: 'Are the testimonials from real makers?', tag: 'Trust', a: "These are illustrative examples. We'll happily connect you with current partners on request." },
+            
           ],
         },
       ],
