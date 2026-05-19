@@ -15,6 +15,7 @@ export function Footer() {
 
   const brandLinks = [
     { href: '/for-brands', label: t('nav.forBrands') },
+    { href: '/faq', label: 'FAQ' },
     { href: 'mailto:contact@bayernoriginal.de', label: 'contact@bayernoriginal.de' },
   ];
 
