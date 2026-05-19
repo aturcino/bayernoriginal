@@ -16,7 +16,7 @@ declare global {
 let loaded = false;
 
 function isConfigured() {
-  return /^G-[A-Z0-9]+$/.test(GA4_MEASUREMENT_ID) && GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
+  return /^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID);
 }
 
 function loadScript() {
