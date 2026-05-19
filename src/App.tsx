@@ -74,6 +74,7 @@ const App = () => (
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Journal />} />
             <Route path="/blog/:slug" element={<JournalArticle />} />
