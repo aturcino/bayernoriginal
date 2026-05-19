@@ -1,0 +1,3 @@
+UPDATE journal_articles SET image_url = 'https://eaabpcyvykdnygspyagu.supabase.co/storage/v1/object/public/brand-assets/covers/lederhosen-tailor-workshop-v3.jpg' WHERE slug = 'last-family-lederhosen-tailor-garmisch';
+UPDATE journal_articles SET image_url = 'https://eaabpcyvykdnygspyagu.supabase.co/storage/v1/object/public/brand-assets/covers/chiemgau-dairy-meadow-v3.jpg' WHERE slug = 'chiemgau-finest-dairy';
+UPDATE journal_articles SET image_url = 'https://eaabpcyvykdnygspyagu.supabase.co/storage/v1/object/public/brand-assets/covers/bavarian-potter-hands-v3.jpg' WHERE slug = 'handmade-in-bavaria-2026';
