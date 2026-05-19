@@ -182,6 +182,35 @@ const translations: Translations = {
   'journal.discoverMore': { en: 'Discover more articles', de: 'Weitere Artikel entdecken' },
   'journal.noArticles': { en: 'No articles in this category yet.', de: 'Noch keine Artikel in dieser Kategorie.' },
   'journal.notFound': { en: 'Article Not Found', de: 'Artikel nicht gefunden' },
+
+  // Cookie consent
+  'consent.title': { en: 'Your privacy', de: 'Ihre Privatsphäre' },
+  'consent.body': {
+    en: 'We use a single anonymous analytics cookie to understand which stories resonate. No tracking happens until you accept. You can change this anytime.',
+    de: 'Wir verwenden ein einziges anonymes Analyse-Cookie, um zu verstehen, welche Geschichten ankommen. Es findet kein Tracking statt, bevor Sie zustimmen. Sie können dies jederzeit ändern.',
+  },
+  'consent.privacyLink': { en: 'Read our privacy policy', de: 'Datenschutzerklärung lesen' },
+  'consent.accept': { en: 'Accept', de: 'Akzeptieren' },
+  'consent.reject': { en: 'Reject', de: 'Ablehnen' },
+  'consent.settings': { en: 'Settings', de: 'Einstellungen' },
+  'consent.settingsTitle': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
+  'consent.settingsBody': {
+    en: 'Choose which cookies you allow. Necessary cookies are always on.',
+    de: 'Wählen Sie, welche Cookies Sie erlauben. Notwendige Cookies sind immer aktiv.',
+  },
+  'consent.necessary': { en: 'Necessary', de: 'Notwendig' },
+  'consent.necessaryDesc': {
+    en: 'Required for the site to function. Always active.',
+    de: 'Für den Betrieb der Website erforderlich. Immer aktiv.',
+  },
+  'consent.analytics': { en: 'Analytics', de: 'Analyse' },
+  'consent.analyticsDesc': {
+    en: 'Anonymous Google Analytics 4 to measure traffic. IP anonymised.',
+    de: 'Anonymes Google Analytics 4 zur Messung der Besucherzahlen. IP anonymisiert.',
+  },
+  'consent.save': { en: 'Save', de: 'Speichern' },
+  'consent.cancel': { en: 'Cancel', de: 'Abbrechen' },
+  'consent.manage': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
 };
 
 interface LanguageContextType {

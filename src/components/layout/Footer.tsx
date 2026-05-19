@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Instagram, Linkedin } from 'lucide-react';
+import { openCookieSettings } from '@/components/consent/CookieBanner';
 
 export function Footer() {
   const { t } = useLanguage();
@@ -118,6 +119,9 @@ export function Footer() {
             <Link to="/privacy" className="hover:text-honey-light transition-colors">{t('footer.privacy')}</Link>
             <Link to="/terms" className="hover:text-honey-light transition-colors">{t('footer.terms')}</Link>
             <Link to="/imprint" className="hover:text-honey-light transition-colors">{t('footer.imprint')}</Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-honey-light transition-colors">
+              {t('consent.manage')}
+            </button>
           </div>
         </div>
       </div>
