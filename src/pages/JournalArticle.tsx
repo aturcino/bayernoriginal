@@ -73,9 +73,9 @@ const JournalArticle = () => {
   return (
     <Layout>
       <SEO 
-        title={title}
-        description={excerpt || undefined}
-        url={`/blog/${article.slug}`}
+        title={seoTitle}
+        description={seoDescription}
+        url={`/blog/${localizedSlugValue}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
         type="article"
         image={article.image_url || undefined}
