@@ -407,7 +407,13 @@ export type Database = {
           image_url: string | null
           is_published: boolean | null
           published_at: string | null
+          seo_description_de: string | null
+          seo_description_en: string | null
+          seo_title_de: string | null
+          seo_title_en: string | null
           slug: string
+          slug_de: string | null
+          slug_en: string | null
           title_de: string
           title_en: string
           updated_at: string
@@ -424,7 +430,13 @@ export type Database = {
           image_url?: string | null
           is_published?: boolean | null
           published_at?: string | null
+          seo_description_de?: string | null
+          seo_description_en?: string | null
+          seo_title_de?: string | null
+          seo_title_en?: string | null
           slug: string
+          slug_de?: string | null
+          slug_en?: string | null
           title_de: string
           title_en: string
           updated_at?: string
@@ -441,7 +453,13 @@ export type Database = {
           image_url?: string | null
           is_published?: boolean | null
           published_at?: string | null
+          seo_description_de?: string | null
+          seo_description_en?: string | null
+          seo_title_de?: string | null
+          seo_title_en?: string | null
           slug?: string
+          slug_de?: string | null
+          slug_en?: string | null
           title_de?: string
           title_en?: string
           updated_at?: string
