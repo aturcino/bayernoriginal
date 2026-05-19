@@ -50,8 +50,15 @@ const translations: Translations = {
   'featured.viewAll': { en: 'View All', de: 'Alle ansehen' },
   'featured.visit': { en: 'Visit maker', de: 'Macher besuchen' },
 
+  // Catalog highlights
+  'catalog.title': { en: 'From the catalog', de: 'Aus dem Katalog' },
+  'catalog.subtitle': {
+    en: 'A selection of pieces from our featured makers',
+    de: 'Eine Auswahl aus dem Sortiment unserer Macher',
+  },
+
   // Brands
-  'brands.title': { en: 'Featured Makers', de: 'Ausgewählte Macher' },
+  'brands.title': { en: 'Meet the makers', de: 'Lernen Sie die Macher kennen' },
   'brands.subtitle': {
     en: 'Meet the people behind the craft',
     de: 'Lernen Sie die Menschen hinter dem Handwerk kennen',
