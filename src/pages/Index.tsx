@@ -4,7 +4,6 @@ import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
 import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
 import { FeaturedMakers } from '@/components/home/FeaturedMakers';
-import { CatalogHighlights } from '@/components/home/CatalogHighlights';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
 import { JournalCarousel } from '@/components/home/JournalCarousel';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
@@ -55,7 +54,6 @@ const Index = () => {
       <FeaturedMakers />
       <DestinationsShowcase />
       <JournalCarousel />
-      <CatalogHighlights />
       <NewsletterSection />
       <ValueProps />
     </Layout>
