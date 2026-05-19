@@ -3,7 +3,7 @@ import { CONSENT_CHANGE_EVENT, analyticsGranted, type ConsentState } from './con
 
 // Public GA4 Measurement ID. Safe to commit (it is sent in every pageview).
 // Replace with your real ID, e.g. 'G-ABC123XYZ'.
-export const GA4_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+export const GA4_MEASUREMENT_ID = 'G-D2PE1GS624';
 
 declare global {
   interface Window {
@@ -16,7 +16,7 @@ declare global {
 let loaded = false;
 
 function isConfigured() {
-  return GA4_MEASUREMENT_ID && GA4_MEASUREMENT_ID !== 'G-XXXXXXXXXX';
+  return /^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID);
 }
 
 function loadScript() {
