@@ -61,6 +61,20 @@ export const REGIONS: Region[] = [
     teaserEn: 'Wood-carvers and craftspeople under Germany’s highest peak.',
     teaserDe: 'Holzschnitzer und Handwerker unter Deutschlands höchstem Gipfel.',
   },
+  {
+    key: 'schwaben',
+    nameEn: 'Schwaben',
+    nameDe: 'Schwaben',
+    teaserEn: 'Danube spice merchants, weavers, and craftspeople of Bavarian Swabia.',
+    teaserDe: 'Donau-Gewürzhändler, Weber und Handwerker im bayerischen Schwaben.',
+  },
+  {
+    key: 'oberpfalz',
+    nameEn: 'Oberpfalz',
+    nameDe: 'Oberpfalz',
+    teaserEn: 'Regensburg makers, glass artisans, and old-town craftspeople of the Upper Palatinate.',
+    teaserDe: 'Regensburger Macher, Glaskünstler und Altstadt-Handwerker der Oberpfalz.',
+  },
 ];
 
 export function getRegion(key?: string | null): Region | undefined {
