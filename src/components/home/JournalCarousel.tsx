@@ -6,7 +6,7 @@ import { format } from 'date-fns';
 import { de, enUS } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useJournalArticles } from '@/hooks/useJournal';
+import { useJournalArticles, localizedSlug } from '@/hooks/useJournal';
 import { cn } from '@/lib/utils';
 
 export function JournalCarousel() {
