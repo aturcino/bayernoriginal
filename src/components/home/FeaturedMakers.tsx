@@ -34,7 +34,7 @@ export function FeaturedMakers() {
             </p>
           </div>
           <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0">
-            <Link to="/brands">
+            <Link to="/makers">
               <span className="hidden sm:inline">{t('featured.viewAll')}</span>
               <span className="sm:hidden">All</span>
               <ArrowRight className="h-3 w-3 md:h-4 md:w-4" />

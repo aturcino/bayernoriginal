@@ -39,7 +39,7 @@ const BrandDetail = () => {
             {language === 'de' ? 'Macher nicht gefunden' : 'Maker not found'}
           </h1>
           <Button asChild>
-            <Link to="/brands">{language === 'de' ? 'Zurück zu Machern' : 'Back to makers'}</Link>
+            <Link to="/makers">{language === 'de' ? 'Zurück zu Machern' : 'Back to makers'}</Link>
           </Button>
         </div>
       </Layout>

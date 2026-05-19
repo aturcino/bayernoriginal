@@ -7,7 +7,7 @@ export function Footer() {
   const { t } = useLanguage();
 
   const discoverLinks = [
-    { href: '/brands', label: t('nav.makers') },
+    { href: '/makers', label: t('nav.makers') },
     { href: '/destinations', label: t('nav.regions') },
     { href: '/products?category=food', label: t('nav.foodDrink') },
     { href: '/blog', label: t('nav.journal') },
