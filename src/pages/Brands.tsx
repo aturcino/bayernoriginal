@@ -335,12 +335,9 @@ const Brands = () => {
                       </p>
                     )}
 
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">
-                        {getBrandProductCount(brand.id)} {t('common.products').toLowerCase()}
-                      </span>
+                    <div className="flex items-center justify-end text-sm">
                       <span className="text-primary font-medium group-hover:underline">
-                        {t('common.learnMore')} →
+                        {language === 'de' ? 'Macher kennenlernen →' : 'Meet the maker →'}
                       </span>
                     </div>
                   </div>
