@@ -55,7 +55,6 @@ const Index = () => {
       <DestinationsShowcase />
       <JournalCarousel />
       <NewsletterSection />
-      <NewsletterSection />
       <ValueProps />
     </Layout>
   );
