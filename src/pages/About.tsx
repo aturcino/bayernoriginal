@@ -101,7 +101,7 @@ const About = () => {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button asChild size="lg" className="rounded-sm bg-primary hover:bg-alpine-green-dark text-primary-foreground gap-2">
-              <Link to="/brands">{c.ctaDiscover} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/makers">{c.ctaDiscover} <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-sm gap-2">
               <Link to="/for-brands">{c.ctaList} <ArrowRight className="h-4 w-4" /></Link>

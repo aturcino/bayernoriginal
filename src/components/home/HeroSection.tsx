@@ -33,7 +33,7 @@ export function HeroSection() {
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
             <Button asChild size="lg" className="gap-2 text-base px-7 py-6 bg-primary hover:bg-alpine-green-dark text-primary-foreground rounded-sm">
-              <Link to="/brands">
+              <Link to="/makers">
                 {t('hero.cta')}
                 <ArrowRight className="h-5 w-5" />
               </Link>

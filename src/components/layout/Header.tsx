@@ -11,10 +11,10 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  const hideSearch = location.pathname === '/products' || location.pathname === '/brands';
+  const hideSearch = location.pathname === '/products' || location.pathname === '/makers';
 
   const navLinks = [
-    { href: '/brands', label: t('nav.makers') },
+    { href: '/makers', label: t('nav.makers') },
     { href: '/blog', label: t('nav.journal') },
     { href: '/regions', label: t('nav.regions') },
   ];
