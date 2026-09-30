@@ -30,6 +30,8 @@ export interface JournalArticle {
   seo_title_de: string | null;
   seo_description_en: string | null;
   seo_description_de: string | null;
+  series_slug: string | null;
+  is_partner_feature: boolean;
   image_url: string | null;
   author: string | null;
   published_at: string | null;
@@ -58,9 +60,9 @@ export function useJournalCategories() {
   });
 }
 
-export function useJournalArticles(categorySlug?: string) {
+export function useJournalArticles(categorySlug?: string, seriesSlug?: string) {
   return useQuery({
-    queryKey: ['journal-articles', categorySlug],
+    queryKey: ['journal-articles', categorySlug, seriesSlug],
     queryFn: async () => {
       let query = supabase
         .from('journal_articles')
@@ -82,6 +84,10 @@ export function useJournalArticles(categorySlug?: string) {
         if (category) {
           query = query.eq('category_id', category.id);
         }
+      }
+
+      if (seriesSlug) {
+        query = query.eq('series_slug', seriesSlug);
       }
 
       const { data, error } = await query;

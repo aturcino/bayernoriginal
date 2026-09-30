@@ -128,7 +128,7 @@ const Privacy = () => {
             <section>
               <h2 className="font-display text-base font-semibold text-foreground mb-2">7. Affiliate-Links & Externe Inhalte</h2>
               <p>
-                Produkt-/Marken-Links (z.B. Awin, Idealo) leiten zu Partnern weiter. Wir erfassen keine Daten dabei, Partner haben eigene Datenschutzregeln. Embeds (z.B. Karten): Laden nur bei Einwilligung.
+                Produkt- und Marken-Links führen zu externen Websites der jeweiligen Anbieter. Partner haben eigene Datenschutzregeln. Falls ein Link als Affiliate-Link eingesetzt wird, kennzeichnen wir ihn sichtbar. Bezahlte Inhalte werden als „Partnerbeitrag“ gekennzeichnet. Eingebettete Inhalte (z.B. Karten) laden nur bei Einwilligung.
               </p>
             </section>
 

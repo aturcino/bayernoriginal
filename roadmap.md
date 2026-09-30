@@ -21,3 +21,12 @@
 - [x] Add bilingual disclosure beside external maker-shop links.
 - [x] Make the cookie settings dialog ref-safe.
 - [x] Verify the affected bilingual journeys, type checks, build, and preview diagnostics.
+
+## Editorial series and sponsorship readiness
+
+- [x] Add four reusable bilingual Journal series and filters.
+- [x] Add optional, explicit partner-feature labelling to Journal stories.
+- [x] Define the partner package in English and German.
+- [x] Add sponsorship transparency to the FAQ and terms.
+- [x] Add consent-gated Journal and partner-content measurement.
+- [x] Verify bilingual desktop/mobile Journal and partner-page journeys.

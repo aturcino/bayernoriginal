@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Layout } from '@/components/layout/Layout';
@@ -7,6 +8,10 @@ import { useJournalArticle } from '@/hooks/useJournal';
 import { Loader2, ArrowLeft, Heart, Hammer, Sparkles, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { de, enUS } from 'date-fns/locale';
+import { JournalSeriesLabel } from '@/components/journal/JournalSeries';
+import { PartnerFeatureDisclosure } from '@/components/PartnerFeatureDisclosure';
+import { trackEvent } from '@/lib/analytics';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Heart,
@@ -27,6 +32,20 @@ const JournalArticle = () => {
   const { slug } = useParams<{ slug: string }>();
   const { language } = useLanguage();
   const { data: article, isLoading, error } = useJournalArticle(slug || '');
+  const trackedPartnerArticle = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!article?.is_partner_feature || trackedPartnerArticle.current === article.id) return;
+    trackedPartnerArticle.current = article.id;
+    trackEvent({
+      name: 'partner_content_view',
+      params: {
+        content_type: 'article',
+        content_id: article.slug,
+        series_slug: article.series_slug || 'none',
+      },
+    });
+  }, [article]);
 
   if (isLoading) {
     return (
@@ -102,16 +121,6 @@ const JournalArticle = () => {
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     inLanguage: language === 'de' ? 'de-DE' : 'en-US',
   };
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bayernoriginal.de/' },
-      { '@type': 'ListItem', position: 2, name: 'Journal', item: 'https://www.bayernoriginal.de/blog' },
-      { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
-    ],
-  };
-
   return (
     <Layout>
       <SEO 
@@ -124,8 +133,14 @@ const JournalArticle = () => {
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: 'Journal', path: '/blog' },
+          { name: title, path: `/blog/${localizedSlugValue}` },
+        ]}
+      />
 
 
       <article className="container-wide py-12 md:py-20">
@@ -140,6 +155,10 @@ const JournalArticle = () => {
 
         {/* Article Header */}
         <header className="max-w-3xl mx-auto text-center mb-12">
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-3">
+            {article.series_slug && <JournalSeriesLabel slug={article.series_slug} language={language} linked />}
+            {article.is_partner_feature && <PartnerFeatureDisclosure compact />}
+          </div>
           {article.category && (
             <Link 
               to={`/blog?category=${article.category.slug}`}
@@ -188,6 +207,11 @@ const JournalArticle = () => {
 
         {/* Article Content */}
         <div className="max-w-3xl mx-auto">
+          {article.is_partner_feature && (
+            <div className="mb-10">
+              <PartnerFeatureDisclosure />
+            </div>
+          )}
           {paragraphs.map((paragraph, index) => {
             const trimmed = paragraph.trim();
             

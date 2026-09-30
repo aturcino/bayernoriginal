@@ -8,6 +8,9 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useJournalArticles, localizedSlug } from '@/hooks/useJournal';
 import { cn } from '@/lib/utils';
+import { JournalSeriesLabel } from '@/components/journal/JournalSeries';
+import { PartnerFeatureDisclosure } from '@/components/PartnerFeatureDisclosure';
+import { trackEvent } from '@/lib/analytics';
 
 export function JournalCarousel() {
   const { t, language } = useLanguage();
@@ -92,7 +95,19 @@ export function JournalCarousel() {
 
                 return (
                   <div key={article.id} className="min-w-0 shrink-0 grow-0 pl-6 basis-[90%] sm:basis-1/2 lg:basis-[40%]">
-                    <Link to={`/blog/${localizedSlug(article, language)}`} className="block group/card">
+                    <Link
+                      to={`/blog/${localizedSlug(article, language)}`}
+                      className="block group/card"
+                      onClick={() => trackEvent({
+                        name: 'journal_story_select',
+                        params: {
+                          article_slug: localizedSlug(article, language),
+                          series_slug: article.series_slug || 'none',
+                          surface: 'homepage',
+                          destination_path: `/blog/${localizedSlug(article, language)}`,
+                        },
+                      })}
+                    >
                       <div className="relative aspect-[16/10] overflow-hidden bg-muted border border-border mb-5">
                         {article.image_url ? (
                           <img
@@ -114,6 +129,10 @@ export function JournalCarousel() {
                       </div>
 
                       <div>
+                        <div className="mb-3 flex flex-wrap items-center gap-2">
+                          {article.series_slug && <JournalSeriesLabel slug={article.series_slug} language={language} />}
+                          {article.is_partner_feature && <PartnerFeatureDisclosure compact />}
+                        </div>
                         <h3 className="font-display text-2xl md:text-3xl font-semibold leading-tight line-clamp-2 mb-3 group-hover/card:text-primary transition-colors tracking-tight">
                           {title}
                         </h3>

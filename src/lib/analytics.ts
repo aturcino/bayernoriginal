@@ -51,6 +51,19 @@ export type AnalyticsEvent =
         content_id: string;
         destination_path: string;
       };
+    }
+  | {
+      name: 'journal_story_select';
+      params: {
+        article_slug: string;
+        series_slug: string | 'none';
+        surface: 'journal' | 'homepage';
+        destination_path: string;
+      };
+    }
+  | {
+      name: 'partner_content_view';
+      params: { content_type: 'article'; content_id: string; series_slug: string | 'none' };
     };
 
 function isConfigured() {
