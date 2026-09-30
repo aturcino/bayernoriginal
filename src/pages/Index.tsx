@@ -2,6 +2,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
+import { StartHereSection } from '@/components/home/StartHereSection';
 import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
 import { FeaturedMakers } from '@/components/home/FeaturedMakers';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
@@ -15,18 +16,18 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://bayernoriginal.de/#website",
-      "url": "https://bayernoriginal.de",
+      "@id": "https://www.bayernoriginal.de/#website",
+      "url": "https://www.bayernoriginal.de",
       "name": "BayernOriginal",
       "description": "An independent editorial platform celebrating authentic Bavarian makers, craft, and culture.",
       "inLanguage": ["en", "de"]
     },
     {
       "@type": "Organization",
-      "@id": "https://bayernoriginal.de/#organization",
+      "@id": "https://www.bayernoriginal.de/#organization",
       "name": "BayernOriginal",
-      "url": "https://bayernoriginal.de",
-      "logo": "https://bayernoriginal.de/favicon.ico"
+      "url": "https://www.bayernoriginal.de",
+      "logo": "https://www.bayernoriginal.de/favicon.ico"
     }
   ]
 };
@@ -37,7 +38,7 @@ const Index = () => {
   return (
     <Layout>
       <SEO
-        title={language === 'de' ? 'Startseite' : 'Home'}
+        title={language === 'de' ? 'Bayerische Macher, Produkte & Reiseziele' : 'Bavarian Makers, Products & Places'}
         description={language === 'de'
           ? 'Bayerns beste Macher, für Sie entdeckt. Authentische Handwerker, Produzenten und Künstler aus ganz Bayern — mit ihren Geschichten.'
           : "Bavaria's best makers, found for you. Authentic craftspeople, producers, and artisans across Bavaria — with their stories."
@@ -49,6 +50,7 @@ const Index = () => {
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
       <HeroSection />
+      <StartHereSection />
       <MakerOfTheWeek />
 
       <FeaturedMakers />
