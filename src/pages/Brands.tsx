@@ -160,6 +160,7 @@ const Brands = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
+              aria-label={language === 'de' ? 'Macher suchen' : 'Search makers'}
               placeholder={`${t('nav.search')} brands...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -183,6 +184,7 @@ const Brands = () => {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="text"
+            aria-label={language === 'de' ? 'Macher suchen' : 'Search makers'}
             placeholder={`${t('nav.search')} brands...`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -194,6 +196,8 @@ const Brands = () => {
         <div className="mb-4 md:mb-6">
           <div className="flex flex-wrap gap-2">
             <button
+              type="button"
+              aria-pressed={activeRegionKey === ''}
               onClick={() => setRegion('')}
               className={cn(
                 'px-3 py-1.5 text-sm rounded-full transition-colors',
@@ -206,6 +210,8 @@ const Brands = () => {
             </button>
             {REGIONS.map((r) => (
               <button
+                type="button"
+                aria-pressed={activeRegionKey === r.key}
                 key={r.key}
                 onClick={() => setRegion(activeRegionKey === r.key ? '' : r.key)}
                 className={cn(
@@ -230,6 +236,8 @@ const Brands = () => {
         >
           <div className="flex flex-wrap gap-2">
             <button
+              type="button"
+              aria-pressed={activeCategory === ''}
               onClick={() => setActiveCategory('')}
               className={cn(
                 'px-3 py-1.5 text-sm rounded-full transition-colors',
@@ -244,6 +252,8 @@ const Brands = () => {
               const catName = language === 'de' ? cat.name_de : cat.name_en;
               return (
                 <button
+                  type="button"
+                  aria-pressed={activeCategory === cat.slug}
                   key={cat.id}
                   onClick={() => setActiveCategory(activeCategory === cat.slug ? '' : cat.slug)}
                   className={cn(

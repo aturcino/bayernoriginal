@@ -69,6 +69,7 @@ export function Header() {
               variant="ghost"
               size="sm"
               onClick={toggleLanguage}
+              aria-label={language === 'en' ? 'Sprache auf Deutsch ändern' : 'Change language to English'}
               className="text-sm font-medium text-foreground/70 hover:text-primary min-w-[40px]"
             >
               {language === 'en' ? 'DE' : 'EN'}
@@ -88,7 +89,7 @@ export function Header() {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
-                aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
+                aria-label={isMenuOpen ? (language === 'de' ? 'Navigation schließen' : 'Close navigation') : (language === 'de' ? 'Navigation öffnen' : 'Open navigation')}
               className="md:hidden text-foreground/70"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

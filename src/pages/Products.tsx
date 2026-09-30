@@ -177,6 +177,7 @@ const Products = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
+              aria-label={language === 'de' ? 'Produkte suchen' : 'Search products'}
               placeholder={`${t('nav.search')}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -202,6 +203,7 @@ const Products = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
+              aria-label={language === 'de' ? 'Produkte suchen' : 'Search products'}
               placeholder={`${t('nav.search')}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -213,6 +215,7 @@ const Products = () => {
           <Button
             variant="outline"
             onClick={() => setShowFilters(!showFilters)}
+            aria-expanded={showFilters}
             className={cn('gap-2', showFilters && 'bg-card')}
           >
             <SlidersHorizontal className="h-4 w-4" />
@@ -241,6 +244,8 @@ const Products = () => {
                       const catName = language === 'de' ? cat.name_de : cat.name_en;
                       return (
                         <button
+                          type="button"
+                          aria-pressed={activeCategory === cat.slug}
                           key={cat.id}
                           onClick={() => updateFilter('category', activeCategory === cat.slug ? '' : cat.slug)}
                           className={cn(
@@ -264,6 +269,8 @@ const Products = () => {
                 <div className="flex flex-wrap gap-2">
                   {regions.slice(0, 5).map((region) => (
                     <button
+                      type="button"
+                      aria-pressed={activeRegion === region}
                       key={region}
                       onClick={() => updateFilter('region', activeRegion === region ? '' : region)}
                       className={cn(
@@ -286,6 +293,8 @@ const Products = () => {
                   <div className="flex flex-wrap gap-2">
                     {brands.slice(0, 4).map((brand) => (
                       <button
+                        type="button"
+                        aria-pressed={activeBrand === brand.slug}
                         key={brand.id}
                         onClick={() => updateFilter('brand', activeBrand === brand.slug ? '' : brand.slug)}
                         className={cn(

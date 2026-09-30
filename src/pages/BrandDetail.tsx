@@ -16,7 +16,7 @@ import { de, enUS } from 'date-fns/locale';
 
 const BrandDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
 
   const { data: brand, isLoading: brandLoading } = useBrand(id || '');
   const { data: brandProducts } = useProducts({ brandSlug: id });
