@@ -26,6 +26,7 @@ export interface SeasonalGuide {
   journalHeading: LocalizedCopy;
   productsHeading: LocalizedCopy;
   image: string;
+  shareImage: string;
   imageAlt: LocalizedCopy;
   articleSlugs: string[];
   productSlugs: string[];
@@ -47,6 +48,7 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     journalHeading: { en: 'Stories from the mountains', de: 'Geschichten aus den Bergen' },
     productsHeading: { en: 'Made for the trail', de: 'Für den Weg gemacht' },
     image: autumnHikingImage,
+    shareImage: '/og/guides/autumn-hiking.jpg',
     imageAlt: { en: 'Mountain landscape near Garmisch', de: 'Berglandschaft bei Garmisch' },
     articleSlugs: ['last-family-lederhosen-tailor-garmisch', 'chiemgau-finest-dairy'],
     productSlugs: ['lowa-maddox-pro-gtx-lo-sl-ws', 'lowa-innovo-gtx-mid-ws', 'allgau-mountain-cheese'],
@@ -66,6 +68,7 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     journalHeading: { en: 'Read the tradition', de: 'Die Tradition entdecken' },
     productsHeading: { en: 'A Bavarian table', de: 'Eine bayerische Tafel' },
     image: oktoberfestImage,
+    shareImage: '/og/guides/oktoberfest.jpg',
     imageAlt: { en: 'View across Munich', de: 'Blick über München' },
     articleSlugs: ['last-family-lederhosen-tailor-garmisch', 'handmade-in-bavaria-2026'],
     productSlugs: ['bavarian-sweet-mustard', 'germania-beer-glass', 'camba-hell'],
@@ -85,6 +88,7 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     journalHeading: { en: 'The value of making well', de: 'Der Wert guter Handarbeit' },
     productsHeading: { en: 'Gifts from Bavaria', de: 'Geschenke aus Bayern' },
     image: adventGiftingImage,
+    shareImage: '/og/guides/advent-gifting.jpg',
     imageAlt: { en: 'Historic Nuremberg cityscape', de: 'Historische Nürnberger Altstadt' },
     articleSlugs: ['handmade-in-bavaria-2026'],
     productSlugs: ['nuremberg-lebkuchen-assortment', 'munich-praline-collection', 'sigikid-organic-teddy-bear', 'two-mustards-gift-bag'],
@@ -104,6 +108,7 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     journalHeading: { en: 'Stories along the way', de: 'Geschichten am Weg' },
     productsHeading: { en: 'A taste of the season', de: 'Ein Geschmack der Saison' },
     image: springTravelImage,
+    shareImage: '/og/guides/spring-travel.jpg',
     imageAlt: { en: 'Lake Chiemsee and the Bavarian Alps', de: 'Chiemsee und die bayerischen Alpen' },
     articleSlugs: ['chiemgau-finest-dairy', 'handmade-in-bavaria-2026'],
     productSlugs: ['bayerwald-holundersirup', 'bayerwald-honig', 'baldauf-bio-1862-masterpiece'],

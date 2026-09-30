@@ -64,6 +64,18 @@ export type AnalyticsEvent =
   | {
       name: 'partner_content_view';
       params: { content_type: 'article'; content_id: string; series_slug: string | 'none' };
+    }
+  | {
+      name: 'seasonal_guide_filter';
+      params: {
+        guide_slug: string;
+        filter_name: 'type' | 'category' | 'region' | 'reset';
+        filter_value: string;
+      };
+    }
+  | {
+      name: 'seasonal_guide_share';
+      params: { guide_slug: string; method: 'copy' | 'email'; filtered: boolean };
     };
 
 function isConfigured() {

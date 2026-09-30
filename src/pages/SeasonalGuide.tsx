@@ -1,19 +1,27 @@
-import { Link, useParams } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ProductCard } from '@/components/products/ProductCard';
 import { JournalArticleCard } from '@/components/journal/JournalArticleCard';
+import { SeasonalGuideToolbar, type GuideContentType } from '@/components/seasonal/SeasonalGuideToolbar';
 import { Button } from '@/components/ui/button';
+import { toast } from '@/components/ui/sonner';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useJournalArticles } from '@/hooks/useJournal';
 import { useProducts } from '@/hooks/useProducts';
 import { getSeasonalGuide } from '@/data/seasonalGuides';
+import { trackEvent } from '@/lib/analytics';
+
+const BASE_URL = 'https://www.bayernoriginal.de';
 
 const SeasonalGuide = () => {
   const { slug } = useParams<{ slug: string }>();
   const { language } = useLanguage();
+  const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const guide = getSeasonalGuide(slug);
   const { data: articles, isLoading: articlesLoading } = useJournalArticles();
   const { data: products, isLoading: productsLoading } = useProducts();
@@ -42,12 +50,84 @@ const SeasonalGuide = () => {
     .filter((product): product is NonNullable<typeof product> => Boolean(product));
   const isLoading = articlesLoading || productsLoading;
 
+  const categoryOptions = useMemo(() => {
+    const options = new Map<string, { value: string; label: string }>();
+    curatedArticles.forEach((article) => {
+      if (article.category) options.set(article.category.slug, {
+        value: article.category.slug,
+        label: language === 'de' ? article.category.name_de : article.category.name_en,
+      });
+    });
+    curatedProducts.forEach((product) => {
+      if (product.categories) options.set(product.categories.slug, {
+        value: product.categories.slug,
+        label: language === 'de' ? product.categories.name_de : product.categories.name_en,
+      });
+    });
+    return [...options.values()].sort((a, b) => a.label.localeCompare(b.label, language));
+  }, [curatedArticles, curatedProducts, language]);
+
+  const regionOptions = useMemo(() => [...new Set(curatedProducts
+    .map((product) => product.region)
+    .filter((region): region is string => Boolean(region)))]
+    .sort((a, b) => a.localeCompare(b, language))
+    .map((region) => ({ value: region, label: region })), [curatedProducts, language]);
+
+  const requestedType = searchParams.get('type');
+  const contentType: GuideContentType = requestedType === 'stories' || requestedType === 'products' ? requestedType : 'all';
+  const requestedCategory = searchParams.get('category') || '';
+  const activeCategory = categoryOptions.some((option) => option.value === requestedCategory) ? requestedCategory : '';
+  const requestedRegion = searchParams.get('region') || '';
+  const activeRegion = regionOptions.some((option) => option.value === requestedRegion) ? requestedRegion : '';
+  const hasActiveFilters = contentType !== 'all' || Boolean(activeCategory) || Boolean(activeRegion);
+
+  const visibleArticles = contentType === 'products' || activeRegion
+    ? []
+    : curatedArticles.filter((article) => !activeCategory || article.category?.slug === activeCategory);
+  const visibleProducts = contentType === 'stories'
+    ? []
+    : curatedProducts.filter((product) =>
+      (!activeCategory || product.categories?.slug === activeCategory) &&
+      (!activeRegion || product.region === activeRegion)
+    );
+  const hasVisibleContent = visibleArticles.length > 0 || visibleProducts.length > 0;
+  const shareUrl = `${BASE_URL}${location.pathname}${location.search}`;
+  const emailSubject = guide.title[language];
+  const emailBody = language === 'de'
+    ? `Diesen BayernOriginal Guide ansehen: ${shareUrl}`
+    : `Explore this BayernOriginal guide: ${shareUrl}`;
+  const emailHref = `mailto:?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+  const updateFilter = (filter: 'type' | 'category' | 'region', value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (!value || (filter === 'type' && value === 'all')) next.delete(filter);
+    else next.set(filter, value);
+    setSearchParams(next, { replace: true });
+    trackEvent({ name: 'seasonal_guide_filter', params: { guide_slug: guide.slug, filter_name: filter, filter_value: value || 'all' } });
+  };
+
+  const resetFilters = () => {
+    setSearchParams({}, { replace: true });
+    trackEvent({ name: 'seasonal_guide_filter', params: { guide_slug: guide.slug, filter_name: 'reset', filter_value: 'all' } });
+  };
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      toast.success(language === 'de' ? 'Link kopiert' : 'Link copied');
+      trackEvent({ name: 'seasonal_guide_share', params: { guide_slug: guide.slug, method: 'copy', filtered: hasActiveFilters } });
+    } catch {
+      toast.error(language === 'de' ? 'Link konnte nicht kopiert werden' : 'Could not copy link');
+    }
+  };
+
   return (
     <Layout>
       <SEO
         title={guide.title[language]}
         description={guide.description[language]}
         url={`/guides/${guide.slug}`}
+        image={`${BASE_URL}${guide.shareImage}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
       <BreadcrumbJsonLd
@@ -82,13 +162,30 @@ const SeasonalGuide = () => {
           </div>
         </section>
 
+        {!isLoading && (
+          <SeasonalGuideToolbar
+            language={language}
+            contentType={contentType}
+            category={activeCategory}
+            region={activeRegion}
+            categories={categoryOptions}
+            regions={regionOptions}
+            hasActiveFilters={hasActiveFilters}
+            onFilterChange={updateFilter}
+            onReset={resetFilters}
+            onCopy={copyShareLink}
+            emailHref={emailHref}
+            onEmail={() => trackEvent({ name: 'seasonal_guide_share', params: { guide_slug: guide.slug, method: 'email', filtered: hasActiveFilters } })}
+          />
+        )}
+
         {isLoading ? (
           <div className="flex min-h-[35vh] items-center justify-center">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
           </div>
         ) : (
           <>
-            {curatedArticles.length > 0 && (
+            {visibleArticles.length > 0 && (
               <section className="py-12 md:py-20">
                 <div className="container-wide">
                   <div className="mb-8 flex items-end justify-between gap-4">
@@ -98,13 +195,13 @@ const SeasonalGuide = () => {
                     </Link>
                   </div>
                   <div className="grid gap-8 md:grid-cols-2">
-                    {curatedArticles.map((article) => <JournalArticleCard key={article.id} article={article} />)}
+                    {visibleArticles.map((article) => <JournalArticleCard key={article.id} article={article} />)}
                   </div>
                 </div>
               </section>
             )}
 
-            {curatedProducts.length > 0 && (
+            {visibleProducts.length > 0 && (
               <section className="section-alt py-12 md:py-20">
                 <div className="container-wide">
                   <div className="mb-8 flex items-end justify-between gap-4">
@@ -114,8 +211,24 @@ const SeasonalGuide = () => {
                     </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
-                    {curatedProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+                    {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}
                   </div>
+                </div>
+              </section>
+            )}
+
+            {!hasVisibleContent && (
+              <section className="py-16 text-center md:py-24" aria-live="polite">
+                <div className="container-wide">
+                  <h2 className="mb-3">{language === 'de' ? 'Keine passenden Inhalte' : 'No matching content'}</h2>
+                  <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
+                    {language === 'de'
+                      ? 'Für diese Filterkombination gibt es in diesem Guide noch keine Auswahl.'
+                      : 'This guide does not yet have a selection matching these filters.'}
+                  </p>
+                  <Button variant="outline" onClick={resetFilters}>
+                    {language === 'de' ? 'Alle Inhalte anzeigen' : 'Show all content'}
+                  </Button>
                 </div>
               </section>
             )}
