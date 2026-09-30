@@ -8,4 +8,4 @@
 - Reuse `ExternalShopDisclosure` beside maker-shop links so external purchasing is labelled consistently without asserting an affiliate relationship.
 - Store Journal series and paid-partnership status as explicit article fields; never infer sponsorship from a maker, category, link, or subscription tier.
 - Keep seasonal guide curation in `seasonalGuides.ts` so routes, Journal discovery, and content selections share one bilingual source of truth.
-- Keep seasonal guide filters in `type`, `category`, and `region` URL parameters so filtered views remain bookmarkable and shareable.
+- Keep seasonal guide filters in `type`, `category`, and `region` URL parameters so filtered views remain bookmarkable and shareable.- Route seasonal AI recommendations through the `recommend-seasonal` function; the client sends its loaded catalog and only renders IDs it can match, so the model can never surface invented items.
