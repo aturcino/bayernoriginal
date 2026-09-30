@@ -29,11 +29,11 @@ export function StartHereSection() {
         language === 'de'
           ? 'Produzenten, Spezialitäten und genussvolle Geschenke aus Bayern.'
           : 'Producers, regional specialties, and thoughtful gifts from Bavaria.',
-      href: foodCategory ? `/products?category=${foodCategory.slug}` : '/products',
+      href: `/products?category=${foodCategory?.slug || 'food'}`,
       image: foodCategory?.image_url,
       icon: UtensilsCrossed,
       contentType: 'category' as const,
-      contentId: foodCategory?.slug || 'food-drink',
+      contentId: foodCategory?.slug || 'food',
     },
     {
       title: language === 'de' ? 'Handwerk & Design' : 'Craft & Design',

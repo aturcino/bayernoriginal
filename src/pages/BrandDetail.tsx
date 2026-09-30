@@ -5,6 +5,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { NextSteps, type NextStepItem } from '@/components/NextSteps';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { ExternalShopDisclosure } from '@/components/ExternalShopDisclosure';
 import { trackEvent } from '@/lib/analytics';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -208,19 +209,22 @@ const BrandDetail = () => {
             </div>
 
             {externalUrl && (
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shrink-0">
-                <a
-                  href={externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_header' } })}
-                  data-analytics-event="maker_shop_select"
-                  data-analytics-maker={brand.slug}
-                >
-                  {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              </Button>
+              <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
+                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2">
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_header' } })}
+                    data-analytics-event="maker_shop_select"
+                    data-analytics-maker={brand.slug}
+                  >
+                    {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </Button>
+                <ExternalShopDisclosure />
+              </div>
             )}
           </div>
 
@@ -282,18 +286,21 @@ const BrandDetail = () => {
                       <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{desc}</p>
                     )}
                     {externalUrl && (
-                      <a
-                        href={externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer nofollow"
-                        onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_product' } })}
-                        data-analytics-event="maker_shop_select"
-                        data-analytics-maker={brand.slug}
-                        className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                      >
-                        {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
+                      <div className="space-y-2">
+                        <a
+                          href={externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_product' } })}
+                          data-analytics-event="maker_shop_select"
+                          data-analytics-maker={brand.slug}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                        >
+                          {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                        <ExternalShopDisclosure />
+                      </div>
                     )}
                   </article>
                 );

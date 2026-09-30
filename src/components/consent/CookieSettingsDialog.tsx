@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -19,7 +19,10 @@ interface Props {
   onSaved?: () => void;
 }
 
-export function CookieSettingsDialog({ open, onOpenChange, onSaved }: Props) {
+export const CookieSettingsDialog = forwardRef<HTMLDivElement, Props>(function CookieSettingsDialog(
+  { open, onOpenChange, onSaved },
+  ref,
+) {
   const { t } = useLanguage();
   const [analytics, setAnalytics] = useState(false);
 
@@ -37,7 +40,7 @@ export function CookieSettingsDialog({ open, onOpenChange, onSaved }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent ref={ref} className="max-w-md">
         <DialogHeader>
           <DialogTitle className="font-display">{t('consent.settingsTitle')}</DialogTitle>
           <DialogDescription>{t('consent.settingsBody')}</DialogDescription>
@@ -76,4 +79,6 @@ export function CookieSettingsDialog({ open, onOpenChange, onSaved }: Props) {
       </DialogContent>
     </Dialog>
   );
-}
+});
+
+CookieSettingsDialog.displayName = 'CookieSettingsDialog';
