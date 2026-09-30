@@ -1,36 +1,35 @@
-# Conversion and SEO improvement pass
+# Header Search and Analytics Optimization
 
-## Goal
-Make the first visit easier to navigate, connect detail pages to relevant next steps, and strengthen page-level search signals without changing BayernOriginal’s editorial identity, bilingual toggle, routes, or data model.
+## What will change
 
-## Homepage discovery
-- Refine the hero actions into three clear paths: discover makers, explore destinations, and browse Bavarian products/gifts.
-- Add a compact “Start here” band immediately after the hero with three editorial links: Food & Drink, Craft & Design, and Places to Visit.
-- Build the links from current category data and existing routes so unavailable categories never create dead links.
-- Reuse existing maker, destination, and product imagery plus the current typography, color tokens, spacing, and button styles.
+- Turn the existing header search into a compact bilingual form that submits to a shareable `/search?q=` route.
+- Add a focused search-results page using the existing public maker, product, destination, and journal hooks.
+- Group matching results by content type, use localized titles/descriptions and existing detail routes, and provide accessible loading, result-count, and empty states.
+- Support Enter to submit, Escape to close, focus restoration, and bilingual labels without duplicating maker/product filter pages.
+- Add a typed, consent-gated GA4 event helper while leaving the existing pageview tracker unchanged.
+- Track only the requested meaningful actions: homepage discovery cards, hero CTAs, search submit/result click, external maker-shop clicks, newsletter success, and related next-step clicks.
+- Add lightweight `data-analytics-*` attributes and an event-taxonomy comment for future components.
+- Add `/search` to routing and the sitemap, with query-specific search pages marked `noindex` to avoid indexing thin result combinations.
 
-## Detail-page journeys
-- Add a reusable next-step section for detail pages using existing, published content only.
-- On maker pages, prioritize same-region makers, the maker’s product category, matching products, and available Journal content; omit empty options.
-- On destination pages, keep the strong existing maker, story, and nearby-place sections, then present their most useful next steps in one consistent closing area.
-- Change external commerce labels to “Visit [maker] shop” / “[Maker]-Shop besuchen” everywhere on maker pages, preserving the current tracked URL and `nofollow` behavior.
-- Use language-specific article slugs for all related Journal links.
+## Event taxonomy
 
-## SEO and accessibility
-- Correct the makers listing canonical from `/brands` to its actual canonical route `/makers`, and strengthen its bilingual title/description.
-- Add accurate BreadcrumbList structured data to maker listing, destination listing/category/detail pages, and other detail views where current data supports it.
-- Keep Article and Organization schema, but align breadcrumb URLs with `/makers` and use the custom domain consistently.
-- Keep one H1 per rendered page, add no invalid hreflang, preserve localized metadata, and give icon/search/filter controls explicit accessible labels.
-- Remove invalid same-URL hreflang output from the sitemap generator so future builds do not restore misleading annotations.
-- Add the public FAQ route to the sitemap.
+- `discovery_select`: `surface`, `content_type`, `content_id`, `destination_path`
+- `search_submit`: `search_term`, `results_count`
+- `search_result_select`: `search_term`, `content_type`, `content_id`, `position`, `destination_path`
+- `maker_shop_select`: `maker_slug`, `maker_name`, `surface`
+- `newsletter_signup`: `surface`
+- `next_step_select`: `source_type`, `source_id`, `content_type`, `content_id`, `destination_path`
+
+No event will include email addresses or private records. The shared helper will silently skip tracking unless analytics consent is granted and GA4 is initialized.
 
 ## Technical details
-- Create small reusable presentation components for the homepage discovery band and detail-page next steps.
-- Use existing hooks (`useCategories`, `useBrands`, `useDestinations`, `useJournalArticles`) and semantic design tokens only; no schema changes or third-party services.
-- Keep `/makers` as the canonical listing while retaining `/brands/:slug` for maker detail pages.
-- Verify the affected desktop and mobile views, navigation targets, metadata, structured data, and build diagnostics.
 
-## Content limitations
-- Relevance is limited to currently available category, region, product, destination, and article relationships. Sections will hide unavailable links rather than invent associations.
-- The English/German toggle shares URLs, so valid URL-level hreflang cannot be added without locale-specific routes.
-- Social crawlers still receive static sitewide metadata on this client-rendered app; page-specific Helmet metadata is available to JavaScript-capable crawlers.
+- Reuse current data hooks and localized slug handling; perform simple normalized client-side matching across relevant public fields.
+- Keep `/products` and `/makers` dedicated filtering experiences unchanged.
+- Pass contextual tracking metadata into the reusable `NextSteps` component rather than inferring it from visible text.
+- Preserve GA4 initialization and SPA pageview behavior to prevent duplicate pageviews.
+- Verify type checks, production build status, direct/bookmarked search URLs, keyboard interactions, bilingual states, and consent behavior before and after acceptance.
+
+## Scope limit
+
+- Search covers content already returned by the existing public hooks. It will not add fuzzy-search infrastructure, ranking services, typo correction, or private/admin content.
