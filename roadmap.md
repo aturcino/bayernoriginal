@@ -44,6 +44,3 @@
 - [x] Add bilingual copy-link and email sharing controls.
 - [x] Add guide-specific 1200×630 social images and metadata.
 - [x] Verify filtering, sharing, metadata, languages, layouts, type checks, and build.
-
-## Seasonal AI recommender
-- [x] AI-powered request box on each seasonal guide recommending guides, stories, products

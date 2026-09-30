@@ -5,7 +5,6 @@ import { SEO } from '@/components/SEO';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ProductCard } from '@/components/products/ProductCard';
 import { JournalArticleCard } from '@/components/journal/JournalArticleCard';
-import { SeasonalRecommender } from '@/components/seasonal/SeasonalRecommender';
 import { SeasonalGuideToolbar, type GuideContentType } from '@/components/seasonal/SeasonalGuideToolbar';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/sonner';
@@ -161,15 +160,6 @@ const SeasonalGuide = () => {
             <p className="max-w-3xl font-display text-2xl leading-relaxed md:text-3xl">{guide.introduction[language]}</p>
           </div>
         </section>
-
-        {!isLoading && (
-          <SeasonalRecommender
-            language={language}
-            guideSlug={guide.slug}
-            articles={articles ?? []}
-            products={products ?? []}
-          />
-        )}
 
         {!isLoading && (
           <SeasonalGuideToolbar
