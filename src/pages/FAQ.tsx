@@ -34,6 +34,7 @@ const FAQ = () => {
           label: 'Content & Trust',
           items: [
             { q: 'Who writes the editorial story?', tag: 'Editorial', a: 'We do — based on a short briefing from you. No drafts to write, no effort on your side beyond a conversation.' },
+            { q: 'How is paid content labelled?', tag: 'Transparency', a: 'Every paid story is visibly marked “Partner feature.” Payment secures the agreed placement and production package, not a favorable opinion.' },
           ],
         },
       ],
@@ -66,6 +67,7 @@ const FAQ = () => {
           label: 'Inhalt & Vertrauen',
           items: [
             { q: 'Wer schreibt die Editorial-Story?', tag: 'Redaktion', a: 'Wir — auf Basis eines kurzen Briefings von Ihnen. Keine Entwürfe, kein Aufwand außer einem Gespräch.' },
+            { q: 'Wie werden bezahlte Inhalte gekennzeichnet?', tag: 'Transparenz', a: 'Jede bezahlte Story wird sichtbar als „Partnerbeitrag“ gekennzeichnet. Die Zahlung gilt für das vereinbarte Paket und die Produktion, nicht für eine positive Bewertung.' },
           ],
         },
       ],

@@ -9,6 +9,9 @@ import { Badge } from '@/components/ui/badge';
 import { Loader2, Heart, Hammer, Sparkles, Calendar, ArrowRight } from 'lucide-react';
 import { format } from 'date-fns';
 import { de, enUS } from 'date-fns/locale';
+import { JOURNAL_SERIES, JournalSeriesLabel } from '@/components/journal/JournalSeries';
+import { PartnerFeatureDisclosure } from '@/components/PartnerFeatureDisclosure';
+import { trackEvent } from '@/lib/analytics';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Heart,
@@ -21,9 +24,10 @@ const Journal = () => {
   const { language, t } = useLanguage();
   const [searchParams] = useSearchParams();
   const categorySlug = searchParams.get('category') || undefined;
+  const seriesSlug = searchParams.get('series') || undefined;
   
   const { data: categories, isLoading: categoriesLoading } = useJournalCategories();
-  const { data: articles, isLoading: articlesLoading } = useJournalArticles(categorySlug);
+  const { data: articles, isLoading: articlesLoading } = useJournalArticles(categorySlug, seriesSlug);
 
   const activeCategory = categories?.find(c => c.slug === categorySlug);
   const isLoading = categoriesLoading || articlesLoading;
@@ -61,6 +65,23 @@ const Journal = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {pageDescription}
           </p>
+        </div>
+
+        <div className="mb-10 border-y border-border py-6">
+          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {language === 'de' ? 'Serien' : 'Series'}
+          </p>
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3" aria-label={language === 'de' ? 'Journal-Serien' : 'Journal series'}>
+            {JOURNAL_SERIES.map((series) => (
+              <Link
+                key={series.slug}
+                to={seriesSlug === series.slug ? '/blog' : `/blog?series=${series.slug}`}
+                className={`text-sm font-medium transition-colors ${seriesSlug === series.slug ? 'text-primary underline underline-offset-4' : 'text-muted-foreground hover:text-primary'}`}
+              >
+                {series[language]}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* Category Filters */}
@@ -119,6 +140,15 @@ const Journal = () => {
                   to={`/blog/${localizedSlug(article, language)}`}
                   className="group animate-fade-in-up"
                   style={{ animationDelay: `${index * 0.05}s` }}
+                  onClick={() => trackEvent({
+                    name: 'journal_story_select',
+                    params: {
+                      article_slug: localizedSlug(article, language),
+                      series_slug: article.series_slug || 'none',
+                      surface: 'journal',
+                      destination_path: `/blog/${localizedSlug(article, language)}`,
+                    },
+                  })}
                 >
                   <Card className="h-full overflow-hidden card-hover">
                     {article.image_url && (
@@ -131,6 +161,10 @@ const Journal = () => {
                       </div>
                     )}
                     <CardContent className="p-6">
+                      <div className="mb-3 flex flex-wrap items-center gap-2">
+                        {article.series_slug && <JournalSeriesLabel slug={article.series_slug} language={language} />}
+                        {article.is_partner_feature && <PartnerFeatureDisclosure compact />}
+                      </div>
                       {article.category && (
                         <div className="flex items-center gap-2 mb-3">
                           <CategoryIcon className="h-4 w-4 text-primary" />

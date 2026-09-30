@@ -94,10 +94,21 @@ const Terms = () => {
               </p>
             </section>
 
+            <section>
+              <h2 className="font-display text-base font-semibold text-foreground mb-2">
+                {isDE ? '§ 7 Partnerbeiträge und Affiliate-Links' : '7. Partner Features and Affiliate Links'}
+              </h2>
+              <p>
+                {isDE
+                  ? 'Bezahlte redaktionelle Beiträge werden sichtbar als „Partnerbeitrag“ gekennzeichnet. Eine Bezahlung betrifft die vereinbarte Platzierung und Produktion, nicht eine positive Bewertung. Links, für die BayernOriginal eine Provision erhalten kann, werden als Affiliate-Links offengelegt; für Nutzer entstehen dadurch keine zusätzlichen Kosten.'
+                  : 'Paid editorial stories are visibly labelled “Partner feature.” Payment covers the agreed placement and production, not a favorable opinion. Links that may earn BayernOriginal a commission are disclosed as affiliate links, at no additional cost to the visitor.'}
+              </p>
+            </section>
+
             {/* Section 7 */}
             <section>
               <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 7 Datenschutz' : '7. Data Protection'}
+                {isDE ? '§ 8 Datenschutz' : '8. Data Protection'}
               </h2>
               <p>
                 {isDE
@@ -106,10 +117,10 @@ const Terms = () => {
               </p>
             </section>
 
-            {/* Section 8 */}
+            {/* Section 9 */}
             <section>
               <h2 className="font-display text-base font-semibold text-foreground mb-2">
-                {isDE ? '§ 8 Schlussbestimmungen' : '8. Final Provisions'}
+                {isDE ? '§ 9 Schlussbestimmungen' : '9. Final Provisions'}
               </h2>
               <p>
                 {isDE
@@ -119,7 +130,7 @@ const Terms = () => {
             </section>
 
             <p className="text-xs text-muted-foreground/60 pt-4 border-t border-border">
-              {isDE ? 'Stand: Februar 2026' : 'Last updated: February 2026'}
+              {isDE ? 'Stand: September 2026' : 'Last updated: September 2026'}
             </p>
           </div>
         </div>

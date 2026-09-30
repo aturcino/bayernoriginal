@@ -6,3 +6,4 @@
 - Do not emit hreflang until English and German have distinct, crawlable URLs; the current language toggle shares each route.
 - Use the typed `trackEvent` taxonomy for GA4 interactions; it enforces analytics consent and excludes private data.
 - Reuse `ExternalShopDisclosure` beside maker-shop links so external purchasing is labelled consistently without asserting an affiliate relationship.
+- Store Journal series and paid-partnership status as explicit article fields; never infer sponsorship from a maker, category, link, or subscription tier.
