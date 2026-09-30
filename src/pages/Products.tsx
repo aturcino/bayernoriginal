@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ProductCard } from '@/components/products/ProductCard';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { Button } from '@/components/ui/button';
@@ -96,6 +97,12 @@ const Products = () => {
         url="/products"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Bayerische Produkte' : 'Bavarian Products', path: '/products' },
+        ]}
+      />
       <div className="container-wide py-4 md:py-12">
         {/* Active brand filter banner */}
         {activeBrand && brands && (() => {
@@ -137,6 +144,8 @@ const Products = () => {
               variant="ghost"
               size="icon"
               onClick={() => setSearchExpanded(!searchExpanded)}
+              aria-label={language === 'de' ? 'Produkte suchen' : 'Search products'}
+              aria-expanded={searchExpanded}
               className={cn(searchExpanded && 'bg-card')}
             >
               <Search className="h-5 w-5" />
@@ -145,6 +154,8 @@ const Products = () => {
               variant="ghost"
               size="icon"
               onClick={() => setShowFilters(!showFilters)}
+              aria-label={language === 'de' ? 'Filter anzeigen' : 'Show filters'}
+              aria-expanded={showFilters}
               className={cn('relative', showFilters && 'bg-card')}
             >
               <SlidersHorizontal className="h-5 w-5" />
@@ -175,6 +186,7 @@ const Products = () => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                  aria-label={language === 'de' ? 'Suche löschen' : 'Clear search'}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
                 <X className="h-4 w-4 text-muted-foreground" />

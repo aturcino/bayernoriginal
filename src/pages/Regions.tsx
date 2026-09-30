@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { MakersByRegionGrid } from '@/components/MakersByRegionGrid';
 import Destinations from './Destinations';
@@ -24,6 +25,12 @@ const Regions = () => {
         url="/regions"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Regionen' : 'Regions', path: '/regions' },
+        ]}
+      />
 
       <section className="bg-gradient-to-b from-primary/5 to-background py-14 md:py-20">
         <div className="container-wide text-center">
@@ -44,6 +51,8 @@ const Regions = () => {
               <button
                 key={t}
                 onClick={() => setTab(t)}
+                type="button"
+                aria-pressed={tab === t}
                 className={cn(
                   'px-5 py-2 text-sm font-medium rounded-full transition-colors',
                   tab === t

@@ -3,6 +3,7 @@ import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
 import { useState, useMemo, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands } from '@/hooks/useBrands';
@@ -94,13 +95,19 @@ const Brands = () => {
   return (
     <Layout>
       <SEO 
-        title={language === 'de' ? 'Marken' : 'Brands'}
+        title={language === 'de' ? 'Bayerische Macher & Manufakturen' : 'Bavarian Makers & Artisans'}
         description={language === 'de' 
-          ? 'Lernen Sie die bayerischen Hersteller hinter unseren Produkten kennen. Qualität und Tradition aus Bayern.'
-          : 'Meet the Bavarian makers behind our products. Quality and tradition from Bavaria.'
+          ? 'Entdecken Sie unabhängige bayerische Macher, Manufakturen und Produzenten nach Region und Kategorie.'
+          : 'Discover independent Bavarian makers, artisans, and producers by region and category.'
         }
-        url="/brands"
+        url="/makers"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Macher' : 'Makers', path: '/makers' },
+        ]}
       />
       <div className="container-wide py-4 md:py-12">
         {/* Mobile Header - Compact */}
@@ -120,6 +127,8 @@ const Brands = () => {
               variant="ghost"
               size="icon"
               onClick={() => setSearchExpanded(!searchExpanded)}
+              aria-label={language === 'de' ? 'Macher suchen' : 'Search makers'}
+              aria-expanded={searchExpanded}
               className={cn(searchExpanded && 'bg-card')}
             >
               <Search className="h-5 w-5" />
@@ -128,6 +137,8 @@ const Brands = () => {
               variant="ghost"
               size="icon"
               onClick={() => setShowFilters(!showFilters)}
+              aria-label={language === 'de' ? 'Filter anzeigen' : 'Show filters'}
+              aria-expanded={showFilters}
               className={cn('relative', showFilters && 'bg-card')}
             >
               <SlidersHorizontal className="h-5 w-5" />
@@ -158,6 +169,7 @@ const Brands = () => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                  aria-label={language === 'de' ? 'Suche löschen' : 'Clear search'}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
                 <X className="h-4 w-4 text-muted-foreground" />
