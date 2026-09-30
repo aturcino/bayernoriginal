@@ -9,7 +9,7 @@
 
 ## Search and analytics optimization
 
-- [ ] Add shareable bilingual global search across public content.
-- [ ] Add consent-gated typed interaction events.
-- [ ] Instrument approved conversion interactions.
-- [ ] Verify type checks, build, search keyboard flow, and consent behavior.
+- [x] Add shareable bilingual global search across public content.
+- [x] Add consent-gated typed interaction events.
+- [x] Instrument approved conversion interactions.
+- [x] Verify type checks, build, search keyboard flow, and consent behavior.
