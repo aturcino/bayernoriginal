@@ -11,6 +11,7 @@ import { de, enUS } from 'date-fns/locale';
 import { JournalSeriesLabel } from '@/components/journal/JournalSeries';
 import { PartnerFeatureDisclosure } from '@/components/PartnerFeatureDisclosure';
 import { trackEvent } from '@/lib/analytics';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Heart,
@@ -120,16 +121,6 @@ const JournalArticle = () => {
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
     inLanguage: language === 'de' ? 'de-DE' : 'en-US',
   };
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bayernoriginal.de/' },
-      { '@type': 'ListItem', position: 2, name: 'Journal', item: 'https://www.bayernoriginal.de/blog' },
-      { '@type': 'ListItem', position: 3, name: title, item: articleUrl },
-    ],
-  };
-
   return (
     <Layout>
       <SEO 
@@ -142,8 +133,14 @@ const JournalArticle = () => {
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </Helmet>
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: 'Journal', path: '/blog' },
+          { name: title, path: `/blog/${localizedSlugValue}` },
+        ]}
+      />
 
 
       <article className="container-wide py-12 md:py-20">

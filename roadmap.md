@@ -29,4 +29,4 @@
 - [x] Define the partner package in English and German.
 - [x] Add sponsorship transparency to the FAQ and terms.
 - [x] Add consent-gated Journal and partner-content measurement.
-- [ ] Verify bilingual desktop/mobile Journal and partner-page journeys.
+- [x] Verify bilingual desktop/mobile Journal and partner-page journeys.
