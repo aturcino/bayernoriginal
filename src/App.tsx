@@ -25,6 +25,7 @@ import Destinations from "./pages/Destinations";
 import DestinationDetail from "./pages/DestinationDetail";
 import DestinationCategory from "./pages/DestinationCategory";
 import Regions from "./pages/Regions";
+import SearchPage from "./pages/Search";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -72,6 +73,7 @@ const App = () => (
             <Route path="/brands" element={<Navigate to="/makers" replace />} />
             <Route path="/makers" element={<Brands />} />
             <Route path="/regions" element={<Regions />} />
+            <Route path="/search" element={<SearchPage />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<ForBrands />} />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 export function NewsletterSection() {
   const { t } = useLanguage();
@@ -8,7 +9,10 @@ export function NewsletterSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) setSubmitted(true);
+    if (email) {
+      setSubmitted(true);
+      trackEvent({ name: 'newsletter_signup', params: { surface: 'homepage' } });
+    }
   };
 
   return (
@@ -38,6 +42,7 @@ export function NewsletterSection() {
               />
               <button
                 type="submit"
+                data-analytics-event="newsletter_signup"
                 className="px-6 py-3 bg-accent hover:bg-honey-dark text-accent-foreground font-medium rounded-sm transition-colors"
               >
                 {t('news.button')}

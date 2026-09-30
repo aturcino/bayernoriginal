@@ -172,6 +172,8 @@ const DestinationDetail = () => {
           : 'Explore every listed maker from this region in one place.',
       href: `/makers?region=${regionKey}`,
       icon: Store,
+      contentType: 'maker',
+      contentId: regionKey,
     });
   }
   if (nearbyDestinations.length > 0) {
@@ -183,6 +185,8 @@ const DestinationDetail = () => {
           : 'Discover more destinations through regional craft and independent makers.',
       href: '/destinations',
       icon: MapPin,
+      contentType: 'destination',
+      contentId: 'all-destinations',
     });
   }
   if (journalItems.length > 0) {
@@ -194,6 +198,8 @@ const DestinationDetail = () => {
           : 'Go deeper into local craft, culture, and traditions in the Journal.',
       href: '/blog',
       icon: BookOpen,
+      contentType: 'article',
+      contentId: 'journal',
     });
   }
 
@@ -439,7 +445,7 @@ const DestinationDetail = () => {
         </section>
       )}
 
-      <NextSteps items={nextSteps} className="bg-secondary" />
+      <NextSteps items={nextSteps} sourceType="destination" sourceId={destination.slug} className="bg-secondary" />
 
       <ScrollToTopButton />
     </Layout>

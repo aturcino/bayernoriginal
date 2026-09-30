@@ -4,3 +4,4 @@
 - Reuse `NextSteps` for contextual internal journeys on detail pages so recommendations remain consistent and data-backed.
 - Keep `/makers` as the canonical maker-listing route while maker detail routes remain under `/brands/:slug`.
 - Do not emit hreflang until English and German have distinct, crawlable URLs; the current language toggle shares each route.
+- Use the typed `trackEvent` taxonomy for GA4 interactions; it enforces analytics consent and excludes private data.

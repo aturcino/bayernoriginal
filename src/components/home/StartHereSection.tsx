@@ -5,6 +5,7 @@ import { useCategories } from '@/hooks/useCategories';
 import { useFeaturedBrands } from '@/hooks/useBrands';
 import { useDestinations } from '@/hooks/useDestinations';
 import { getDestinationImage } from '@/data/destinationImages';
+import { trackEvent } from '@/lib/analytics';
 
 export function StartHereSection() {
   const { language } = useLanguage();
@@ -31,6 +32,8 @@ export function StartHereSection() {
       href: foodCategory ? `/products?category=${foodCategory.slug}` : '/products',
       image: foodCategory?.image_url,
       icon: UtensilsCrossed,
+      contentType: 'category' as const,
+      contentId: foodCategory?.slug || 'food-drink',
     },
     {
       title: language === 'de' ? 'Handwerk & Design' : 'Craft & Design',
@@ -41,6 +44,8 @@ export function StartHereSection() {
       href: '/makers',
       image: featuredMaker?.cover_image_url,
       icon: Hammer,
+      contentType: 'maker' as const,
+      contentId: 'craft-design',
     },
     {
       title: language === 'de' ? 'Orte zum Entdecken' : 'Places to Visit',
@@ -53,6 +58,8 @@ export function StartHereSection() {
         ? featuredDestination.image_url || getDestinationImage(featuredDestination.slug)
         : undefined,
       icon: MapPin,
+      contentType: 'destination' as const,
+      contentId: featuredDestination?.slug || 'all-destinations',
     },
   ];
 
@@ -75,6 +82,9 @@ export function StartHereSection() {
               <Link
                 key={item.title}
                 to={item.href}
+                onClick={() => trackEvent({ name: 'discovery_select', params: { surface: 'start_here', content_type: item.contentType, content_id: item.contentId, destination_path: item.href } })}
+                data-analytics-event="discovery_select"
+                data-analytics-content-id={item.contentId}
                 className="group relative min-h-52 overflow-hidden border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={`${item.title}: ${item.description}`}
               >

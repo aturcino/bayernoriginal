@@ -15,11 +15,50 @@ declare global {
 
 let loaded = false;
 
+// Event taxonomy: use stable snake_case names and non-sensitive identifiers only.
+export type AnalyticsEvent =
+  | {
+      name: 'discovery_select';
+      params: {
+        surface: 'hero' | 'start_here';
+        content_type: 'maker' | 'destination' | 'category' | 'product';
+        content_id: string;
+        destination_path: string;
+      };
+    }
+  | { name: 'search_submit'; params: { search_term: string; results_count: number } }
+  | {
+      name: 'search_result_select';
+      params: {
+        search_term: string;
+        content_type: 'maker' | 'product' | 'destination' | 'article';
+        content_id: string;
+        position: number;
+        destination_path: string;
+      };
+    }
+  | {
+      name: 'maker_shop_select';
+      params: { maker_slug: string; maker_name: string; surface: 'maker_header' | 'maker_product' };
+    }
+  | { name: 'newsletter_signup'; params: { surface: 'homepage' } }
+  | {
+      name: 'next_step_select';
+      params: {
+        source_type: 'maker' | 'destination';
+        source_id: string;
+        content_type: string;
+        content_id: string;
+        destination_path: string;
+      };
+    };
+
 function isConfigured() {
   return /^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID);
 }
 
 function loadScript() {
+  window[`ga-disable-${GA4_MEASUREMENT_ID}`] = false;
   if (loaded) return;
   loaded = true;
 
@@ -30,6 +69,7 @@ function loadScript() {
   };
   window.gtag('js', new Date());
   window.gtag('config', GA4_MEASUREMENT_ID, {
+    send_page_view: false,
     anonymize_ip: true,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -53,7 +93,9 @@ export function initGA4() {
   window.addEventListener(CONSENT_CHANGE_EVENT, (e: Event) => {
     const detail = (e as CustomEvent<ConsentState>).detail;
     if (detail?.analytics === 'granted') {
+      const wasLoaded = loaded;
       loadScript();
+      if (!wasLoaded) trackPageview(window.location.pathname + window.location.search);
     } else {
       disable();
     }
@@ -66,4 +108,9 @@ export function trackPageview(path: string) {
     page_path: path,
     anonymize_ip: true,
   });
+}
+
+export function trackEvent(event: AnalyticsEvent) {
+  if (!isConfigured() || !analyticsGranted() || !window.gtag) return;
+  window.gtag('event', event.name, event.params);
 }
