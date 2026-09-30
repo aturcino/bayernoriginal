@@ -36,4 +36,4 @@
 - [x] Add bilingual autumn hiking, Oktoberfest, Advent gifting, and spring travel guides.
 - [x] Curate each guide from existing Journal stories and active products.
 - [x] Link the guides from the Journal and footer and include them in the sitemap.
-- [ ] Verify all routes, languages, layouts, type checks, and build.
+- [x] Verify all routes, languages, layouts, type checks, and build.
