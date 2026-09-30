@@ -1,509 +1,339 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.bayernoriginal.de/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/products</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/products" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/products" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/products" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/makers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/makers" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/makers" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/makers" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/regions</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/regions" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/regions" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/regions" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/blog" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/blog" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/blog" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/about" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/about" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/for-brands</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/for-brands" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/for-brands" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/for-brands" />
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/faq</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/contact" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/contact" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/privacy" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/privacy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/privacy" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/terms" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/terms" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/terms" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/imprint</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/imprint" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/imprint" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/imprint" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/elly-seidl</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/elly-seidl" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/elly-seidl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/elly-seidl" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/herrmannsdorfer-landwerkstaetten</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/herrmannsdorfer-landwerkstaetten" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/herrmannsdorfer-landwerkstaetten" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/herrmannsdorfer-landwerkstaetten" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/riedenburger</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/riedenburger" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/riedenburger" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/riedenburger" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/bayerwaldhofladen</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/bayerwaldhofladen" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/bayerwaldhofladen" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/bayerwaldhofladen" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/lebkuchen-schmidt</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/lebkuchen-schmidt" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/lebkuchen-schmidt" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/lebkuchen-schmidt" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/lowa</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/lowa" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/lowa" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/lowa" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/baldauf-kaese</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/baldauf-kaese" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/baldauf-kaese" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/baldauf-kaese" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/hofbraeu</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/hofbraeu" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/hofbraeu" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/hofbraeu" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/lantenhammer</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/lantenhammer" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/lantenhammer" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/lantenhammer" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/pureposition</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/pureposition" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/pureposition" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/pureposition" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/sigikid</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/sigikid" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/sigikid" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/sigikid" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/gewuerze-lodner</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/gewuerze-lodner" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/gewuerze-lodner" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/gewuerze-lodner" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/haendlmaier</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/haendlmaier" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/haendlmaier" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/haendlmaier" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/imkerei-schad</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/imkerei-schad" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/imkerei-schad" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/imkerei-schad" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/maisel-and-friends</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/maisel-and-friends" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/maisel-and-friends" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/maisel-and-friends" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/brands/camba-bavaria</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/brands/camba-bavaria" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/brands/camba-bavaria" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/brands/camba-bavaria" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/blog/handmade-in-bavaria-2026</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/blog/handmade-in-bavaria-2026" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/blog/handmade-in-bavaria-2026" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/blog/handmade-in-bavaria-2026" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/blog/last-family-lederhosen-tailor-garmisch</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/blog/last-family-lederhosen-tailor-garmisch" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/blog/last-family-lederhosen-tailor-garmisch" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/blog/last-family-lederhosen-tailor-garmisch" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/blog/chiemgau-finest-dairy</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/blog/chiemgau-finest-dairy" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/blog/chiemgau-finest-dairy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/blog/chiemgau-finest-dairy" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/augsburg</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/augsburg" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/augsburg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/augsburg" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/bamberg</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/bamberg" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/bamberg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/bamberg" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/berchtesgaden</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/berchtesgaden" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/berchtesgaden" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/berchtesgaden" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/tegernsee</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/tegernsee" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/tegernsee" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/tegernsee" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/chiemsee</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/chiemsee" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/chiemsee" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/chiemsee" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/garmisch-partenkirchen</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/garmisch-partenkirchen" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/garmisch-partenkirchen" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/garmisch-partenkirchen" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/ingolstadt</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/ingolstadt" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/ingolstadt" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/ingolstadt" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/munich</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/munich" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/munich" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/munich" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/nuremberg</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/nuremberg" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/nuremberg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/nuremberg" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/oberstdorf</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/oberstdorf" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/oberstdorf" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/oberstdorf" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/regensburg</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/regensburg" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/regensburg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/regensburg" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/rothenburg-ob-der-tauber</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/rothenburg-ob-der-tauber" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/rothenburg-ob-der-tauber" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/rothenburg-ob-der-tauber" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/starnberger-see</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/starnberger-see" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/starnberger-see" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/starnberger-see" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/volkach</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/volkach" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/volkach" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/volkach" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/wuerzburg</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/wuerzburg" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/wuerzburg" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/wuerzburg" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/ruhpolding</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/ruhpolding" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/ruhpolding" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/ruhpolding" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/dinkelsbuehl</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/dinkelsbuehl" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/dinkelsbuehl" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/dinkelsbuehl" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/lindau</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/lindau" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/lindau" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/lindau" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/mittenwald</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/mittenwald" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/mittenwald" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/mittenwald" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/fuessen</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/fuessen" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/fuessen" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/fuessen" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/walchensee</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/walchensee" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/walchensee" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/walchensee" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/passau</loc>
     <lastmod>2026-05-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/passau" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/passau" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/passau" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/category/major-cities</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/category/major-cities" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/category/major-cities" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/category/major-cities" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/category/alpine-towns</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/category/alpine-towns" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/category/alpine-towns" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/category/alpine-towns" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/category/historic-cities</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/category/historic-cities" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/category/historic-cities" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/category/historic-cities" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/category/lake-destinations</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/category/lake-destinations" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/category/lake-destinations" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/category/lake-destinations" />
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/destinations/category/franconian-wine-towns</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bayernoriginal.de/destinations/category/franconian-wine-towns" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.bayernoriginal.de/destinations/category/franconian-wine-towns" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bayernoriginal.de/destinations/category/franconian-wine-towns" />
   </url>
 </urlset>
