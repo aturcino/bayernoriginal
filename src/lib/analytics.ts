@@ -76,6 +76,10 @@ export type AnalyticsEvent =
   | {
       name: 'seasonal_guide_share';
       params: { guide_slug: string; method: 'copy' | 'email'; filtered: boolean };
+    }
+  | {
+      name: 'seasonal_recommendation_request';
+      params: { guide_slug: string; result_count: number; status: 'success' | 'empty' | 'error' };
     };
 
 function isConfigured() {

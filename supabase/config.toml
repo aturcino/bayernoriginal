@@ -1,1 +1,3 @@
 project_id = "eaabpcyvykdnygspyagu"
+[functions.recommend-seasonal]
+verify_jwt = false
