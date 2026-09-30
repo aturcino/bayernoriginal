@@ -1,21 +1,26 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, type LucideIcon } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trackEvent } from '@/lib/analytics';
 
 export interface NextStepItem {
   title: string;
   description: string;
   href: string;
   icon: LucideIcon;
+  contentType: string;
+  contentId: string;
 }
 
 interface NextStepsProps {
   items: NextStepItem[];
   title?: string;
   className?: string;
+  sourceType: 'maker' | 'destination';
+  sourceId: string;
 }
 
-export function NextSteps({ items, title, className = 'bg-secondary' }: NextStepsProps) {
+export function NextSteps({ items, title, className = 'bg-secondary', sourceType, sourceId }: NextStepsProps) {
   const { language } = useLanguage();
   if (items.length === 0) return null;
 
@@ -32,6 +37,9 @@ export function NextSteps({ items, title, className = 'bg-secondary' }: NextStep
               <Link
                 key={`${item.href}-${item.title}`}
                 to={item.href}
+                onClick={() => trackEvent({ name: 'next_step_select', params: { source_type: sourceType, source_id: sourceId, content_type: item.contentType, content_id: item.contentId, destination_path: item.href } })}
+                data-analytics-event="next_step_select"
+                data-analytics-content-type={item.contentType}
                 className="group flex min-h-40 flex-col border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:p-6"
               >
                 <Icon className="mb-5 h-5 w-5 text-primary" aria-hidden="true" />

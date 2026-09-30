@@ -58,6 +58,7 @@ function isConfigured() {
 }
 
 function loadScript() {
+  window[`ga-disable-${GA4_MEASUREMENT_ID}`] = false;
   if (loaded) return;
   loaded = true;
 
