@@ -5,6 +5,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { NextSteps, type NextStepItem } from '@/components/NextSteps';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { trackEvent } from '@/lib/analytics';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrand, useBrands } from '@/hooks/useBrands';
@@ -101,6 +102,8 @@ const BrandDetail = () => {
           : 'Browse more pieces from this maker in the BayernOriginal catalog.',
       href: `/products?brand=${brand.slug}`,
       icon: Package,
+      contentType: 'product',
+      contentId: brand.slug,
     });
   }
   if (primaryCategory) {
@@ -112,6 +115,8 @@ const BrandDetail = () => {
           : 'Find more Bavarian makers and products in this category.',
       href: `/products?category=${primaryCategory.slug}`,
       icon: Store,
+      contentType: 'category',
+      contentId: primaryCategory.slug,
     });
   }
   if (regionKey) {
@@ -123,6 +128,8 @@ const BrandDetail = () => {
           : 'Meet other independent makers from the same region.',
       href: `/makers?region=${regionKey}`,
       icon: MapPin,
+      contentType: 'maker',
+      contentId: regionKey,
     });
   }
 
@@ -202,7 +209,14 @@ const BrandDetail = () => {
 
             {externalUrl && (
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shrink-0">
-                <a href={externalUrl} target="_blank" rel="noopener noreferrer nofollow">
+                <a
+                  href={externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_header' } })}
+                  data-analytics-event="maker_shop_select"
+                  data-analytics-maker={brand.slug}
+                >
                   {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
                   <ExternalLink className="h-4 w-4" />
                 </a>
@@ -272,6 +286,9 @@ const BrandDetail = () => {
                         href={externalUrl}
                         target="_blank"
                         rel="noopener noreferrer nofollow"
+                        onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_product' } })}
+                        data-analytics-event="maker_shop_select"
+                        data-analytics-maker={brand.slug}
                         className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                       >
                         {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
@@ -381,7 +398,7 @@ const BrandDetail = () => {
         </section>
       )}
 
-      <NextSteps items={nextSteps.slice(0, 3)} className="bg-secondary" />
+      <NextSteps items={nextSteps.slice(0, 3)} sourceType="maker" sourceId={brand.slug} className="bg-secondary" />
 
       {/* G) CTA STRIP */}
       <section className="bg-primary text-primary-foreground py-12">
