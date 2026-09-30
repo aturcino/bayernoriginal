@@ -16,7 +16,7 @@ const ForBrands = () => {
       founding: {
         eyebrow: 'Founding Maker Programme · 10 spots',
         title: 'Three months free — for the makers who help us launch.',
-        body: "We're looking for ten Bavarian makers to anchor the platform. In return for your story, you get our full Featured tier free for six months.",
+        body: "We're looking for ten Bavarian makers to anchor the platform. In return for your story, you get our full Featured tier free for three months.",
         giveLabel: 'You give us',
         give: ['Your logo', 'A short quote about your craft', 'One Instagram post tagging @bayern.original'],
         getLabel: 'You get',
@@ -73,7 +73,7 @@ const ForBrands = () => {
       founding: {
         eyebrow: 'Gründungs-Macher · 10 Plätze',
         title: 'Drei Monate kostenlos — für die Macher, die uns starten helfen.',
-        body: 'Wir suchen zehn bayerische Macher, die unsere Plattform mit prägen. Im Gegenzug für Ihre Geschichte erhalten Sie unseren Featured-Tarif sechs Monate kostenlos.',
+        body: 'Wir suchen zehn bayerische Macher, die unsere Plattform mit prägen. Im Gegenzug für Ihre Geschichte erhalten Sie unseren Featured-Tarif drei Monate kostenlos.',
         giveLabel: 'Sie geben uns',
         give: ['Ihr Logo', 'Ein kurzes Zitat über Ihr Handwerk', 'Einen Instagram-Beitrag mit @bayern.original'],
         getLabel: 'Sie bekommen',

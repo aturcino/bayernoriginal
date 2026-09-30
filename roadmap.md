@@ -13,3 +13,11 @@
 - [x] Add consent-gated typed interaction events.
 - [x] Instrument approved conversion interactions.
 - [x] Verify type checks, build, search keyboard flow, and consent behavior.
+
+## Confirmed commercial-site fixes
+
+- [x] Correct the Founding Maker three-month offer copy in both languages.
+- [x] Make the homepage Food & Drink journey reliable while category data loads.
+- [x] Add bilingual disclosure beside external maker-shop links.
+- [x] Make the cookie settings dialog ref-safe.
+- [ ] Verify the affected bilingual journeys, type checks, build, and preview diagnostics.
