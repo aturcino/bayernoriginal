@@ -43,4 +43,4 @@
 - [x] Add bookmarkable content-type, category, and region filters.
 - [x] Add bilingual copy-link and email sharing controls.
 - [x] Add guide-specific 1200×630 social images and metadata.
-- [ ] Verify filtering, sharing, metadata, languages, layouts, type checks, and build.
+- [x] Verify filtering, sharing, metadata, languages, layouts, type checks, and build.
