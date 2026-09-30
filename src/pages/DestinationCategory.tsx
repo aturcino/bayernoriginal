@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestinationCategories, useDestinations } from '@/hooks/useDestinations';
 import { getDestinationImage } from '@/data/destinationImages';
@@ -93,6 +94,13 @@ const DestinationCategory = () => {
         url={`/destinations/category/${categorySlug}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
       />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Reiseziele' : 'Destinations', path: '/destinations' },
+          { name: categoryName, path: `/destinations/category/${categorySlug}` },
+        ]}
+      />
 
       {/* Breadcrumbs */}
       <div className="bg-muted/30 border-b">
@@ -169,6 +177,7 @@ const DestinationCategory = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setShowFilters(!showFilters)}
+                aria-expanded={showFilters}
                 className="shrink-0 md:hidden"
               >
                 <SlidersHorizontal className="h-4 w-4 mr-1" />

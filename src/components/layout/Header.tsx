@@ -56,6 +56,8 @@ export function Header() {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
+                aria-expanded={isSearchOpen}
+                aria-controls="site-search-panel"
                 className="text-foreground/70 hover:text-primary"
               >
                 <Search className="h-5 w-5" />
@@ -67,6 +69,7 @@ export function Header() {
               variant="ghost"
               size="sm"
               onClick={toggleLanguage}
+              aria-label={language === 'en' ? 'Sprache auf Deutsch ändern' : 'Change language to English'}
               className="text-sm font-medium text-foreground/70 hover:text-primary min-w-[40px]"
             >
               {language === 'en' ? 'DE' : 'EN'}
@@ -84,6 +87,9 @@ export function Header() {
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={isMenuOpen ? (language === 'de' ? 'Navigation schließen' : 'Close navigation') : (language === 'de' ? 'Navigation öffnen' : 'Open navigation')}
               className="md:hidden text-foreground/70"
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -93,14 +99,17 @@ export function Header() {
 
         {/* Search Bar */}
         <div
+          id="site-search-panel"
           className={cn(
             'overflow-hidden transition-all duration-300 ease-in-out',
             isSearchOpen ? 'max-h-16 pb-4' : 'max-h-0'
           )}
         >
           <div className="relative">
+            <label htmlFor="site-search" className="sr-only">{t('nav.search')}</label>
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
+              id="site-search"
               type="text"
               placeholder={t('nav.search') + '...'}
               className="w-full pl-10 pr-4 py-2 bg-muted rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
@@ -110,6 +119,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-navigation"
           className={cn(
             'md:hidden overflow-hidden transition-all duration-300 ease-in-out border-t border-border',
             isMenuOpen ? 'max-h-[500px]' : 'max-h-0 border-t-0'

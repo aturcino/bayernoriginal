@@ -1,8 +1,10 @@
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { MapPin, ExternalLink, ArrowRight, Loader2 } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowRight, Loader2, Package, Store } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { NextSteps, type NextStepItem } from '@/components/NextSteps';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrand, useBrands } from '@/hooks/useBrands';
@@ -14,7 +16,7 @@ import { de, enUS } from 'date-fns/locale';
 
 const BrandDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
 
   const { data: brand, isLoading: brandLoading } = useBrand(id || '');
   const { data: brandProducts } = useProducts({ brandSlug: id });
@@ -89,15 +91,40 @@ const BrandDetail = () => {
       ? { '@type': 'PostalAddress', addressRegion: brand.region, addressCountry: 'DE' }
       : undefined,
   };
-  const brandBreadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bayernoriginal.de/' },
-      { '@type': 'ListItem', position: 2, name: 'Makers', item: 'https://www.bayernoriginal.de/brands' },
-      { '@type': 'ListItem', position: 3, name: brand.name, item: brandUrl },
-    ],
-  };
+  const nextSteps: NextStepItem[] = [];
+  if (brandProducts && brandProducts.length > 0) {
+    nextSteps.push({
+      title: language === 'de' ? `Produkte von ${brand.name}` : `Products by ${brand.name}`,
+      description:
+        language === 'de'
+          ? 'Weitere Stücke dieses Machers im BayernOriginal-Katalog ansehen.'
+          : 'Browse more pieces from this maker in the BayernOriginal catalog.',
+      href: `/products?brand=${brand.slug}`,
+      icon: Package,
+    });
+  }
+  if (primaryCategory) {
+    nextSteps.push({
+      title: language === 'de' ? `${primaryCategoryName} entdecken` : `Explore ${primaryCategoryName}`,
+      description:
+        language === 'de'
+          ? 'Weitere bayerische Macher und Produkte aus dieser Kategorie finden.'
+          : 'Find more Bavarian makers and products in this category.',
+      href: `/products?category=${primaryCategory.slug}`,
+      icon: Store,
+    });
+  }
+  if (regionKey) {
+    nextSteps.push({
+      title: language === 'de' ? `Mehr aus ${brand.region || 'der Region'}` : `More from ${brand.region || 'this region'}`,
+      description:
+        language === 'de'
+          ? 'Weitere unabhängige Macher aus derselben Region kennenlernen.'
+          : 'Meet other independent makers from the same region.',
+      href: `/makers?region=${regionKey}`,
+      icon: MapPin,
+    });
+  }
 
   return (
     <Layout>
@@ -110,8 +137,14 @@ const BrandDetail = () => {
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(brandBreadcrumbJsonLd)}</script>
       </Helmet>
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Macher' : 'Makers', path: '/makers' },
+          { name: brand.name, path: `/brands/${brand.slug}` },
+        ]}
+      />
 
 
       {/* A) HERO BANNER */}
@@ -170,7 +203,7 @@ const BrandDetail = () => {
             {externalUrl && (
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 shrink-0">
                 <a href={externalUrl} target="_blank" rel="noopener noreferrer nofollow">
-                  {t('brands.visit')}
+                  {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </Button>
@@ -241,7 +274,7 @@ const BrandDetail = () => {
                         rel="noopener noreferrer nofollow"
                         className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                       >
-                        {language === 'de' ? `Bei ${brand.name} ansehen` : `Find at ${brand.name}`}
+                        {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </a>
                     )}
@@ -258,7 +291,7 @@ const BrandDetail = () => {
         <section className="bg-secondary py-14 md:py-20">
           <div className="container-wide">
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
-              {language === 'de' ? `Geschichten zu diesem Macher` : `Stories from this maker`}
+              {language === 'de' ? 'Aus dem Journal' : 'From the Journal'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {journalItems.map((article) => {
@@ -270,7 +303,7 @@ const BrandDetail = () => {
                     })
                   : null;
                 return (
-                  <Link key={article.id} to={`/blog/${article.slug}`} className="group block">
+                  <Link key={article.id} to={`/blog/${language === 'de' ? article.slug_de || article.slug : article.slug_en || article.slug}`} className="group block">
                     <div className="aspect-[16/10] bg-muted overflow-hidden border border-border mb-4">
                       {article.image_url && (
                         <img
@@ -347,6 +380,8 @@ const BrandDetail = () => {
           </div>
         </section>
       )}
+
+      <NextSteps items={nextSteps.slice(0, 3)} className="bg-secondary" />
 
       {/* G) CTA STRIP */}
       <section className="bg-primary text-primary-foreground py-12">

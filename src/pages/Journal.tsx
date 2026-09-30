@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useJournalCategories, useJournalArticles, localizedSlug } from '@/hooks/useJournal';
 import { Card, CardContent } from '@/components/ui/card';
@@ -43,6 +44,12 @@ const Journal = () => {
           : pageDescription}
         url={categorySlug ? `/blog?category=${categorySlug}` : '/blog'}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: 'Journal', path: '/blog' },
+        ]}
       />
 
       <div className="container-wide py-12 md:py-20">

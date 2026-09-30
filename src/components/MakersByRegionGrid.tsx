@@ -5,7 +5,7 @@ import { useBrands } from '@/hooks/useBrands';
 import { REGIONS } from '@/data/regions';
 
 interface Props {
-  basePath?: string; // '/makers' or '/brands'
+  basePath?: string;
 }
 
 export function MakersByRegionGrid({ basePath = '/makers' }: Props) {
@@ -25,6 +25,7 @@ export function MakersByRegionGrid({ basePath = '/makers' }: Props) {
           <Link
             key={region.key}
             to={`${basePath}?region=${region.key}`}
+            aria-label={`${name}: ${count} ${language === 'de' ? 'Macher' : count === 1 ? 'maker' : 'makers'}`}
             className="group relative border border-border bg-card p-6 md:p-7 hover:border-primary/50 transition-colors block"
           >
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-primary mb-3">

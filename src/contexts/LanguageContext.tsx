@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 type Language = 'en' | 'de';
 
@@ -31,6 +31,8 @@ const translations: Translations = {
   },
   'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
   'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },
+  'hero.cta.destinations': { en: 'Explore Places', de: 'Orte entdecken' },
+  'hero.cta.gifts': { en: 'Browse Bavarian Gifts', de: 'Bayerische Geschenke' },
 
   // Categories
   'categories.title': { en: 'Browse by Category', de: 'Nach Kategorie stöbern' },
@@ -224,6 +226,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const t = useCallback((key: string): string => {
     const translation = translations[key];

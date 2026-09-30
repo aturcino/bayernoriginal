@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Gift, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import heroImage from '@/assets/hero-products.jpg';
@@ -31,7 +31,7 @@ export function HeroSection() {
             {t('hero.subtitle')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
             <Button asChild size="lg" className="gap-2 text-base px-7 py-6 bg-primary hover:bg-alpine-green-dark text-primary-foreground rounded-sm">
               <Link to="/makers">
                 {t('hero.cta')}
@@ -39,9 +39,15 @@ export function HeroSection() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base px-7 py-6 bg-transparent border-background/60 text-background hover:bg-background hover:text-foreground rounded-sm">
-              <Link to="/blog">
-                {t('hero.cta.secondary')}
-                <ArrowRight className="h-5 w-5" />
+              <Link to="/destinations">
+                {t('hero.cta.destinations')}
+                <MapPin className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-base px-7 py-6 bg-transparent border-background/60 text-background hover:bg-background hover:text-foreground rounded-sm">
+              <Link to="/products">
+                {t('hero.cta.gifts')}
+                <Gift className="h-5 w-5" />
               </Link>
             </Button>
           </div>

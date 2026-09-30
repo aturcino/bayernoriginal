@@ -23,10 +23,12 @@ export function NewsletterSection() {
           </p>
 
           {submitted ? (
-            <p className="font-display text-xl text-honey-light">Danke! ✓</p>
+            <p className="font-display text-xl text-honey-light" role="status" aria-live="polite">Danke! ✓</p>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <label htmlFor="newsletter-email" className="sr-only">{t('footer.email')}</label>
               <input
+                id="newsletter-email"
                 type="email"
                 required
                 value={email}

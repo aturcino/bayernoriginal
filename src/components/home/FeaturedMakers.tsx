@@ -18,7 +18,7 @@ export function FeaturedMakers() {
     );
   }
 
-  const makers = brands?.slice(0, 3) || [];
+  const makers = brands?.slice(1, 4) || [];
   if (makers.length === 0) return null;
 
   return (

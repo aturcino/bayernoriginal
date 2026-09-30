@@ -1,0 +1,8 @@
+# Roadmap
+
+- [x] Add homepage discovery CTAs and bilingual Start here section.
+- [x] Add reusable relevant next steps to maker and destination details.
+- [x] Make external maker shop CTAs explicit and consistent.
+- [x] Correct safe metadata, schema, and sitemap issues.
+- [x] Add accessibility labels to relevant interactive controls.
+- [x] Verify production build and key desktop/mobile journeys.

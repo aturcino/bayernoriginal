@@ -1,6 +1,7 @@
 // Runs before `vite dev` and `vite build` (predev/prebuild hooks).
 // Writes public/sitemap.xml with static routes + dynamic content
-// pulled live from Supabase, with hreflang annotations (en, de, x-default).
+// pulled live from the public data API. Language variants share each URL,
+// so hreflang is intentionally omitted.
 
 import { writeFileSync } from "fs";
 import { resolve } from "path";
@@ -37,6 +38,7 @@ const STATIC_ROUTES: Entry[] = [
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/for-brands", changefreq: "monthly", priority: "0.6" },
+  { path: "/faq", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
@@ -51,9 +53,6 @@ function urlBlock(e: Entry): string {
     e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
     e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
     e.priority ? `    <priority>${e.priority}</priority>` : null,
-    `    <xhtml:link rel="alternate" hreflang="en" href="${loc}" />`,
-    `    <xhtml:link rel="alternate" hreflang="de" href="${loc}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${loc}" />`,
     `  </url>`,
   ]
     .filter(Boolean)
@@ -122,8 +121,7 @@ async function main() {
 
   const xml = [
     `<?xml version="1.0" encoding="UTF-8"?>`,
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"`,
-    `        xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
     ...entries.map(urlBlock),
     `</urlset>`,
   ].join("\n");

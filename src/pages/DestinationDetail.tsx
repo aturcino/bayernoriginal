@@ -2,6 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { NextSteps, type NextStepItem } from '@/components/NextSteps';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestination, useDestinations } from '@/hooks/useDestinations';
 import { useBrands } from '@/hooks/useBrands';
@@ -10,7 +12,7 @@ import { useJournalArticles } from '@/hooks/useJournal';
 import { getDestinationImage } from '@/data/destinationImages';
 import { REGIONS } from '@/data/regions';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
-import { Loader2, MapPin, ArrowRight } from 'lucide-react';
+import { Loader2, MapPin, ArrowRight, BookOpen, Store } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const DestinationDetail = () => {
@@ -160,6 +162,40 @@ const DestinationDetail = () => {
     || (language === 'de'
       ? `Entdecken Sie ${name}: unabhängige bayerische Macher, Märkte und Handwerk auf BayernOriginal.`
       : `Discover ${name}: independent Bavarian makers, markets, and craft on BayernOriginal.`);
+  const nextSteps: NextStepItem[] = [];
+  if (regionKey && cityMakers.length > 0) {
+    nextSteps.push({
+      title: language === 'de' ? `Macher aus ${regionLabel || name}` : `Makers from ${regionLabel || name}`,
+      description:
+        language === 'de'
+          ? 'Alle gelisteten Macher dieser Region an einem Ort entdecken.'
+          : 'Explore every listed maker from this region in one place.',
+      href: `/makers?region=${regionKey}`,
+      icon: Store,
+    });
+  }
+  if (nearbyDestinations.length > 0) {
+    nextSteps.push({
+      title: language === 'de' ? 'Weitere Orte in Bayern' : 'More places in Bavaria',
+      description:
+        language === 'de'
+          ? 'Weitere Reiseziele mit regionalem Handwerk und unabhängigen Machern.'
+          : 'Discover more destinations through regional craft and independent makers.',
+      href: '/destinations',
+      icon: MapPin,
+    });
+  }
+  if (journalItems.length > 0) {
+    nextSteps.push({
+      title: language === 'de' ? 'Geschichten aus Bayern' : 'Stories from Bavaria',
+      description:
+        language === 'de'
+          ? 'Im Journal tiefer in Handwerk, Kultur und regionale Traditionen eintauchen.'
+          : 'Go deeper into local craft, culture, and traditions in the Journal.',
+      href: '/blog',
+      icon: BookOpen,
+    });
+  }
 
   return (
     <Layout>
@@ -169,6 +205,13 @@ const DestinationDetail = () => {
         image={heroImg || undefined}
         url={`/destinations/${destination.slug}`}
         locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Reiseziele' : 'Destinations', path: '/destinations' },
+          { name, path: `/destinations/${destination.slug}` },
+        ]}
       />
 
       {/* A) HERO */}
@@ -237,6 +280,8 @@ const DestinationDetail = () => {
           {cityMakers.length > 0 && topCategories.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-8">
               <button
+                type="button"
+                aria-pressed={activeCategory === ''}
                 onClick={() => setActiveCategory('')}
                 className={cn(
                   'px-3 py-1.5 text-sm rounded-full transition-colors',
@@ -249,6 +294,8 @@ const DestinationDetail = () => {
               </button>
               {topCategories.map((c) => (
                 <button
+                  type="button"
+                  aria-pressed={activeCategory === c.slug}
                   key={c.id}
                   onClick={() => setActiveCategory(activeCategory === c.slug ? '' : c.slug)}
                   className={cn(
@@ -317,20 +364,6 @@ const DestinationDetail = () => {
         </div>
       </section>
 
-      {/* E) WHERE TO FIND THEM */}
-      <section className="bg-background py-14 md:py-20">
-        <div className="container-wide max-w-3xl">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
-            {language === 'de' ? 'Persönlich treffen' : 'Find them in person'}
-          </h2>
-          <p className="text-foreground/80 leading-relaxed text-lg">
-            {language === 'de'
-              ? `In ${name} treffen Sie Macher direkt auf den lokalen Märkten, Handwerksmessen und in den Ateliers der Altstadt. Schauen Sie auf Wochenmärkten, saisonalen Handwerksschauen und in unabhängigen Werkstätten vorbei — das ist der ehrlichste Weg, das Handwerk dieser Region zu erleben.`
-              : `In ${name}, the most rewarding way to meet makers is at the city's weekly markets, seasonal craft fairs, and independent workshops scattered through the old town. Look for regional producer markets, design fairs, and small ateliers — that's where the craft of this place actually lives.`}
-          </p>
-        </div>
-      </section>
-
       {/* F) JOURNAL STORIES */}
       {journalItems.length > 0 && (
         <section className="bg-secondary py-14 md:py-20">
@@ -343,7 +376,7 @@ const DestinationDetail = () => {
                 const title = language === 'de' ? article.title_de : article.title_en;
                 const excerpt = language === 'de' ? article.excerpt_de : article.excerpt_en;
                 return (
-                  <Link key={article.id} to={`/blog/${article.slug}`} className="group block">
+                  <Link key={article.id} to={`/blog/${language === 'de' ? article.slug_de || article.slug : article.slug_en || article.slug}`} className="group block">
                     <div className="aspect-[16/10] bg-muted overflow-hidden border border-border mb-4">
                       {article.image_url && (
                         <img
@@ -405,6 +438,8 @@ const DestinationDetail = () => {
           </div>
         </section>
       )}
+
+      <NextSteps items={nextSteps} className="bg-secondary" />
 
       <ScrollToTopButton />
     </Layout>

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useDestinations } from '@/hooks/useDestinations';
@@ -244,6 +245,12 @@ const Destinations = ({ embedded = false }: Props) => {
         }
         url="/destinations"
         locale={language === 'de' ? 'de_DE' : 'en_US'}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: language === 'de' ? 'Startseite' : 'Home', path: '/' },
+          { name: language === 'de' ? 'Reiseziele' : 'Destinations', path: '/destinations' },
+        ]}
       />
       {structuredData && (
         <Helmet>
