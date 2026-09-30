@@ -26,6 +26,7 @@ import DestinationDetail from "./pages/DestinationDetail";
 import DestinationCategory from "./pages/DestinationCategory";
 import Regions from "./pages/Regions";
 import SearchPage from "./pages/Search";
+import SeasonalGuide from "./pages/SeasonalGuide";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
@@ -81,6 +82,7 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Journal />} />
             <Route path="/blog/:slug" element={<JournalArticle />} />
+            <Route path="/guides/:slug" element={<SeasonalGuide />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/imprint" element={<Imprint />} />

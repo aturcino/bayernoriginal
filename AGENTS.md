@@ -7,3 +7,4 @@
 - Use the typed `trackEvent` taxonomy for GA4 interactions; it enforces analytics consent and excludes private data.
 - Reuse `ExternalShopDisclosure` beside maker-shop links so external purchasing is labelled consistently without asserting an affiliate relationship.
 - Store Journal series and paid-partnership status as explicit article fields; never infer sponsorship from a maker, category, link, or subscription tier.
+- Keep seasonal guide curation in `seasonalGuides.ts` so routes, Journal discovery, and content selections share one bilingual source of truth.

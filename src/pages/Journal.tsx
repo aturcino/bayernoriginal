@@ -12,6 +12,7 @@ import { de, enUS } from 'date-fns/locale';
 import { JOURNAL_SERIES, JournalSeriesLabel } from '@/components/journal/JournalSeries';
 import { PartnerFeatureDisclosure } from '@/components/PartnerFeatureDisclosure';
 import { trackEvent } from '@/lib/analytics';
+import { SEASONAL_GUIDES } from '@/data/seasonalGuides';
 
 const iconMap: { [key: string]: React.ElementType } = {
   Heart,
@@ -66,6 +67,33 @@ const Journal = () => {
             {pageDescription}
           </p>
         </div>
+
+        <section className="mb-12 border-y border-border py-8" aria-labelledby="seasonal-guides-title">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary">
+                {language === 'de' ? 'Saisonal entdecken' : 'Explore by season'}
+              </p>
+              <h2 id="seasonal-guides-title" className="text-2xl md:text-3xl">
+                {language === 'de' ? 'Bayern zur richtigen Zeit' : 'Bavaria at the right time'}
+              </h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {SEASONAL_GUIDES.map((guide) => (
+              <Link key={guide.slug} to={`/guides/${guide.slug}`} className="group relative aspect-[4/5] overflow-hidden border border-border bg-muted">
+                <img src={guide.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 text-primary-foreground md:p-5">
+                  <h3 className="text-lg leading-tight text-primary-foreground md:text-xl">{guide.title[language]}</h3>
+                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary-foreground/90">
+                    {language === 'de' ? 'Guide öffnen' : 'Open guide'} <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <div className="mb-10 border-y border-border py-6">
           <p className="mb-4 text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">

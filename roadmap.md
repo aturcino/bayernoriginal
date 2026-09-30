@@ -30,3 +30,10 @@
 - [x] Add sponsorship transparency to the FAQ and terms.
 - [x] Add consent-gated Journal and partner-content measurement.
 - [x] Verify bilingual desktop/mobile Journal and partner-page journeys.
+
+## Seasonal editorial guides
+
+- [x] Add bilingual autumn hiking, Oktoberfest, Advent gifting, and spring travel guides.
+- [x] Curate each guide from existing Journal stories and active products.
+- [x] Link the guides from the Journal and footer and include them in the sitemap.
+- [ ] Verify all routes, languages, layouts, type checks, and build.
