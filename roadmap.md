@@ -5,4 +5,4 @@
 - [x] Make external maker shop CTAs explicit and consistent.
 - [x] Correct safe metadata, schema, and sitemap issues.
 - [x] Add accessibility labels to relevant interactive controls.
-- [ ] Verify production build and key desktop/mobile journeys.
+- [x] Verify production build and key desktop/mobile journeys.

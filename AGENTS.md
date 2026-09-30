@@ -1,0 +1,6 @@
+# Project Architecture Rules
+
+- Reuse `BreadcrumbJsonLd` for page breadcrumb schema so all structured URLs stay on the canonical `www.bayernoriginal.de` domain.
+- Reuse `NextSteps` for contextual internal journeys on detail pages so recommendations remain consistent and data-backed.
+- Keep `/makers` as the canonical maker-listing route while maker detail routes remain under `/brands/:slug`.
+- Do not emit hreflang until English and German have distinct, crawlable URLs; the current language toggle shares each route.
