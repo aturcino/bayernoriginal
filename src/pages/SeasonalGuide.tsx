@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
@@ -50,7 +49,7 @@ const SeasonalGuide = () => {
     .filter((product): product is NonNullable<typeof product> => Boolean(product));
   const isLoading = articlesLoading || productsLoading;
 
-  const categoryOptions = useMemo(() => {
+  const categoryOptions = (() => {
     const options = new Map<string, { value: string; label: string }>();
     curatedArticles.forEach((article) => {
       if (article.category) options.set(article.category.slug, {
@@ -65,13 +64,13 @@ const SeasonalGuide = () => {
       });
     });
     return [...options.values()].sort((a, b) => a.label.localeCompare(b.label, language));
-  }, [curatedArticles, curatedProducts, language]);
+  })();
 
-  const regionOptions = useMemo(() => [...new Set(curatedProducts
+  const regionOptions = [...new Set(curatedProducts
     .map((product) => product.region)
     .filter((region): region is string => Boolean(region)))]
     .sort((a, b) => a.localeCompare(b, language))
-    .map((region) => ({ value: region, label: region })), [curatedProducts, language]);
+    .map((region) => ({ value: region, label: region }));
 
   const requestedType = searchParams.get('type');
   const contentType: GuideContentType = requestedType === 'stories' || requestedType === 'products' ? requestedType : 'all';
