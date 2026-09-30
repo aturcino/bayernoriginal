@@ -37,3 +37,10 @@
 - [x] Curate each guide from existing Journal stories and active products.
 - [x] Link the guides from the Journal and footer and include them in the sitemap.
 - [x] Verify all routes, languages, layouts, type checks, and build.
+
+## Seasonal guide discovery and sharing
+
+- [x] Add bookmarkable content-type, category, and region filters.
+- [x] Add bilingual copy-link and email sharing controls.
+- [x] Add guide-specific 1200×630 social images and metadata.
+- [x] Verify filtering, sharing, metadata, languages, layouts, type checks, and build.
