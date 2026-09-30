@@ -1,0 +1,219 @@
+import { FormEvent, useMemo, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, BookOpen, Loader2, MapPin, Package, Search as SearchIcon, Store } from 'lucide-react';
+import { Layout } from '@/components/layout/Layout';
+import { SEO } from '@/components/SEO';
+import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useBrands } from '@/hooks/useBrands';
+import { useDestinations } from '@/hooks/useDestinations';
+import { localizedSlug, useJournalArticles } from '@/hooks/useJournal';
+import { useProducts } from '@/hooks/useProducts';
+import { trackEvent } from '@/lib/analytics';
+
+type ResultType = 'maker' | 'product' | 'destination' | 'article';
+
+interface SearchResult {
+  id: string;
+  type: ResultType;
+  title: string;
+  description: string;
+  href: string;
+  image?: string | null;
+}
+
+function includesQuery(values: Array<string | null | undefined>, query: string) {
+  return values.some((value) => value?.toLocaleLowerCase().includes(query));
+}
+
+export default function SearchPage() {
+  const { language } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get('q')?.trim() || '';
+  const normalizedQuery = query.toLocaleLowerCase();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { data: makers, isLoading: makersLoading } = useBrands();
+  const { data: products, isLoading: productsLoading } = useProducts();
+  const { data: destinations, isLoading: destinationsLoading } = useDestinations();
+  const { data: articles, isLoading: articlesLoading } = useJournalArticles();
+  const loading = makersLoading || productsLoading || destinationsLoading || articlesLoading;
+
+  const results = useMemo<SearchResult[]>(() => {
+    if (normalizedQuery.length < 2) return [];
+    const makerResults = (makers || [])
+      .filter((maker) => includesQuery([
+        maker.name,
+        maker.description_en,
+        maker.description_de,
+        maker.story_en,
+        maker.story_de,
+        maker.region,
+        ...maker.brand_categories.flatMap((entry) => [entry.categories?.name_en, entry.categories?.name_de]),
+      ], normalizedQuery))
+      .map((maker) => ({
+        id: maker.slug,
+        type: 'maker' as const,
+        title: maker.name,
+        description: (language === 'de' ? maker.description_de : maker.description_en) || maker.region || '',
+        href: `/brands/${maker.slug}`,
+        image: maker.cover_image_url,
+      }));
+    const productResults = (products || [])
+      .filter((product) => includesQuery([
+        product.name_en,
+        product.name_de,
+        product.description_en,
+        product.description_de,
+        product.brands_public?.name,
+        product.categories?.name_en,
+        product.categories?.name_de,
+        product.region,
+      ], normalizedQuery))
+      .map((product) => ({
+        id: product.slug,
+        type: 'product' as const,
+        title: language === 'de' ? product.name_de : product.name_en,
+        description: (language === 'de' ? product.description_de : product.description_en) || product.brands_public?.name || '',
+        href: product.brands_public ? `/brands/${product.brands_public.slug}` : '/products',
+        image: product.image_url,
+      }));
+    const destinationResults = (destinations || [])
+      .filter((destination) => includesQuery([
+        destination.name_en,
+        destination.name_de,
+        destination.teaser_en,
+        destination.teaser_de,
+        destination.content_en,
+        destination.content_de,
+        destination.region,
+        ...(destination.highlights_en || []),
+        ...(destination.highlights_de || []),
+      ], normalizedQuery))
+      .map((destination) => ({
+        id: destination.slug,
+        type: 'destination' as const,
+        title: language === 'de' ? destination.name_de : destination.name_en,
+        description: (language === 'de' ? destination.teaser_de : destination.teaser_en) || destination.region || '',
+        href: `/destinations/${destination.slug}`,
+        image: destination.image_url,
+      }));
+    const articleResults = (articles || [])
+      .filter((article) => includesQuery([
+        article.title_en,
+        article.title_de,
+        article.excerpt_en,
+        article.excerpt_de,
+        article.content_en,
+        article.content_de,
+        article.category?.name_en,
+        article.category?.name_de,
+      ], normalizedQuery))
+      .map((article) => ({
+        id: localizedSlug(article, language),
+        type: 'article' as const,
+        title: language === 'de' ? article.title_de : article.title_en,
+        description: (language === 'de' ? article.excerpt_de : article.excerpt_en) || '',
+        href: `/blog/${localizedSlug(article, language)}`,
+        image: article.image_url,
+      }));
+    return [...makerResults, ...productResults, ...destinationResults, ...articleResults];
+  }, [articles, destinations, language, makers, normalizedQuery, products]);
+
+  const labels = language === 'de'
+    ? { title: 'Suche', placeholder: 'Macher, Produkte, Orte und Geschichten suchen', submit: 'Suchen', results: 'Ergebnisse', noResults: 'Keine passenden Ergebnisse gefunden.', guidance: 'Versuchen Sie einen Machernamen, einen Ort oder eine Produktkategorie.', short: 'Geben Sie mindestens zwei Zeichen ein.', loading: 'Suche wird geladen', maker: 'Macher', product: 'Produkt', destination: 'Reiseziel', article: 'Journal' }
+    : { title: 'Search', placeholder: 'Search makers, products, places, and stories', submit: 'Search', results: 'results', noResults: 'No matching results found.', guidance: 'Try a maker name, place, or product category.', short: 'Enter at least two characters.', loading: 'Loading search', maker: 'Maker', product: 'Product', destination: 'Destination', article: 'Journal' };
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const nextQuery = String(form.get('q') || '').trim();
+    if (nextQuery.length < 2) {
+      inputRef.current?.focus();
+      return;
+    }
+    setSearchParams({ q: nextQuery });
+    trackEvent({ name: 'search_submit', params: { search_term: nextQuery.toLocaleLowerCase() } });
+  }
+
+  const icons = { maker: Store, product: Package, destination: MapPin, article: BookOpen };
+
+  return (
+    <Layout>
+      <SEO title={labels.title} description={labels.placeholder} url="/search" noIndex />
+      <section className="border-b border-border bg-secondary py-10 md:py-14">
+        <div className="container-wide max-w-4xl">
+          <h1 className="font-display text-3xl font-semibold md:text-5xl">{labels.title}</h1>
+          <form onSubmit={submit} role="search" className="mt-6 flex gap-2">
+            <label htmlFor="global-search-page" className="sr-only">{labels.placeholder}</label>
+            <input
+              ref={inputRef}
+              id="global-search-page"
+              name="q"
+              type="search"
+              minLength={2}
+              defaultValue={query}
+              placeholder={labels.placeholder}
+              className="min-w-0 flex-1 border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+            />
+            <Button type="submit" className="min-h-11 gap-2">
+              <SearchIcon className="h-4 w-4" aria-hidden="true" />
+              {labels.submit}
+            </Button>
+          </form>
+        </div>
+      </section>
+
+      <section className="bg-background py-10 md:py-14" aria-busy={loading}>
+        <div className="container-wide max-w-4xl">
+          <div className="sr-only" role="status" aria-live="polite">
+            {loading ? labels.loading : `${results.length} ${labels.results}`}
+          </div>
+          {loading ? (
+            <div className="flex min-h-48 items-center justify-center"><Loader2 className="h-7 w-7 animate-spin text-primary" aria-label={labels.loading} /></div>
+          ) : query.length < 2 ? (
+            <p className="text-muted-foreground">{labels.short}</p>
+          ) : results.length === 0 ? (
+            <div className="border border-border bg-card p-6">
+              <h2 className="font-display text-2xl font-semibold">{labels.noResults}</h2>
+              <p className="mt-2 text-muted-foreground">{labels.guidance}</p>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+                <Link to="/makers" className="hover:underline">{language === 'de' ? 'Alle Macher' : 'All makers'}</Link>
+                <Link to="/destinations" className="hover:underline">{language === 'de' ? 'Alle Reiseziele' : 'All destinations'}</Link>
+                <Link to="/blog" className="hover:underline">Journal</Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              <h2 className="mb-6 font-display text-2xl font-semibold">{results.length} {labels.results}</h2>
+              <div className="divide-y divide-border border-y border-border">
+                {results.map((result, index) => {
+                  const Icon = icons[result.type];
+                  return (
+                    <Link
+                      key={`${result.type}-${result.id}`}
+                      to={result.href}
+                      onClick={() => trackEvent({ name: 'search_result_select', params: { search_term: normalizedQuery, content_type: result.type, content_id: result.id, position: index + 1, destination_path: result.href } })}
+                      data-analytics-event="search_result_select"
+                      data-analytics-content-type={result.type}
+                      className="group grid grid-cols-[72px_1fr_auto] items-center gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <div className="flex h-16 w-[72px] items-center justify-center overflow-hidden bg-muted">
+                        {result.image ? <img src={result.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Icon className="h-5 w-5 text-primary" aria-hidden="true" />}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase text-primary">{labels[result.type]}</p>
+                        <h3 className="truncate font-display text-lg font-semibold group-hover:text-primary">{result.title}</h3>
+                        {result.description && <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{result.description}</p>}
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </Layout>
+  );
+}
