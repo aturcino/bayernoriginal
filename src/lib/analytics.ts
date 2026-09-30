@@ -26,7 +26,7 @@ export type AnalyticsEvent =
         destination_path: string;
       };
     }
-  | { name: 'search_submit'; params: { search_term: string } }
+  | { name: 'search_submit'; params: { search_term: string; results_count: number } }
   | {
       name: 'search_result_select';
       params: {

@@ -39,8 +39,7 @@ export function Header() {
       searchInputRef.current?.focus();
       return;
     }
-    trackEvent({ name: 'search_submit', params: { search_term: query.toLocaleLowerCase() } });
-    navigate(`/search?q=${encodeURIComponent(query)}`);
+    navigate(`/search?q=${encodeURIComponent(query)}`, { state: { trackSearchSubmit: true } });
   }
 
   function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {

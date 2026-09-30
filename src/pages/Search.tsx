@@ -1,5 +1,5 @@
-import { FormEvent, useMemo, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, Loader2, MapPin, Package, Search as SearchIcon, Store } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
@@ -28,10 +28,13 @@ function includesQuery(values: Array<string | null | undefined>, query: string) 
 
 export default function SearchPage() {
   const { language } = useLanguage();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q')?.trim() || '';
   const normalizedQuery = query.toLocaleLowerCase();
   const inputRef = useRef<HTMLInputElement>(null);
+  const trackedQueryRef = useRef<string | null>(null);
+  const [localSubmission, setLocalSubmission] = useState(false);
   const { data: makers, isLoading: makersLoading } = useBrands();
   const { data: products, isLoading: productsLoading } = useProducts();
   const { data: destinations, isLoading: destinationsLoading } = useDestinations();
@@ -119,6 +122,15 @@ export default function SearchPage() {
     return [...makerResults, ...productResults, ...destinationResults, ...articleResults];
   }, [articles, destinations, language, makers, normalizedQuery, products]);
 
+  useEffect(() => {
+    const headerSubmission = Boolean((location.state as { trackSearchSubmit?: boolean } | null)?.trackSearchSubmit);
+    if (loading || (!headerSubmission && !localSubmission) || trackedQueryRef.current === normalizedQuery) return;
+    trackedQueryRef.current = normalizedQuery;
+    setLocalSubmission(false);
+    trackEvent({ name: 'search_submit', params: { search_term: normalizedQuery, results_count: results.length } });
+    window.history.replaceState({}, document.title, window.location.href);
+  }, [loading, localSubmission, location.state, normalizedQuery, results.length]);
+
   const labels = language === 'de'
     ? { title: 'Suche', placeholder: 'Macher, Produkte, Orte und Geschichten suchen', submit: 'Suchen', results: 'Ergebnisse', noResults: 'Keine passenden Ergebnisse gefunden.', guidance: 'Versuchen Sie einen Machernamen, einen Ort oder eine Produktkategorie.', short: 'Geben Sie mindestens zwei Zeichen ein.', loading: 'Suche wird geladen', maker: 'Macher', product: 'Produkt', destination: 'Reiseziel', article: 'Journal' }
     : { title: 'Search', placeholder: 'Search makers, products, places, and stories', submit: 'Search', results: 'results', noResults: 'No matching results found.', guidance: 'Try a maker name, place, or product category.', short: 'Enter at least two characters.', loading: 'Loading search', maker: 'Maker', product: 'Product', destination: 'Destination', article: 'Journal' };
@@ -131,8 +143,8 @@ export default function SearchPage() {
       inputRef.current?.focus();
       return;
     }
+    setLocalSubmission(true);
     setSearchParams({ q: nextQuery });
-    trackEvent({ name: 'search_submit', params: { search_term: nextQuery.toLocaleLowerCase() } });
   }
 
   const icons = { maker: Store, product: Package, destination: MapPin, article: BookOpen };
