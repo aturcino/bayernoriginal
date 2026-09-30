@@ -20,4 +20,4 @@
 - [x] Make the homepage Food & Drink journey reliable while category data loads.
 - [x] Add bilingual disclosure beside external maker-shop links.
 - [x] Make the cookie settings dialog ref-safe.
-- [ ] Verify the affected bilingual journeys, type checks, build, and preview diagnostics.
+- [x] Verify the affected bilingual journeys, type checks, build, and preview diagnostics.
