@@ -31,6 +31,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/guides/autumn-hiking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/guides/oktoberfest</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/guides/advent-gifting</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/guides/spring-travel</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -169,7 +189,7 @@
   </url>
   <url>
     <loc>https://www.bayernoriginal.de/blog/last-family-lederhosen-tailor-garmisch</loc>
-    <lastmod>2026-05-19</lastmod>
+    <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -4,13 +4,17 @@ import { Instagram, Linkedin } from 'lucide-react';
 import { openCookieSettings } from '@/components/consent/CookieBanner';
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const discoverLinks = [
     { href: '/makers', label: t('nav.makers') },
     { href: '/destinations', label: t('nav.regions') },
     { href: '/products?category=food', label: t('nav.foodDrink') },
     { href: '/blog', label: t('nav.journal') },
+    { href: '/guides/autumn-hiking', label: language === 'de' ? 'Herbstwandern' : 'Autumn hiking' },
+    { href: '/guides/oktoberfest', label: 'Oktoberfest' },
+    { href: '/guides/advent-gifting', label: language === 'de' ? 'Adventsgeschenke' : 'Advent gifts' },
+    { href: '/guides/spring-travel', label: language === 'de' ? 'Frühlingsreisen' : 'Spring travel' },
   ];
 
   const brandLinks = [
