@@ -17,6 +17,18 @@ export interface Product {
   affiliate_url: string | null;
   is_featured: boolean;
   is_active: boolean;
+  short_description_en?: string | null;
+  short_description_de?: string | null;
+  why_we_like_en?: string | null;
+  why_we_like_de?: string | null;
+  tags?: string[];
+  badges?: string[];
+  gift_eligible?: boolean;
+  destination_id?: string | null;
+  town?: string | null;
+  is_editors_pick?: boolean;
+  commercial_disclosure?: string;
+  link_status?: string;
   created_at: string;
   updated_at: string;
 }
@@ -29,6 +41,8 @@ export interface ProductWithRelations extends Product {
     logo_url: string | null;
     website?: string | null;
     shop_url?: string | null;
+    region?: string | null;
+    region_key?: string | null;
     description_en?: string | null;
     description_de?: string | null;
   } | null;
@@ -62,7 +76,11 @@ export function useProducts(options?: UseProductsOptions) {
             name,
             logo_url,
             website,
-            shop_url
+            shop_url,
+            region,
+            region_key,
+            description_en,
+            description_de
           ),
           categories (
             id,
