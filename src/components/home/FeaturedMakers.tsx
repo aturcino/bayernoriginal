@@ -18,7 +18,7 @@ export function FeaturedMakers() {
     );
   }
 
-  const makers = brands?.slice(1, 4) || [];
+  const makers = brands?.slice(1, 7) || [];
   if (makers.length === 0) return null;
 
   return (
@@ -27,7 +27,7 @@ export function FeaturedMakers() {
         <div className="flex items-end justify-between mb-6 md:mb-12 gap-2">
           <div>
             <h2 className="font-display text-2xl md:text-4xl font-semibold mb-1 md:mb-2">
-              {t('featured.title')}
+              {language === 'de' ? 'Die Macher kennenlernen' : 'Meet the Makers'}
             </h2>
             <p className="text-muted-foreground text-sm md:text-base">
               {t('featured.subtitle')}
@@ -35,7 +35,7 @@ export function FeaturedMakers() {
           </div>
           <Button asChild variant="ghost" size="sm" className="gap-1 md:gap-2 text-xs md:text-sm px-2 md:px-4 shrink-0">
             <Link to="/makers">
-              <span className="hidden sm:inline">{t('featured.viewAll')}</span>
+              <span className="hidden sm:inline">{language === 'de' ? 'Alle Macher entdecken' : 'Explore all makers'}</span>
               <span className="sm:hidden">All</span>
               <ArrowRight className="h-3 w-3 md:h-4 md:w-4" />
             </Link>
@@ -58,6 +58,8 @@ export function FeaturedMakers() {
                     <img
                       src={brand.cover_image_url}
                       alt={brand.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
@@ -89,11 +91,21 @@ export function FeaturedMakers() {
                     {brand.name}
                   </h3>
 
+                  {(brand as { brand_categories?: { categories?: { name_en: string; name_de: string } }[] }).brand_categories?.[0]?.categories && (
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                      {language === 'de'
+                        ? (brand as any).brand_categories[0].categories.name_de
+                        : (brand as any).brand_categories[0].categories.name_en}
+                    </p>
+                  )}
                   {description && (
-                    <p className="text-xs md:text-sm text-muted-foreground line-clamp-2">
+                    <p className="hidden md:block text-sm text-muted-foreground line-clamp-2">
                       {description}
                     </p>
                   )}
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    {language === 'de' ? 'Macher entdecken' : 'Discover Maker'} <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
                 </div>
               </Link>
             );

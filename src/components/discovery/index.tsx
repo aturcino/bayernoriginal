@@ -37,7 +37,7 @@ export function RelatedProducts({
     <section className={`${className} py-12 md:py-16`}>
       <div className="container-wide">
         <ModuleHeader title={title} intro={intro} href={href} linkLabel={linkLabel} />
-        <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4 md:gap-6">
           {products.slice(0, max).map((p, i) => (
             <ProductCard key={p.id} product={p} source={source} position={i + 1} clickEvent={clickEvent} sourceType={sourceType} destinationId={destinationId} />
           ))}
