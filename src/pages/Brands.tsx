@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { RecommendMaker } from '@/components/RecommendMaker';
 import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
 import { useState, useMemo, useEffect } from 'react';
 import { Layout } from '@/components/layout/Layout';
