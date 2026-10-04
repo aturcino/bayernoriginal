@@ -118,7 +118,7 @@ const FAQ = () => {
                 <div className="pt-8 border-t border-border">
                   <p className="text-xs italic text-muted-foreground">{c.faqContactLine}</p>
                   <a
-                    href="/for-brands#contact"
+                    href="/apply"
                     className="inline-block mt-2 text-sm font-semibold text-primary border-b border-primary pb-0.5 hover:border-transparent transition-all"
                   >
                     {c.faqContactCta}

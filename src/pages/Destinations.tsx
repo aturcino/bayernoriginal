@@ -208,7 +208,7 @@ const Destinations = ({ embedded = false }: Props) => {
                             </>
                           ) : (
                             <Link
-                              to="/for-brands"
+                              to="/for-business"
                               className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
                             >
                               {language === 'de'

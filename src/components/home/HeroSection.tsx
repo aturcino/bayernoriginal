@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Gift, MapPin } from 'lucide-react';
+import { ArrowRight, Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import heroImage from '@/assets/hero-products.jpg';
@@ -45,18 +45,8 @@ export function HeroSection() {
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base px-7 py-6 bg-transparent border-background/60 text-background hover:bg-background hover:text-foreground rounded-sm">
               <Link
-                to="/destinations"
-                onClick={() => trackEvent({ name: 'discovery_select', params: { surface: 'hero', content_type: 'destination', content_id: 'all-destinations', destination_path: '/destinations' } })}
-                data-analytics-event="discovery_select"
-              >
-                {t('hero.cta.destinations')}
-                <MapPin className="h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="text-base px-7 py-6 bg-transparent border-background/60 text-background hover:bg-background hover:text-foreground rounded-sm">
-              <Link
-                to="/products"
-                onClick={() => trackEvent({ name: 'discovery_select', params: { surface: 'hero', content_type: 'product', content_id: 'all-products', destination_path: '/products' } })}
+                to="/gifts"
+                onClick={() => trackEvent({ name: 'discovery_select', params: { surface: 'hero', content_type: 'product', content_id: 'gifts', destination_path: '/gifts' } })}
                 data-analytics-event="discovery_select"
               >
                 {t('hero.cta.gifts')}

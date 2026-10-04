@@ -380,7 +380,7 @@ const DestinationDetail = () => {
                 {language === 'de'
                   ? 'Noch keine Macher hier gelistet — '
                   : 'No makers listed here yet — '}
-                <Link to="/for-brands" className="text-primary font-medium hover:underline">
+                <Link to="/for-business" className="text-primary font-medium hover:underline">
                   {language === 'de' ? 'Seien Sie der Erste →' : 'Be the first →'}
                 </Link>
               </p>

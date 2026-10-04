@@ -420,7 +420,7 @@ const BrandDetail = () => {
             size="lg"
             className="bg-accent hover:bg-accent/90 text-accent-foreground shrink-0"
           >
-            <Link to="/for-brands">
+            <Link to="/for-business">
               {language === 'de' ? 'Marke eintragen' : 'List your brand'}
             </Link>
           </Button>
