@@ -2,6 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { RelatedProducts } from '@/components/discovery';
+import { useProducts } from '@/hooks/useProducts';
 import { NextSteps, type NextStepItem } from '@/components/NextSteps';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -24,6 +26,9 @@ const DestinationDetail = () => {
   const { data: articles } = useJournalArticles();
 
   const [activeCategory, setActiveCategory] = useState<string>('');
+  const { data: allProducts } = useProducts();
+  // Only explicit maker↔destination links count for product recommendations.
+  const explicitMakerIds = new Set((allBrands || []).filter((b) => destination && (b as { destination_id?: string | null }).destination_id === destination.id).map((b) => b.id));
 
   const name = destination ? (language === 'de' ? destination.name_de : destination.name_en) : '';
   const regionKey = destination?.region_key;
@@ -35,6 +40,8 @@ const DestinationDetail = () => {
     if (!allBrands || !destination) return { cityMakers: [], makersAreLocal: false };
     const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ue/g, 'u').replace(/[^a-z]/g, '');
     const names = [destination.name_en, destination.name_de, destination.slug].filter(Boolean).map((n) => norm(String(n)));
+    const linked = allBrands.filter((b) => (b as { destination_id?: string | null }).destination_id === destination.id);
+    if (linked.length > 0) return { cityMakers: linked, makersAreLocal: true };
     const local = allBrands.filter((b) => {
       const loc = norm(b.region || '');
       return loc.length > 0 && names.some((n) => n.length > 2 && loc.includes(n));
@@ -463,6 +470,16 @@ const DestinationDetail = () => {
           </div>
         </section>
       )}
+
+      <RelatedProducts
+        title={language === 'de' ? 'Shop the Region' : 'Shop the Region'}
+        intro={language === 'de' ? 'Produkte und Macher, die mit diesem Ort verbunden sind.' : 'Discover products and makers connected to this region.'}
+        products={(allProducts || []).filter((p) => p.destination_id === destination.id || (p.brand_id && explicitMakerIds.has(p.brand_id)))}
+        source={`/destinations/${destination.slug}`}
+        clickEvent="destination_product_click"
+        sourceType="destination"
+        destinationId={destination.id}
+      />
 
       <NextSteps items={nextSteps} sourceType="destination" sourceId={destination.slug} className="bg-secondary" />
 

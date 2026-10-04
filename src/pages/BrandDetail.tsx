@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import { MapPin, ExternalLink, ArrowRight, Loader2, Package, Store } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
+import { RelatedMakers } from '@/components/discovery';
+import { useDestinations } from '@/hooks/useDestinations';
 import { NextSteps, type NextStepItem } from '@/components/NextSteps';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ExternalShopDisclosure } from '@/components/ExternalShopDisclosure';
@@ -13,6 +15,7 @@ import { useBrand, useBrands } from '@/hooks/useBrands';
 import { useProducts } from '@/hooks/useProducts';
 import { useJournalArticles } from '@/hooks/useJournal';
 import { goPath } from '@/lib/outbound';
+import { recordView } from '@/lib/views';
 import { ProductCard, formatPrice, badgeLabel } from '@/components/products/ProductCard';
 import { useEffect } from 'react';
 import { format } from 'date-fns';
@@ -26,8 +29,10 @@ const BrandDetail = () => {
   const { data: brandProducts } = useProducts({ brandSlug: id });
   const { data: allBrands } = useBrands();
   const { data: articles } = useJournalArticles();
+  const { data: destinations } = useDestinations();
 
   useEffect(() => {
+    if (brand?.id) recordView('maker', brand.id);
     if (brand?.id) trackEvent({ name: 'maker_view', params: { maker_id: brand.id, maker_name: brand.name, source_page: window.location.pathname } });
   }, [brand?.id, brand?.name]);
 
@@ -76,7 +81,7 @@ const BrandDetail = () => {
   // Journal — show 2 latest as "stories" (no maker-tag relation yet)
   const journalItems = (articles || []).slice(0, 2);
 
-  const b = brand as typeof brand & { shop_url?: string | null; badges?: string[] };
+  const b = brand as typeof brand & { shop_url?: string | null; badges?: string[]; town?: string | null };
   const hasExternal = Boolean(b.shop_url || brand.website);
   const firstShoppable = (brandProducts || []).find((p) => p.affiliate_url);
   const externalUrl = hasExternal || firstShoppable ? goPath(brand.slug, null, `/brands/${brand.slug}`) : undefined;
@@ -86,6 +91,22 @@ const BrandDetail = () => {
       ? `${formatPrice(Math.min(...prices), 'EUR', language)} – ${formatPrice(Math.max(...prices), 'EUR', language)}`
       : formatPrice(prices[0], 'EUR', language)
     : null;
+  const linkedDestination = (destinations || []).find((d) => d.id === (brand as { destination_id?: string | null }).destination_id);
+  const sameCategoryMakers = primaryCategory
+    ? (allBrands || []).filter((m) => m.id !== brand.id && m.brand_categories?.some((bc) => bc.categories?.slug === primaryCategory.slug) && !nearbyMakers.some((n) => n.id === m.id)).slice(0, 4)
+    : [];
+  const REASONS: Record<string, [string, string]> = {
+    'made-in-bavaria': ['Made in Bavaria', 'Hergestellt in Bayern'],
+    independent: ['Independent maker', 'Unabhängiger Macher'],
+    handmade: ['Handmade products', 'Handgefertigte Produkte'],
+    heritage: ['Bavarian heritage and tradition', 'Bayerische Tradition'],
+    sustainable: ['Sustainable materials and production', 'Nachhaltige Materialien und Herstellung'],
+    'family-business': ['Family-run business', 'Familienbetrieb'],
+  };
+  const selectionReasons = [
+    ...(b.badges || []).filter((k) => REASONS[k]).map((k) => REASONS[k][language === 'de' ? 1 : 0]),
+    ...((brand as { is_editors_pick?: boolean }).is_editors_pick ? [language === 'de' ? 'Ein BayernOriginal-Tipp der Redaktion' : 'A BayernOriginal editorial pick'] : []),
+  ].slice(0, 4);
   const infoRow = [brand.region, primaryCategoryName, priceRange].filter(Boolean);
   const makerBadges = (b.badges || []).map((k) => badgeLabel(k, language)).filter(Boolean);
 
@@ -259,6 +280,32 @@ const BrandDetail = () => {
         </div>
       </section>
 
+      {/* B2) WHY WE SELECTED THEM — only data-backed statements */}
+      {selectionReasons.length > 0 && (
+        <section className="container-wide mt-12">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">{language === 'de' ? 'Warum wir sie ausgewählt haben' : 'Why we selected them'}</h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {selectionReasons.map((r) => <li key={r} className="border-l-2 border-primary pl-3 text-sm">{r}</li>)}
+          </ul>
+        </section>
+      )}
+
+      {/* D) WHAT THEY MAKE */}
+      {brandProducts && brandProducts.length > 0 && (
+        <section className="bg-background py-14 md:py-20">
+          <div className="container-wide">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
+              {language === 'de' ? 'Aus der Werkstatt' : 'From the workshop'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {brandProducts.slice(0, 6).map((product) => (
+                <ProductCard key={product.id} product={product} source={`/brands/${brand.slug}`} sourceType="maker_products" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* C) THE STORY */}
       {story && (
         <section className="bg-secondary py-14 md:py-20 mt-12">
@@ -281,18 +328,14 @@ const BrandDetail = () => {
         </section>
       )}
 
-      {/* D) WHAT THEY MAKE */}
-      {brandProducts && brandProducts.length > 0 && (
-        <section className="bg-background py-14 md:py-20">
-          <div className="container-wide">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
-              {language === 'de' ? 'Aus der Werkstatt' : 'From the workshop'}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {brandProducts.slice(0, 6).map((product) => (
-                <ProductCard key={product.id} product={product} source={`/brands/${brand.slug}`} />
-              ))}
-            </div>
+      {/* LOCATION */}
+      {(brand.region || b.town) && (
+        <section className="container-wide py-12 md:py-16">
+          <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">{language === 'de' ? 'Standort' : 'Location'}</h2>
+          <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[b.town, brand.region].filter(Boolean).join(', ')}</p>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${brand.region}` : `Makers from ${brand.region}`} →</Link>}
+            {linkedDestination && <Link to={`/destinations/${linkedDestination.slug}`} className="text-primary hover:underline">{language === 'de' ? `${linkedDestination.name_de} entdecken` : `Explore ${linkedDestination.name_en}`} →</Link>}
           </div>
         </section>
       )}
@@ -390,6 +433,17 @@ const BrandDetail = () => {
             </div>
           </div>
         </section>
+      )}
+
+      {sameCategoryMakers.length > 0 && (
+        <RelatedMakers
+          title={language === 'de' ? `Mehr aus ${primaryCategoryName}` : `More in ${primaryCategoryName}`}
+          makers={sameCategoryMakers}
+          source={`/brands/${brand.slug}`}
+          sourceType="maker_same_category"
+          href={primaryCategory ? `/products?category=${primaryCategory.slug}` : undefined}
+          linkLabel={language === 'de' ? 'Produkte ansehen' : 'View products'}
+        />
       )}
 
       <NextSteps items={nextSteps.slice(0, 3)} sourceType="maker" sourceId={brand.slug} className="bg-secondary" />

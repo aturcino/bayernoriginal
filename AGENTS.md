@@ -13,3 +13,7 @@
 - Route every external maker/product shop link through `goPath()` → `/go/:maker/:product?`; it resolves destinations only from stored data (no open redirect) and records first-party clicks.
 - Keep `/for-business` as the canonical business landing route; `/for-brands` redirects to it.
 - Reuse `ProductCard` for product grids; its image/name link to the maker page and only the "Shop at Maker" button leaves the site.
+- Define product collections as rows in `collections` (rule JSON + manual picks) and resolve them with `collectionProducts()`; a collection gets a page and sitemap entry only with at least `MIN_COLLECTION_PRODUCTS` real products.
+- Build discovery modules (related makers/products, Shop the Story, Explore the Region) from explicit relationships only (`destination_id`, article join tables, shared category/region_key); never infer from geographic proximity.
+- Product cards and product pages show "Shop at Maker" only when `productShopUrl()` finds a valid URL; otherwise they fall back to the maker page.
+- Keep first-party content views in `content_views` (anonymous, no personal data) for the admin Commercial report alongside `outbound_clicks`.

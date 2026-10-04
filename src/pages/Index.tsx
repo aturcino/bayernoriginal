@@ -7,6 +7,7 @@ import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
 import { FeaturedMakers } from '@/components/home/FeaturedMakers';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
 import { JournalCarousel } from '@/components/home/JournalCarousel';
+import { ShopSelection } from '@/components/home/ShopSelection';
 import { CorporateGiftsSection } from '@/components/home/CorporateGiftsSection';
 import { NewsletterSection } from '@/components/home/NewsletterSection';
 import { ValueProps } from '@/components/home/ValueProps';
@@ -57,6 +58,7 @@ const Index = () => {
       <FeaturedMakers />
       <DestinationsShowcase />
       <JournalCarousel />
+      <ShopSelection />
       <CorporateGiftsSection />
       <NewsletterSection />
       <ValueProps />

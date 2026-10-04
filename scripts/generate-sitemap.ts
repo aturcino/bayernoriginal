@@ -82,6 +82,33 @@ async function main() {
     });
   }
 
+  const products = await rest<{ slug: string; updated_at?: string; price: number; tags?: string[]; badges?: string[]; gift_eligible?: boolean; id: string; categories?: { slug: string } | null }>(
+    "products?select=id,slug,updated_at,price,tags,badges,gift_eligible,categories(slug)&is_active=eq.true"
+  );
+  for (const p of products) {
+    entries.push({ path: `/products/${p.slug}`, lastmod: p.updated_at?.slice(0, 10), changefreq: "monthly", priority: "0.6" });
+  }
+
+  // Only collections with enough real products get indexed (mirrors MIN_COLLECTION_PRODUCTS).
+  const collections = await rest<{ slug: string; rule: Record<string, unknown>; collection_products: { product_id: string }[] }>(
+    "collections?select=slug,rule,collection_products(product_id)&is_active=eq.true"
+  );
+  for (const c of collections) {
+    const r = c.rule as { min_price?: number; max_price?: number; category?: string; tag?: string };
+    const manual = new Set(c.collection_products.map((x) => x.product_id));
+    const n = products.filter((p) => p.gift_eligible !== false).filter((p) => {
+      if (manual.has(p.id)) return true;
+      if (!Object.keys(r).length) return false;
+      const tags = [...(p.tags || []), ...(p.badges || [])];
+      if (r.min_price != null && !(p.price >= r.min_price)) return false;
+      if (r.max_price != null && !(p.price > 0 && p.price < r.max_price)) return false;
+      if (r.category && p.categories?.slug !== r.category) return false;
+      if (r.tag && !tags.includes(r.tag)) return false;
+      return true;
+    }).length;
+    if (n >= 4) entries.push({ path: `/collections/${c.slug}`, changefreq: "weekly", priority: "0.7" });
+  }
+
   const articles = await rest<{
     slug: string;
     slug_en?: string | null;

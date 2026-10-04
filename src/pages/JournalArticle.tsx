@@ -5,6 +5,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useJournalArticle } from '@/hooks/useJournal';
+import { ArticleDiscovery } from '@/components/discovery/ArticleDiscovery';
 import { Loader2, ArrowLeft, Heart, Hammer, Sparkles, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { de, enUS } from 'date-fns/locale';
@@ -254,6 +255,7 @@ const JournalArticle = () => {
           </Link>
         </footer>
       </article>
+      <ArticleDiscovery articleId={article.id} path={`/blog/${slug}`} />
     </Layout>
   );
 };

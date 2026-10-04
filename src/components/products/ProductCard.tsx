@@ -3,10 +3,10 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import type { ProductWithRelations } from '@/hooks/useProducts';
 import { goPath } from '@/lib/outbound';
 import { isUsableUrl } from '@/lib/links';
-import { trackEvent, type AnalyticsEvent } from '@/lib/analytics';
+import { trackEvent } from '@/lib/analytics';
 import { ExternalShopDisclosure } from '@/components/ExternalShopDisclosure';
 
-type ClickEventName = Extract<AnalyticsEvent, { name: 'product_click' }>['name'] | 'related_product_click' | 'destination_product_click' | 'journal_product_click';
+type ClickEventName = 'product_click' | 'related_product_click' | 'destination_product_click' | 'journal_product_click';
 
 interface ProductCardProps {
   product: ProductWithRelations;

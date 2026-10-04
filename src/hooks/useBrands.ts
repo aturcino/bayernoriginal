@@ -167,7 +167,7 @@ export function useFeaturedBrands() {
         .eq('is_active', true)
         .eq('is_featured', true)
         .order('name', { ascending: true })
-        .limit(6);
+        .limit(7);
 
       if (error) throw error;
       return data as BrandWithCategories[];

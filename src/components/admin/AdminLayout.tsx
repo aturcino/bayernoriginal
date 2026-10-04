@@ -33,6 +33,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { href: '/admin/brands', label: t('admin.brands'), icon: Store },
     { href: '/admin/products', label: t('admin.products'), icon: Package },
     { href: '/admin/analytics', label: t('admin.analytics'), icon: BarChart3 },
+    { href: '/admin/commercial', label: 'Commercial', icon: BarChart3 },
   ];
 
   return (
