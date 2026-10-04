@@ -69,6 +69,103 @@ export type Database = {
           },
         ]
       }
+      article_brands: {
+        Row: {
+          article_id: string
+          brand_id: string
+        }
+        Insert: {
+          article_id: string
+          brand_id: string
+        }
+        Update: {
+          article_id?: string
+          brand_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_brands_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "journal_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "article_brands_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "article_brands_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      article_destinations: {
+        Row: {
+          article_id: string
+          destination_id: string
+        }
+        Insert: {
+          article_id: string
+          destination_id: string
+        }
+        Update: {
+          article_id?: string
+          destination_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_destinations_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "journal_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "article_destinations_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      article_products: {
+        Row: {
+          article_id: string
+          product_id: string
+        }
+        Insert: {
+          article_id: string
+          product_id: string
+        }
+        Update: {
+          article_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_products_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "journal_articles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "article_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       brand_categories: {
         Row: {
           brand_id: string
@@ -108,14 +205,17 @@ export type Database = {
       }
       brands: {
         Row: {
+          availability: string[]
           badges: string[]
           cover_image_url: string | null
           created_at: string | null
           description_de: string | null
           description_en: string | null
+          destination_id: string | null
           editorial_status: string
           id: string
           is_active: boolean | null
+          is_editors_pick: boolean
           is_featured: boolean | null
           logo_url: string | null
           name: string
@@ -128,18 +228,22 @@ export type Database = {
           story_en: string | null
           subscription_expires_at: string | null
           subscription_tier: string | null
+          town: string | null
           updated_at: string | null
           website: string | null
         }
         Insert: {
+          availability?: string[]
           badges?: string[]
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           editorial_status?: string
           id?: string
           is_active?: boolean | null
+          is_editors_pick?: boolean
           is_featured?: boolean | null
           logo_url?: string | null
           name: string
@@ -152,18 +256,22 @@ export type Database = {
           story_en?: string | null
           subscription_expires_at?: string | null
           subscription_tier?: string | null
+          town?: string | null
           updated_at?: string | null
           website?: string | null
         }
         Update: {
+          availability?: string[]
           badges?: string[]
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           editorial_status?: string
           id?: string
           is_active?: boolean | null
+          is_editors_pick?: boolean
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string
@@ -176,10 +284,19 @@ export type Database = {
           story_en?: string | null
           subscription_expires_at?: string | null
           subscription_tier?: string | null
+          town?: string | null
           updated_at?: string | null
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "brands_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       business_enquiries: {
         Row: {
@@ -310,6 +427,126 @@ export type Database = {
           slug?: string
           sort_order?: number | null
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      collection_products: {
+        Row: {
+          collection_id: string
+          product_id: string
+          sort_order: number
+        }
+        Insert: {
+          collection_id: string
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          collection_id?: string
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_products_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          description_de: string | null
+          description_en: string | null
+          hero_image_url: string | null
+          id: string
+          intro_de: string | null
+          intro_en: string | null
+          is_active: boolean
+          is_featured: boolean
+          name_de: string
+          name_en: string
+          rule: Json
+          seo_description_de: string | null
+          seo_description_en: string | null
+          seo_title_de: string | null
+          seo_title_en: string | null
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          description_de?: string | null
+          description_en?: string | null
+          hero_image_url?: string | null
+          id?: string
+          intro_de?: string | null
+          intro_en?: string | null
+          is_active?: boolean
+          is_featured?: boolean
+          name_de: string
+          name_en: string
+          rule?: Json
+          seo_description_de?: string | null
+          seo_description_en?: string | null
+          seo_title_de?: string | null
+          seo_title_en?: string | null
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description_de?: string | null
+          description_en?: string | null
+          hero_image_url?: string | null
+          id?: string
+          intro_de?: string | null
+          intro_en?: string | null
+          is_active?: boolean
+          is_featured?: boolean
+          name_de?: string
+          name_en?: string
+          rule?: Json
+          seo_description_de?: string | null
+          seo_description_en?: string | null
+          seo_title_de?: string | null
+          seo_title_en?: string | null
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      content_views: {
+        Row: {
+          content_id: string
+          content_type: string
+          created_at: string
+          id: string
+          source_page: string | null
+        }
+        Insert: {
+          content_id: string
+          content_type: string
+          created_at?: string
+          id?: string
+          source_page?: string | null
+        }
+        Update: {
+          content_id?: string
+          content_type?: string
+          created_at?: string
+          id?: string
+          source_page?: string | null
         }
         Relationships: []
       }
@@ -754,63 +991,96 @@ export type Database = {
           badges: string[]
           brand_id: string | null
           category_id: string | null
+          commercial_disclosure: string
           created_at: string | null
           currency: string | null
           description_de: string | null
           description_en: string | null
+          destination_id: string | null
           gift_eligible: boolean
           id: string
           image_url: string | null
           is_active: boolean | null
+          is_editors_pick: boolean
           is_featured: boolean | null
+          link_status: string
           name_de: string
           name_en: string
           price: number
           region: string | null
+          short_description_de: string | null
+          short_description_en: string | null
           slug: string
+          subcategory: string | null
+          tags: string[]
+          town: string | null
           updated_at: string | null
+          why_we_like_de: string | null
+          why_we_like_en: string | null
         }
         Insert: {
           affiliate_url?: string | null
           badges?: string[]
           brand_id?: string | null
           category_id?: string | null
+          commercial_disclosure?: string
           created_at?: string | null
           currency?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           gift_eligible?: boolean
           id?: string
           image_url?: string | null
           is_active?: boolean | null
+          is_editors_pick?: boolean
           is_featured?: boolean | null
+          link_status?: string
           name_de: string
           name_en: string
           price: number
           region?: string | null
+          short_description_de?: string | null
+          short_description_en?: string | null
           slug: string
+          subcategory?: string | null
+          tags?: string[]
+          town?: string | null
           updated_at?: string | null
+          why_we_like_de?: string | null
+          why_we_like_en?: string | null
         }
         Update: {
           affiliate_url?: string | null
           badges?: string[]
           brand_id?: string | null
           category_id?: string | null
+          commercial_disclosure?: string
           created_at?: string | null
           currency?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           gift_eligible?: boolean
           id?: string
           image_url?: string | null
           is_active?: boolean | null
+          is_editors_pick?: boolean
           is_featured?: boolean | null
+          link_status?: string
           name_de?: string
           name_en?: string
           price?: number
           region?: string | null
+          short_description_de?: string | null
+          short_description_en?: string | null
           slug?: string
+          subcategory?: string | null
+          tags?: string[]
+          town?: string | null
           updated_at?: string | null
+          why_we_like_de?: string | null
+          why_we_like_en?: string | null
         }
         Relationships: [
           {
@@ -832,6 +1102,13 @@ export type Database = {
             columns: ["category_id"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
             referencedColumns: ["id"]
           },
         ]
@@ -879,13 +1156,16 @@ export type Database = {
     Views: {
       brands_public: {
         Row: {
+          availability: string[] | null
           badges: string[] | null
           cover_image_url: string | null
           created_at: string | null
           description_de: string | null
           description_en: string | null
+          destination_id: string | null
           id: string | null
           is_active: boolean | null
+          is_editors_pick: boolean | null
           is_featured: boolean | null
           logo_url: string | null
           name: string | null
@@ -897,17 +1177,21 @@ export type Database = {
           story_de: string | null
           story_en: string | null
           subscription_tier: string | null
+          town: string | null
           updated_at: string | null
           website: string | null
         }
         Insert: {
+          availability?: string[] | null
           badges?: string[] | null
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           id?: string | null
           is_active?: boolean | null
+          is_editors_pick?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
@@ -919,17 +1203,21 @@ export type Database = {
           story_de?: string | null
           story_en?: string | null
           subscription_tier?: string | null
+          town?: string | null
           updated_at?: string | null
           website?: string | null
         }
         Update: {
+          availability?: string[] | null
           badges?: string[] | null
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          destination_id?: string | null
           id?: string | null
           is_active?: boolean | null
+          is_editors_pick?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
@@ -941,10 +1229,19 @@ export type Database = {
           story_de?: string | null
           story_en?: string | null
           subscription_tier?: string | null
+          town?: string | null
           updated_at?: string | null
           website?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "brands_destination_id_fkey"
+            columns: ["destination_id"]
+            isOneToOne: false
+            referencedRelation: "destinations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Functions: {

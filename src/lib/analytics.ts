@@ -50,6 +50,15 @@ export type AnalyticsEvent =
         destination_url: string;
       };
     }
+  | { name: 'collection_view'; params: { collection_id: string; source_page: string } }
+  | {
+      name: 'product_click' | 'related_product_click' | 'destination_product_click' | 'journal_product_click';
+      params: { product_id: string; maker_id: string; source_page: string; source_type: string; position?: number; collection_id?: string; destination_id?: string };
+    }
+  | {
+      name: 'related_maker_click' | 'journal_maker_click';
+      params: { maker_id: string; source_page: string; source_type: string; position?: number };
+    }
   | { name: 'gift_collection_view'; params: { collection: string; source_page: string } }
   | { name: 'business_cta_click'; params: { cta: string; source_page: string } }
   | { name: 'maker_application_started'; params: { source_page: string } }

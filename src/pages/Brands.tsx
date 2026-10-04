@@ -20,6 +20,8 @@ const Brands = () => {
   const [activeRegionKey, setActiveRegionKey] = useState(searchParams.get('region') || '');
   const [searchExpanded, setSearchExpanded] = useState(false);
   const [showFilters, setShowFilters] = useState(true);
+  const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'az'>('featured');
+  const [activeTrait, setActiveTrait] = useState('');
 
   useEffect(() => {
     setActiveRegionKey(searchParams.get('region') || '');
@@ -53,7 +55,9 @@ const Brands = () => {
         brand.brand_categories?.some(bc => bc.categories?.slug === activeCategory);
       const matchesRegion = activeRegionKey === '' || (brand as any).region_key === activeRegionKey;
 
-      return matchesSearch && matchesCategory && matchesRegion;
+      const b = brand as { badges?: string[]; availability?: string[] };
+      const matchesTrait = activeTrait === '' || (b.badges || []).includes(activeTrait) || (b.availability || []).includes(activeTrait);
+      return matchesSearch && matchesCategory && matchesRegion && matchesTrait;
     });
 
     // Sort: brands with real logos first, then those with placeholder or no logo
@@ -62,6 +66,8 @@ const Brands = () => {
       return !logoUrl.includes('bo-placeholder');
     };
 
+    if (sortBy === 'az') return filtered.sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'newest') return filtered.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
     return filtered.sort((a, b) => {
       const aHasLogo = hasRealLogo(a.logo_url);
       const bHasLogo = hasRealLogo(b.logo_url);
@@ -76,7 +82,16 @@ const Brands = () => {
       // Tertiary sort: alphabetical
       return a.name.localeCompare(b.name);
     });
-  }, [brands, searchQuery, activeCategory, activeRegionKey, language]);
+  }, [brands, searchQuery, activeCategory, activeRegionKey, language, sortBy, activeTrait]);
+
+  const TRAIT_LABELS: Record<string, [string, string]> = {
+    handmade: ['Handmade', 'Handgemacht'], 'made-in-bavaria': ['Made in Bavaria', 'Made in Bayern'], 'family-business': ['Family Business', 'Familienbetrieb'],
+    sustainable: ['Sustainable', 'Nachhaltig'], heritage: ['Heritage', 'Tradition'], independent: ['Independent', 'Unabhängig'],
+    'online-shop': ['Online Shop', 'Onlineshop'], 'physical-store': ['Physical Store', 'Ladengeschäft'], workshop: ['Workshop', 'Werkstatt'], 'corporate-gifting': ['Corporate Gifting', 'Firmengeschenke'],
+  };
+  // Only offer traits that at least two makers actually have.
+  const availableTraits = Object.keys(TRAIT_LABELS).filter((k) => (brands || []).filter((b) => ((b as { badges?: string[] }).badges || []).includes(k) || ((b as { availability?: string[] }).availability || []).includes(k)).length >= 2);
+  const regionKeysInData = new Set((brands || []).map((b) => (b as { region_key?: string }).region_key).filter(Boolean));
 
   const getBrandProductCount = (brandId: string) => {
     return products?.filter(p => p.brand_id === brandId).length || 0;
@@ -116,9 +131,15 @@ const Brands = () => {
             <h1 className="font-display text-2xl md:text-4xl font-semibold">
               {t('nav.brands')}
             </h1>
-            <p className="text-sm text-muted-foreground">
-              {filteredBrands.length} {t('nav.brands').toLowerCase()}
-            </p>
+            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              <span>{filteredBrands.length} {t('nav.brands').toLowerCase()}</span>
+              <label className="sr-only" htmlFor="maker-sort">{language === 'de' ? 'Sortieren' : 'Sort'}</label>
+              <select id="maker-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="bg-transparent border border-border rounded-sm px-2 py-1 text-sm text-foreground">
+                <option value="featured">{language === 'de' ? 'Empfohlen' : 'Featured'}</option>
+                <option value="newest">{language === 'de' ? 'Neueste' : 'Newest'}</option>
+                <option value="az">A–Z</option>
+              </select>
+            </div>
           </div>
           
           {/* Mobile: Search & Filter Icons */}
@@ -208,7 +229,7 @@ const Brands = () => {
             >
               {language === 'de' ? 'Alle Regionen' : 'All regions'}
             </button>
-            {REGIONS.map((r) => (
+            {REGIONS.filter((r) => regionKeysInData.has(r.key)).map((r) => (
               <button
                 type="button"
                 aria-pressed={activeRegionKey === r.key}
@@ -226,6 +247,17 @@ const Brands = () => {
             ))}
           </div>
         </div>
+
+        {availableTraits.length > 0 && (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {availableTraits.map((k) => (
+              <button key={k} type="button" aria-pressed={activeTrait === k} onClick={() => setActiveTrait(activeTrait === k ? '' : k)}
+                className={cn('px-3 py-1.5 text-sm rounded-sm border transition-colors', activeTrait === k ? 'bg-primary text-primary-foreground border-primary' : 'border-border hover:border-primary')}>
+                {language === 'de' ? TRAIT_LABELS[k][1] : TRAIT_LABELS[k][0]}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Category filters */}
         <div
