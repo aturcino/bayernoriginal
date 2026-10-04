@@ -7,7 +7,7 @@ import { SEO } from '@/components/SEO';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { Button } from '@/components/ui/button';
 import { ExternalShopDisclosure } from '@/components/ExternalShopDisclosure';
-import { ProductCard, DisclosureNote, EditorsPick, badgeLabel, formatPrice, productShopUrl } from '@/components/products/ProductCard';
+import { DisclosureNote, EditorsPick, badgeLabel, formatPrice, productShopUrl } from '@/components/products/ProductCard';
 import { RelatedProducts, ExploreTheRegion } from '@/components/discovery';
 import { useProduct, useProducts } from '@/hooks/useProducts';
 import { useDestinations } from '@/hooks/useDestinations';
@@ -138,8 +138,6 @@ const ProductDetail = () => {
       <RelatedProducts title={brand ? (de ? `Mehr von ${brand.name}` : `More from ${brand.name}`) : (de ? 'Mehr vom Macher' : 'More from this maker')} products={fromMaker} source={path} sourceType="product_more_from_maker" className="bg-secondary" href={brand ? `/brands/${brand.slug}` : undefined} linkLabel={de ? 'Macher entdecken' : 'Discover Maker'} />
       <RelatedProducts title={de ? 'Das könnte Ihnen auch gefallen' : 'You might also like'} products={related} source={path} sourceType="product_related" />
       <ExploreTheRegion title={brand?.region ? (de ? `${brand.region} entdecken` : `Discover ${brand.region}`) : undefined} destinations={regionDestinations} className="bg-secondary pb-28 sm:pb-16" />
-      {/* Keep ProductCard tree-shaken import used for type parity */}
-      <span hidden>{ProductCard.name}</span>
     </Layout>
   );
 };
