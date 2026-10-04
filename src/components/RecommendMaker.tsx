@@ -19,11 +19,13 @@ export function RecommendMaker() {
     const f = new FormData(e.currentTarget);
     const s = (k: string) => String(f.get(k) ?? '').trim() || null;
     setStatus('sending');
+    const id = crypto.randomUUID();
     const { error } = await supabase.from('maker_candidates').insert({
-      source: 'recommendation', status: 'candidate', name: s('rname')!, website: s('rwebsite'),
+      id, source: 'recommendation', status: 'candidate', name: s('rname')!, website: s('rwebsite'),
       recommender_reason: s('rreason'), contact_email: s('remail'),
     });
     if (error) return setStatus('error');
+    supabase.functions.invoke('notify-maker-submission', { body: { kind: 'recommendation', id } }).catch(() => {});
     trackEvent({ name: 'maker_recommendation_submitted', params: { source_page: window.location.pathname } });
     setStatus('sent');
   };

@@ -20,3 +20,4 @@
 - Keep maker curation (scores, exclusions, QC, notes) in admin-only `maker_candidates` with logic in `makerScoring.ts`; scores never reach public pages.
 - Editorial selection (`brands.editorial_selected`) is independent of `partner_plan`; payment never sets or removes selection.
 - Origin labels show publicly only with a verification note; `brands_public` nulls the label otherwise.
+- Admin alerts for new maker applications/suggestions go through the `notify-maker-submission` function, which reloads the stored row server-side and sends only to a fixed address; the browser never picks recipients.
