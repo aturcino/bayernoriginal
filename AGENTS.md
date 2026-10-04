@@ -17,3 +17,6 @@
 - Build discovery modules (related makers/products, Shop the Story, Explore the Region) from explicit relationships only (`destination_id`, article join tables, shared category/region_key); never infer from geographic proximity.
 - Product cards and product pages show "Shop at Maker" only when `productShopUrl()` finds a valid URL; otherwise they fall back to the maker page.
 - Keep first-party content views in `content_views` (anonymous, no personal data) for the admin Commercial report alongside `outbound_clicks`.
+- Keep maker curation (scores, exclusions, QC, notes) in admin-only `maker_candidates` with logic in `makerScoring.ts`; scores never reach public pages.
+- Editorial selection (`brands.editorial_selected`) is independent of `partner_plan`; payment never sets or removes selection.
+- Origin labels show publicly only with a verification note; `brands_public` nulls the label otherwise.

@@ -45,6 +45,7 @@ const AdminBrands = lazy(() => import("./pages/admin/BrandsManager"));
 const AdminProducts = lazy(() => import("./pages/admin/ProductsManager"));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
 const AdminCommercial = lazy(() => import("./pages/admin/Commercial"));
+const AdminMakerPipeline = lazy(() => import("./pages/admin/MakerPipeline"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1 } },
@@ -141,6 +142,14 @@ const App = () => (
               <ProtectedRoute requireAdmin>
                 <Suspense fallback={<AdminLoader />}>
                   <AdminCommercial />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+
+            <Route path="/admin/makers" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminMakerPipeline />
                 </Suspense>
               </ProtectedRoute>
             } />
