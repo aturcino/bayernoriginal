@@ -1,3 +1,4 @@
+import { Place } from '@/components/Place';
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, Loader2 } from 'lucide-react';
@@ -280,7 +281,7 @@ const Products = () => {
                           : 'bg-muted text-muted-foreground hover:bg-muted/80'
                       )}
                     >
-                      {region}
+                      <Place>{region}</Place>
                     </button>
                   ))}
                 </div>
