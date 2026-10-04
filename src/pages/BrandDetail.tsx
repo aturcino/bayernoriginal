@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, ExternalLink, ArrowRight, Loader2, Package, Store } from 'lucide-react';
@@ -114,7 +115,7 @@ const BrandDetail = () => {
   const origin = cur.origin_label && cur.origin_label in ORIGIN_LABELS && (cur.origin_note === undefined || !!cur.origin_note?.trim())
     ? ORIGIN_LABELS[cur.origin_label as OriginLabel] : null;
   const whySelected = cur.editorial_selected ? (language === 'de' ? cur.why_selected_de || cur.why_selected_en : cur.why_selected_en || cur.why_selected_de) : null;
-  const infoRow = [brand.region, primaryCategoryName, priceRange].filter(Boolean);
+  const infoRow = [localizePlace(brand.region, language), primaryCategoryName, priceRange].filter(Boolean);
   const makerBadges = (b.badges || []).map((k) => badgeLabel(k, language)).filter(Boolean);
 
   const seoTitle = `${brand.name} — ${language === 'de' ? 'Bayerischer Macher' : 'Bavarian Maker'}`;
@@ -167,7 +168,7 @@ const BrandDetail = () => {
   }
   if (regionKey) {
     nextSteps.push({
-      title: language === 'de' ? `Mehr aus ${brand.region || 'der Region'}` : `More from ${brand.region || 'this region'}`,
+      title: language === 'de' ? `Mehr aus ${localizePlace(brand.region, language) || 'der Region'}` : `More from ${brand.region || 'this region'}`,
       description:
         language === 'de'
           ? 'Weitere unabhängige Macher aus derselben Region kennenlernen.'
@@ -219,7 +220,7 @@ const BrandDetail = () => {
               {brand.region && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-primary text-primary-foreground">
                   <MapPin className="h-3 w-3" />
-                  {brand.region}
+                  <Place>{brand.region}</Place>
                 </span>
               )}
               {primaryCategoryName && (
@@ -247,7 +248,7 @@ const BrandDetail = () => {
                 {brand.region && (
                   <div className="flex items-center gap-1 text-sm text-muted-foreground mt-0.5">
                     <MapPin className="h-3.5 w-3.5" />
-                    <span className="truncate">{brand.region}</span>
+                    <span className="truncate"><Place>{brand.region}</Place></span>
                   </div>
                 )}
               </div>
@@ -352,9 +353,9 @@ const BrandDetail = () => {
       {(brand.region || b.town) && (
         <section className="container-wide py-12 md:py-16">
           <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">{language === 'de' ? 'Standort' : 'Location'}</h2>
-          <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[b.town, brand.region].filter(Boolean).join(', ')}</p>
+          <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[...new Set([b.town, ...(brand.region || "").split(", ")].filter(Boolean).map((p) => localizePlace(p, language)))].join(", ")}</p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
-            {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${brand.region}` : `Makers from ${brand.region}`} →</Link>}
+            {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${localizePlace(brand.region, language)}` : `Makers from ${brand.region}`} →</Link>}
             {linkedDestination && <Link to={`/destinations/${linkedDestination.slug}`} className="text-primary hover:underline">{language === 'de' ? `${linkedDestination.name_de} entdecken` : `Explore ${linkedDestination.name_en}`} →</Link>}
           </div>
         </section>
@@ -411,7 +412,7 @@ const BrandDetail = () => {
           <div className="container-wide">
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
               {language === 'de'
-                ? `Weitere Macher aus ${brand.region || 'Bayern'}`
+                ? `Weitere Macher aus ${localizePlace(brand.region, language) || 'Bayern'}`
                 : `Other makers from ${brand.region || 'Bavaria'}`}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -440,7 +441,7 @@ const BrandDetail = () => {
                       {m.region && (
                         <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
                           <MapPin className="h-3 w-3" />
-                          {m.region}
+                          <Place>{m.region}</Place>
                         </div>
                       )}
                       {mDesc && (

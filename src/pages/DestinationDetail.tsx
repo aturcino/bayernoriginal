@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useParams, Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { Layout } from '@/components/layout/Layout';
@@ -187,7 +188,7 @@ const DestinationDetail = () => {
   const nextSteps: NextStepItem[] = [];
   if (regionKey && cityMakers.length > 0) {
     nextSteps.push({
-      title: language === 'de' ? `Macher aus ${regionLabel || name}` : `Makers from ${regionLabel || name}`,
+      title: language === 'de' ? `Macher aus ${localizePlace(regionLabel, language) || name}` : `Makers from ${regionLabel || name}`,
       description:
         language === 'de'
           ? 'Alle gelisteten Macher dieser Region an einem Ort entdecken.'
@@ -255,7 +256,7 @@ const DestinationDetail = () => {
             </h1>
             {regionLabel && (
               <span className="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-primary text-primary-foreground mb-3">
-                {regionLabel}
+                <Place>{regionLabel}</Place>
               </span>
             )}
             <p className="font-display italic text-white/90 text-lg md:text-xl leading-snug">
@@ -275,7 +276,7 @@ const DestinationDetail = () => {
           </span>
           {regionLabel && (
             <span className="inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full bg-accent text-accent-foreground">
-              {regionLabel}
+              <Place>{regionLabel}</Place>
             </span>
           )}
           {topCategories.length > 0 && (
@@ -306,7 +307,7 @@ const DestinationDetail = () => {
           <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
             {makersAreLocal || cityMakers.length === 0
               ? (language === 'de' ? `Macher aus ${name}` : `Makers from ${name}`)
-              : (language === 'de' ? `Macher aus der Region ${regionLabel || ''}` : `Makers from the wider region${regionLabel ? ` · ${regionLabel}` : ''}`)}
+              : (language === 'de' ? `Macher aus der Region ${localizePlace(regionLabel, language) || ''}` : `Makers from the wider region${regionLabel ? ` · ${localizePlace(regionLabel, language)}` : ''}`)}
           </h2>
 
           {cityMakers.length > 0 && topCategories.length > 0 && (
@@ -370,7 +371,7 @@ const DestinationDetail = () => {
                       {m.region && (
                         <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
                           <MapPin className="h-3 w-3" />
-                          {m.region}
+                          <Place>{m.region}</Place>
                         </div>
                       )}
                       {mDesc && (
@@ -457,7 +458,7 @@ const DestinationDetail = () => {
                     {d.region && (
                       <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
-                        {d.region}
+                        <Place>{d.region}</Place>
                       </p>
                     )}
                     {dTeaser && (

@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
@@ -162,7 +163,7 @@ const Destinations = ({ embedded = false }: Props) => {
                           {dest.region && (
                             <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
                               <MapPin className="h-3 w-3" />
-                              {dest.region}
+                              <Place>{dest.region}</Place>
                             </p>
                           )}
                           {teaser && (

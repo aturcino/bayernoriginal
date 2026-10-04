@@ -1,3 +1,4 @@
+import { Place } from '@/components/Place';
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, Loader2 } from 'lucide-react';
@@ -219,7 +220,7 @@ const Products = () => {
             className={cn('gap-2', showFilters && 'bg-card')}
           >
             <SlidersHorizontal className="h-4 w-4" />
-            Filters
+            {language === 'de' ? 'Filter' : 'Filters'}
             {hasActiveFilters && (
               <span className="w-2 h-2 rounded-full bg-primary" />
             )}
@@ -280,7 +281,7 @@ const Products = () => {
                           : 'bg-muted text-muted-foreground hover:bg-muted/80'
                       )}
                     >
-                      {region}
+                      <Place>{region}</Place>
                     </button>
                   ))}
                 </div>

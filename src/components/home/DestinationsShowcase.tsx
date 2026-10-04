@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -55,7 +56,7 @@ export function DestinationsShowcase() {
                   {destination.region && (
                     <p className="mb-2 flex items-center gap-1 text-xs font-medium text-primary">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                      {destination.region}
+                      <Place>{destination.region}</Place>
                     </p>
                   )}
                   <h3 className="font-display text-xl font-semibold transition-colors group-hover:text-primary md:text-2xl">

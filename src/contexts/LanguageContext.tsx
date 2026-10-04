@@ -227,10 +227,19 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem('bo-lang');
+      if (saved === 'en' || saved === 'de') return saved;
+      return navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en';
+    } catch {
+      return 'en';
+    }
+  });
 
   useEffect(() => {
     document.documentElement.lang = language;
+    try { localStorage.setItem('bo-lang', language); } catch { /* ignore */ }
   }, [language]);
 
   const t = useCallback((key: string): string => {
