@@ -107,7 +107,7 @@ const Apply = () => {
                 <Label htmlFor="region">Region</Label>
                 <select id="region" name="region" className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm">
                   <option value="">—</option>
-                  {REGIONS.map((r) => <option key={r.key} value={r.key}>{de ? r.name_de : r.name_en}</option>)}
+                  {REGIONS.map((r) => <option key={r.key} value={r.key}>{de ? r.nameDe : r.nameEn}</option>)}
                 </select>
               </div>
               {field('category', L('Category', 'Kategorie'))}

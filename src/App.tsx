@@ -12,7 +12,11 @@ import Products from "./pages/Products";
 import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
 import About from "./pages/About";
-import ForBrands from "./pages/ForBrands";
+import ForBusiness from "./pages/ForBusiness";
+import Apply from "./pages/Apply";
+import BusinessContact from "./pages/BusinessContact";
+import Gifts from "./pages/Gifts";
+import Go from "./pages/Go";
 import FAQ from "./pages/FAQ";
 import BusinessGifts from "./pages/BusinessGifts";
 import Contact from "./pages/Contact";
@@ -78,7 +82,12 @@ const App = () => (
             <Route path="/search" element={<SearchPage />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
-            <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/for-brands" element={<Navigate to="/for-business" replace />} />
+            <Route path="/for-business" element={<ForBusiness />} />
+            <Route path="/for-business/contact" element={<BusinessContact />} />
+            <Route path="/apply" element={<Apply />} />
+            <Route path="/gifts" element={<Gifts />} />
+            <Route path="/go/:maker/:product?" element={<Go />} />
             <Route path="/business-gifts" element={<BusinessGifts />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/contact" element={<Contact />} />
