@@ -50,3 +50,9 @@
 - [x] /for-business (plans, independence, Story, B2B), /apply, /for-business/contact, maker CTA + info row, footer, SEO, sitemap
 - [ ] Email alerts for new applications/enquiries (not requested yet)
 - [ ] Fill maker/product badges and gift flags (needs real data from makers)
+
+## Phase 2 discovery & commerce
+- [x] Product pages, collections, gifts sorting/drawer/tiles, maker page reorder, makers sort/filters, homepage selection + Meet the Makers, destination Shop the Region, Journal modules, search tabs, admin Commercial report, sitemap
+- [ ] Tag products/makers (handmade, travel-friendly, sustainable…) to unlock Craft and International Guests collections — needs your facts
+- [ ] Link makers/products to destinations and articles to makers/products — needs your editorial choices
+- [ ] "Why we like it" texts — needs your editorial voice
