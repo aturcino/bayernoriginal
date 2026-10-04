@@ -151,6 +151,10 @@ export function useProduct(slug: string) {
             slug,
             name,
             logo_url,
+            website,
+            shop_url,
+            region,
+            region_key,
             description_en,
             description_de
           ),
@@ -162,6 +166,7 @@ export function useProduct(slug: string) {
           )
         `)
         .eq('slug', slug)
+        .eq('is_active', true)
         .maybeSingle();
 
       if (error) throw error;
