@@ -44,3 +44,9 @@
 - [x] Add bilingual copy-link and email sharing controls.
 - [x] Add guide-specific 1200×630 social images and metadata.
 - [x] Verify filtering, sharing, metadata, languages, layouts, type checks, and build.
+
+## Phase 1 commercial foundation
+- [x] Nav, hero, "What are you looking for?", /gifts, product card, /go tracked redirects, analytics events
+- [x] /for-business (plans, independence, Story, B2B), /apply, /for-business/contact, maker CTA + info row, footer, SEO, sitemap
+- [ ] Email alerts for new applications/enquiries (not requested yet)
+- [ ] Fill maker/product badges and gift flags (needs real data from makers)
