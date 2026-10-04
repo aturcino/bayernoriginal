@@ -169,6 +169,54 @@ export type Database = {
         }
         Relationships: []
       }
+      business_gift_enquiries: {
+        Row: {
+          budget_per_person: string | null
+          company: string
+          contact_name: string
+          created_at: string
+          custom_branding: boolean
+          delivery_date: string | null
+          delivery_location: string | null
+          email: string
+          id: string
+          language: string
+          message: string | null
+          occasion: string | null
+          recipients: number | null
+        }
+        Insert: {
+          budget_per_person?: string | null
+          company: string
+          contact_name: string
+          created_at?: string
+          custom_branding?: boolean
+          delivery_date?: string | null
+          delivery_location?: string | null
+          email: string
+          id?: string
+          language?: string
+          message?: string | null
+          occasion?: string | null
+          recipients?: number | null
+        }
+        Update: {
+          budget_per_person?: string | null
+          company?: string
+          contact_name?: string
+          created_at?: string
+          custom_branding?: boolean
+          delivery_date?: string | null
+          delivery_location?: string | null
+          email?: string
+          id?: string
+          language?: string
+          message?: string | null
+          occasion?: string | null
+          recipients?: number | null
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string | null
