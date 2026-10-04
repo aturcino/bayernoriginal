@@ -29,10 +29,20 @@ const DestinationDetail = () => {
   const regionKey = destination?.region_key;
   const regionLabel = destination?.region || (regionKey ? REGIONS.find((r) => r.key === regionKey)?.[language === 'de' ? 'nameDe' : 'nameEn'] : null);
 
-  const cityMakers = useMemo(() => {
-    if (!allBrands || !regionKey) return [];
-    return allBrands.filter((b) => (b as any).region_key === regionKey);
-  }, [allBrands, regionKey]);
+  // Prefer makers whose stated location names this destination; otherwise fall back
+  // to makers from the wider region and label them as such (never claim they are local).
+  const { cityMakers, makersAreLocal } = useMemo(() => {
+    if (!allBrands || !destination) return { cityMakers: [], makersAreLocal: false };
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ue/g, 'u').replace(/[^a-z]/g, '');
+    const names = [destination.name_en, destination.name_de, destination.slug].filter(Boolean).map((n) => norm(String(n)));
+    const local = allBrands.filter((b) => {
+      const loc = norm(b.region || '');
+      return loc.length > 0 && names.some((n) => n.length > 2 && loc.includes(n));
+    });
+    if (local.length > 0) return { cityMakers: local, makersAreLocal: true };
+    if (!regionKey) return { cityMakers: [], makersAreLocal: false };
+    return { cityMakers: allBrands.filter((b) => (b as any).region_key === regionKey), makersAreLocal: false };
+  }, [allBrands, destination, regionKey]);
 
   const filteredMakers = useMemo(() => {
     if (!activeCategory) return cityMakers;
@@ -151,11 +161,16 @@ const DestinationDetail = () => {
     walchensee: { en: 'A turquoise alpine lake — and the makers who quietly work its shores.', de: 'Ein türkisfarbener Bergsee — und die Macher, die still an seinen Ufern arbeiten.' },
     passau: { en: 'A city of three rivers — and the makers along their banks.', de: 'Eine Stadt der drei Flüsse — und die Macher an ihren Ufern.' },
   };
-  const subtitle = SUBTITLES[destination.slug]
-    ? SUBTITLES[destination.slug][language]
-    : language === 'de'
-      ? `${name} — und die Macher, die hier zuhause sind.`
-      : `${name} — and the makers who call it home.`;
+  // Only use maker-claiming subtitles when listed makers are actually based here.
+  const subtitle = !makersAreLocal
+    ? (language === 'de'
+        ? `${name} — und Macher aus der Umgebung.`
+        : `${name} — and makers from the surrounding region.`)
+    : SUBTITLES[destination.slug]
+      ? SUBTITLES[destination.slug][language]
+      : language === 'de'
+        ? `${name} — und die Macher, die hier zuhause sind.`
+        : `${name} — and the makers who call it home.`;
 
   const seoTitle = `${name} — ${language === 'de' ? 'Bayerische Macher & Handwerk' : 'Bavarian Makers & Craft'}`;
   const seoDescription = (language === 'de' ? destination.teaser_de : destination.teaser_en)
@@ -247,7 +262,9 @@ const DestinationDetail = () => {
       <section className="bg-secondary py-6">
         <div className="container-wide flex flex-wrap items-center gap-2 md:gap-3">
           <span className="inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full bg-primary text-primary-foreground">
-            {cityMakers.length} {language === 'de' ? 'Macher' : 'makers'}
+            {cityMakers.length} {makersAreLocal
+              ? (language === 'de' ? 'Macher vor Ort' : 'local makers')
+              : (language === 'de' ? 'Macher in der Region' : 'makers in the region')}
           </span>
           {regionLabel && (
             <span className="inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full bg-accent text-accent-foreground">
@@ -280,7 +297,9 @@ const DestinationDetail = () => {
       <section className="bg-secondary py-14 md:py-20">
         <div className="container-wide">
           <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
-            {language === 'de' ? `Macher aus ${name}` : `Makers from ${name}`}
+            {makersAreLocal || cityMakers.length === 0
+              ? (language === 'de' ? `Macher aus ${name}` : `Makers from ${name}`)
+              : (language === 'de' ? `Macher aus der Region ${regionLabel || ''}` : `Makers from the wider region${regionLabel ? ` · ${regionLabel}` : ''}`)}
           </h2>
 
           {cityMakers.length > 0 && topCategories.length > 0 && (
