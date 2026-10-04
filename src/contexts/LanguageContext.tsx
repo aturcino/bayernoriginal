@@ -24,10 +24,10 @@ const translations: Translations = {
 
   // Hero
   'hero.tagline': { en: 'Discover Bavaria', de: 'Bayern entdecken' },
-  'hero.title': { en: "Bavaria's best makers, found for you.", de: 'Bayerns beste Macher, für Sie entdeckt.' },
+  'hero.title': { en: 'Discover the best of Bavaria.', de: 'Entdecken Sie das Beste aus Bayern.' },
   'hero.subtitle': {
-    en: "We find the craftspeople, producers, and artisans behind Bavaria's finest goods — and bring their stories to you.",
-    de: 'Wir finden die Handwerker, Produzenten und Künstler hinter Bayerns feinsten Erzeugnissen — und bringen Ihnen ihre Geschichten näher.',
+    en: 'Authentic products, local makers, Bavarian craftsmanship, food, culture and places — carefully selected by BayernOriginal.',
+    de: 'Authentische Produkte, lokale Macher, bayerisches Handwerk, Genuss, Kultur und Orte — sorgfältig ausgewählt von BayernOriginal.',
   },
   'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
   'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },

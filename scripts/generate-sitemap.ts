@@ -42,6 +42,7 @@ const STATIC_ROUTES: Entry[] = [
   { path: "/guides/spring-travel", changefreq: "monthly", priority: "0.8" },
   { path: "/about", changefreq: "monthly", priority: "0.6" },
   { path: "/for-brands", changefreq: "monthly", priority: "0.6" },
+  { path: "/business-gifts", changefreq: "monthly", priority: "0.7" },
   { path: "/faq", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
