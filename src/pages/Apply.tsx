@@ -21,6 +21,15 @@ const OPPS = [
   ['tourism', 'Tourism', 'Tourismus'],
 ] as const;
 
+const PCATS = [
+  ['food-drink', 'Food & Drink', 'Essen & Trinken'],
+  ['home-design', 'Home & Design', 'Wohnen & Design'],
+  ['fashion', 'Fashion & Accessories', 'Mode & Accessoires'],
+  ['outdoor', 'Outdoor & Lifestyle', 'Outdoor & Lifestyle'],
+  ['kids', 'Kids & Family', 'Kinder & Familie'],
+  ['crafts', 'Traditional Crafts', 'Traditionelles Handwerk'],
+] as const;
+
 const Apply = () => {
   const { language } = useLanguage();
   const de = language === 'de';
@@ -45,11 +54,12 @@ const Apply = () => {
       company: s('company')!, website: s('website'), location: s('location'), region: s('region'), category: s('category'),
       what_you_make: s('what'), main_products: s('products'), price_range: s('price'), shop_url: s('shop'),
       made_where: s('madeWhere'), bavaria_connection: s('connection'), handmade: s('handmade'), independent: s('independent'),
+      product_categories: f.getAll('pcats') as string[], why_fit: s('whyFit'),
       opportunities: [...(f.getAll('opps') as string[]), ...programme],
       contact_name: s('name')!, email: s('email')!, phone: s('phone'), language: de ? 'de' : 'en',
     });
     if (error) return setStatus('error');
-    trackEvent({ name: 'maker_application_submitted', params: { source_page: '/apply' } });
+    trackEvent({ name: 'maker_application_submitted', params: { source_page: '/apply', category: String(f.getAll('pcats')[0] || ''), region: s('region') || '' } });
     setStatus('sent');
   };
 
@@ -87,7 +97,10 @@ const Apply = () => {
       />
       <section className="container-wide max-w-3xl py-12 md:py-20">
         <h1 className="font-display text-3xl md:text-5xl font-semibold mb-4">{L('Become a BayernOriginal Maker', 'BayernOriginal-Macher werden')}</h1>
-        <p className="text-lg text-muted-foreground mb-10">{L('Do you make something exceptional in Bavaria? Tell us about your business.', 'Sie stellen in Bayern etwas Außergewöhnliches her? Erzählen Sie uns von Ihrem Unternehmen.')}</p>
+        <p className="text-lg text-muted-foreground mb-6">{L('Do you make something exceptional in Bavaria? Tell us about your business.', 'Sie stellen in Bayern etwas Außergewöhnliches her? Erzählen Sie uns von Ihrem Unternehmen.')}</p>
+        <div className="border-l-2 border-primary pl-4 mb-10 text-sm text-foreground/85">
+          {L('BayernOriginal is a curated platform. Submission does not guarantee inclusion. We review makers based on authenticity, quality, local connection and editorial fit. Payment is never a condition for, or a guarantee of, selection.', 'BayernOriginal ist eine kuratierte Plattform. Eine Bewerbung garantiert keine Aufnahme. Wir prüfen Macher nach Authentizität, Qualität, regionaler Verbindung und redaktioneller Passung. Eine Zahlung ist weder Voraussetzung noch Garantie für eine Auswahl.')}
+        </div>
 
         {status === 'sent' ? (
           <div role="status" className="border border-border bg-card p-6 flex gap-3">
@@ -110,17 +123,25 @@ const Apply = () => {
                   {REGIONS.map((r) => <option key={r.key} value={r.key}>{de ? r.nameDe : r.nameEn}</option>)}
                 </select>
               </div>
-              {field('category', L('Category', 'Kategorie'))}
             </>)}
+            <fieldset className="border-t border-border pt-6">
+              <legend className="font-display text-xl font-semibold pr-3">{L('Product categories', 'Produktkategorien')}</legend>
+              <div className="grid sm:grid-cols-2 gap-3 mt-4">
+                {PCATS.map(([k, en, d]) => (
+                  <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" name="pcats" value={k} className="h-4 w-4 accent-primary" />{de ? d : en}</label>
+                ))}
+              </div>
+            </fieldset>
             {section(L('Products', 'Produkte'), <>
               <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="what">{L('What do you make?', 'Was stellen Sie her?')}</Label><Textarea id="what" name="what" maxLength={2000} rows={3} /></div>
-              {field('products', L('Main products', 'Hauptprodukte'))}
+              {field('products', L('Your best products', 'Ihre besten Produkte'))}
               {field('price', L('Typical price range', 'Typische Preisspanne'), { max: 100 })}
               {field('shop', L('Online shop URL', 'Onlineshop-URL'), { type: 'url' })}
             </>)}
             {section(L('Bavaria', 'Bayern'), <>
-              {field('madeWhere', L('Where are the products made?', 'Wo werden die Produkte hergestellt?'))}
+              {field('madeWhere', L('Where are the products produced (town, own workshop or partner)?', 'Wo werden die Produkte hergestellt (Ort, eigene Werkstatt oder Partner)?'))}
               <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="connection">{L('How is the business connected to Bavaria?', 'Wie ist das Unternehmen mit Bayern verbunden?')}</Label><Textarea id="connection" name="connection" maxLength={2000} rows={3} /></div>
+              <div className="space-y-1.5 sm:col-span-2"><Label htmlFor="whyFit">{L('Why do you believe you fit BayernOriginal?', 'Warum passen Sie zu BayernOriginal?')}</Label><Textarea id="whyFit" name="whyFit" maxLength={2000} rows={3} /></div>
               {yesNo('handmade', L('Are the products handmade?', 'Sind die Produkte handgemacht?'))}
               {yesNo('independent', L('Is the company independent/family-owned?', 'Ist das Unternehmen unabhängig/familiengeführt?'))}
             </>)}

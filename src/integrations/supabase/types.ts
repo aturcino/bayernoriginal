@@ -212,6 +212,7 @@ export type Database = {
           description_de: string | null
           description_en: string | null
           destination_id: string | null
+          editorial_selected: boolean
           editorial_status: string
           id: string
           is_active: boolean | null
@@ -219,6 +220,8 @@ export type Database = {
           is_featured: boolean | null
           logo_url: string | null
           name: string
+          origin_label: string | null
+          origin_note: string | null
           partner_plan: string
           region: string | null
           region_key: string | null
@@ -231,6 +234,8 @@ export type Database = {
           town: string | null
           updated_at: string | null
           website: string | null
+          why_selected_de: string | null
+          why_selected_en: string | null
         }
         Insert: {
           availability?: string[]
@@ -240,6 +245,7 @@ export type Database = {
           description_de?: string | null
           description_en?: string | null
           destination_id?: string | null
+          editorial_selected?: boolean
           editorial_status?: string
           id?: string
           is_active?: boolean | null
@@ -247,6 +253,8 @@ export type Database = {
           is_featured?: boolean | null
           logo_url?: string | null
           name: string
+          origin_label?: string | null
+          origin_note?: string | null
           partner_plan?: string
           region?: string | null
           region_key?: string | null
@@ -259,6 +267,8 @@ export type Database = {
           town?: string | null
           updated_at?: string | null
           website?: string | null
+          why_selected_de?: string | null
+          why_selected_en?: string | null
         }
         Update: {
           availability?: string[]
@@ -268,6 +278,7 @@ export type Database = {
           description_de?: string | null
           description_en?: string | null
           destination_id?: string | null
+          editorial_selected?: boolean
           editorial_status?: string
           id?: string
           is_active?: boolean | null
@@ -275,6 +286,8 @@ export type Database = {
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string
+          origin_label?: string | null
+          origin_note?: string | null
           partner_plan?: string
           region?: string | null
           region_key?: string | null
@@ -287,6 +300,8 @@ export type Database = {
           town?: string | null
           updated_at?: string | null
           website?: string | null
+          why_selected_de?: string | null
+          why_selected_en?: string | null
         }
         Relationships: [
           {
@@ -882,10 +897,12 @@ export type Database = {
           opportunities: string[]
           phone: string | null
           price_range: string | null
+          product_categories: string[]
           region: string | null
           shop_url: string | null
           website: string | null
           what_you_make: string | null
+          why_fit: string | null
         }
         Insert: {
           bavaria_connection?: string | null
@@ -904,10 +921,12 @@ export type Database = {
           opportunities?: string[]
           phone?: string | null
           price_range?: string | null
+          product_categories?: string[]
           region?: string | null
           shop_url?: string | null
           website?: string | null
           what_you_make?: string | null
+          why_fit?: string | null
         }
         Update: {
           bavaria_connection?: string | null
@@ -926,12 +945,177 @@ export type Database = {
           opportunities?: string[]
           phone?: string | null
           price_range?: string | null
+          product_categories?: string[]
           region?: string | null
           shop_url?: string | null
           website?: string | null
           what_you_make?: string | null
+          why_fit?: string | null
         }
         Relationships: []
+      }
+      maker_candidates: {
+        Row: {
+          application_id: string | null
+          area_type: string | null
+          bavarian_connection: string | null
+          brand_id: string | null
+          category: string | null
+          contact_email: string | null
+          craftsmanship_notes: string | null
+          created_at: string
+          exclusions: string[]
+          founder_info: string | null
+          id: string
+          location: string | null
+          municipality: string | null
+          name: string
+          opportunity_flags: string[]
+          origin_label: string | null
+          override_reason: string | null
+          production_location: string | null
+          products: string | null
+          qc_checks: string[]
+          quality_notes: string | null
+          recommender_reason: string | null
+          regierungsbezirk: string | null
+          region_key: string | null
+          score_authenticity: number | null
+          score_commercial: number | null
+          score_connection: number | null
+          score_distinctiveness: number | null
+          score_identity: number | null
+          score_local: number | null
+          score_quality: number | null
+          score_sustainability: number | null
+          shop_url: string | null
+          short_description: string | null
+          source: string
+          source_urls: string[]
+          status: string
+          story_potential: string | null
+          subcategory: string | null
+          sustainability_notes: string | null
+          updated_at: string
+          verification_notes: string | null
+          website: string | null
+          why_selected: string | null
+        }
+        Insert: {
+          application_id?: string | null
+          area_type?: string | null
+          bavarian_connection?: string | null
+          brand_id?: string | null
+          category?: string | null
+          contact_email?: string | null
+          craftsmanship_notes?: string | null
+          created_at?: string
+          exclusions?: string[]
+          founder_info?: string | null
+          id?: string
+          location?: string | null
+          municipality?: string | null
+          name: string
+          opportunity_flags?: string[]
+          origin_label?: string | null
+          override_reason?: string | null
+          production_location?: string | null
+          products?: string | null
+          qc_checks?: string[]
+          quality_notes?: string | null
+          recommender_reason?: string | null
+          regierungsbezirk?: string | null
+          region_key?: string | null
+          score_authenticity?: number | null
+          score_commercial?: number | null
+          score_connection?: number | null
+          score_distinctiveness?: number | null
+          score_identity?: number | null
+          score_local?: number | null
+          score_quality?: number | null
+          score_sustainability?: number | null
+          shop_url?: string | null
+          short_description?: string | null
+          source?: string
+          source_urls?: string[]
+          status?: string
+          story_potential?: string | null
+          subcategory?: string | null
+          sustainability_notes?: string | null
+          updated_at?: string
+          verification_notes?: string | null
+          website?: string | null
+          why_selected?: string | null
+        }
+        Update: {
+          application_id?: string | null
+          area_type?: string | null
+          bavarian_connection?: string | null
+          brand_id?: string | null
+          category?: string | null
+          contact_email?: string | null
+          craftsmanship_notes?: string | null
+          created_at?: string
+          exclusions?: string[]
+          founder_info?: string | null
+          id?: string
+          location?: string | null
+          municipality?: string | null
+          name?: string
+          opportunity_flags?: string[]
+          origin_label?: string | null
+          override_reason?: string | null
+          production_location?: string | null
+          products?: string | null
+          qc_checks?: string[]
+          quality_notes?: string | null
+          recommender_reason?: string | null
+          regierungsbezirk?: string | null
+          region_key?: string | null
+          score_authenticity?: number | null
+          score_commercial?: number | null
+          score_connection?: number | null
+          score_distinctiveness?: number | null
+          score_identity?: number | null
+          score_local?: number | null
+          score_quality?: number | null
+          score_sustainability?: number | null
+          shop_url?: string | null
+          short_description?: string | null
+          source?: string
+          source_urls?: string[]
+          status?: string
+          story_potential?: string | null
+          subcategory?: string | null
+          sustainability_notes?: string | null
+          updated_at?: string
+          verification_notes?: string | null
+          website?: string | null
+          why_selected?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maker_candidates_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "maker_applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maker_candidates_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maker_candidates_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands_public"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       outbound_clicks: {
         Row: {
@@ -1006,6 +1190,7 @@ export type Database = {
           link_status: string
           name_de: string
           name_en: string
+          origin_label: string | null
           price: number
           region: string | null
           short_description_de: string | null
@@ -1038,6 +1223,7 @@ export type Database = {
           link_status?: string
           name_de: string
           name_en: string
+          origin_label?: string | null
           price: number
           region?: string | null
           short_description_de?: string | null
@@ -1070,6 +1256,7 @@ export type Database = {
           link_status?: string
           name_de?: string
           name_en?: string
+          origin_label?: string | null
           price?: number
           region?: string | null
           short_description_de?: string | null
@@ -1163,12 +1350,14 @@ export type Database = {
           description_de: string | null
           description_en: string | null
           destination_id: string | null
+          editorial_selected: boolean | null
           id: string | null
           is_active: boolean | null
           is_editors_pick: boolean | null
           is_featured: boolean | null
           logo_url: string | null
           name: string | null
+          origin_label: string | null
           partner_plan: string | null
           region: string | null
           region_key: string | null
@@ -1180,6 +1369,8 @@ export type Database = {
           town: string | null
           updated_at: string | null
           website: string | null
+          why_selected_de: string | null
+          why_selected_en: string | null
         }
         Insert: {
           availability?: string[] | null
@@ -1189,12 +1380,14 @@ export type Database = {
           description_de?: string | null
           description_en?: string | null
           destination_id?: string | null
+          editorial_selected?: boolean | null
           id?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
+          origin_label?: never
           partner_plan?: string | null
           region?: string | null
           region_key?: string | null
@@ -1206,6 +1399,8 @@ export type Database = {
           town?: string | null
           updated_at?: string | null
           website?: string | null
+          why_selected_de?: never
+          why_selected_en?: never
         }
         Update: {
           availability?: string[] | null
@@ -1215,12 +1410,14 @@ export type Database = {
           description_de?: string | null
           description_en?: string | null
           destination_id?: string | null
+          editorial_selected?: boolean | null
           id?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
+          origin_label?: never
           partner_plan?: string | null
           region?: string | null
           region_key?: string | null
@@ -1232,6 +1429,8 @@ export type Database = {
           town?: string | null
           updated_at?: string | null
           website?: string | null
+          why_selected_de?: never
+          why_selected_en?: never
         }
         Relationships: [
           {

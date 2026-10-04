@@ -9,6 +9,8 @@ import { NextSteps, type NextStepItem } from '@/components/NextSteps';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ExternalShopDisclosure } from '@/components/ExternalShopDisclosure';
 import { trackEvent } from '@/lib/analytics';
+import { ORIGIN_LABELS, type OriginLabel } from '@/lib/makerScoring';
+import { RecommendMaker } from '@/components/RecommendMaker';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrand, useBrands } from '@/hooks/useBrands';
@@ -107,6 +109,11 @@ const BrandDetail = () => {
     ...(b.badges || []).filter((k) => REASONS[k]).map((k) => REASONS[k][language === 'de' ? 1 : 0]),
     ...((brand as { is_editors_pick?: boolean }).is_editors_pick ? [language === 'de' ? 'Ein BayernOriginal-Tipp der Redaktion' : 'A BayernOriginal editorial pick'] : []),
   ].slice(0, 4);
+  const cur = brand as typeof brand & { origin_label?: string | null; origin_note?: string | null; editorial_selected?: boolean; why_selected_en?: string | null; why_selected_de?: string | null };
+  // Origin shows only when a verification note exists (the public view enforces this too).
+  const origin = cur.origin_label && cur.origin_label in ORIGIN_LABELS && (cur.origin_note === undefined || !!cur.origin_note?.trim())
+    ? ORIGIN_LABELS[cur.origin_label as OriginLabel] : null;
+  const whySelected = cur.editorial_selected ? (language === 'de' ? cur.why_selected_de || cur.why_selected_en : cur.why_selected_en || cur.why_selected_de) : null;
   const infoRow = [brand.region, primaryCategoryName, priceRange].filter(Boolean);
   const makerBadges = (b.badges || []).map((k) => badgeLabel(k, language)).filter(Boolean);
 
@@ -281,12 +288,25 @@ const BrandDetail = () => {
       </section>
 
       {/* B2) WHY WE SELECTED THEM — only data-backed statements */}
-      {selectionReasons.length > 0 && (
+      {(selectionReasons.length > 0 || whySelected) && (
         <section className="container-wide mt-12">
           <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">{language === 'de' ? 'Warum wir sie ausgewählt haben' : 'Why we selected them'}</h2>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {selectionReasons.map((r) => <li key={r} className="border-l-2 border-primary pl-3 text-sm">{r}</li>)}
-          </ul>
+          {whySelected && <p className="max-w-3xl text-foreground/85 leading-relaxed whitespace-pre-line mb-5">{whySelected}</p>}
+          {selectionReasons.length > 0 && (
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {selectionReasons.map((r) => <li key={r} className="border-l-2 border-primary pl-3 text-sm">{r}</li>)}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {origin && (
+        <section className="container-wide mt-10">
+          <h2 className="font-display text-xl md:text-2xl font-semibold mb-3">{language === 'de' ? 'Herkunft' : 'Origin'}</h2>
+          <div className="border-l-2 border-primary pl-4">
+            <p className="font-semibold">{language === 'de' ? origin.de : origin.en}</p>
+            <p className="text-sm text-muted-foreground">{language === 'de' ? origin.noteDe : origin.noteEn}</p>
+          </div>
         </section>
       )}
 
@@ -447,6 +467,7 @@ const BrandDetail = () => {
       )}
 
       <NextSteps items={nextSteps.slice(0, 3)} sourceType="maker" sourceId={brand.slug} className="bg-secondary" />
+      <RecommendMaker />
 
       {/* G) CTA STRIP */}
       <section className="bg-primary text-primary-foreground py-12">
