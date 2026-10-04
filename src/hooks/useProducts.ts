@@ -27,6 +27,8 @@ export interface ProductWithRelations extends Product {
     slug: string;
     name: string;
     logo_url: string | null;
+    website?: string | null;
+    shop_url?: string | null;
     description_en?: string | null;
     description_de?: string | null;
   } | null;
@@ -58,7 +60,9 @@ export function useProducts(options?: UseProductsOptions) {
             id,
             slug,
             name,
-            logo_url
+            logo_url,
+            website,
+            shop_url
           ),
           categories (
             id,

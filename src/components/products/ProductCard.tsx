@@ -37,7 +37,7 @@ export function ProductCard({ product, source, showShopCta = true }: ProductCard
     .map((b) => badgeLabel(b, language))
     .filter(Boolean)
     .slice(0, 2);
-  const canShop = showShopCta && brand && (product.affiliate_url || (brand as { website?: string | null }).website);
+  const canShop = showShopCta && brand && (product.affiliate_url || brand.shop_url || brand.website);
 
   const image = (
     <>
