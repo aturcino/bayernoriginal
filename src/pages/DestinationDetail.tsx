@@ -188,7 +188,7 @@ const DestinationDetail = () => {
   const nextSteps: NextStepItem[] = [];
   if (regionKey && cityMakers.length > 0) {
     nextSteps.push({
-      title: language === 'de' ? `Macher aus ${regionLabel || name}` : `Makers from ${regionLabel || name}`,
+      title: language === 'de' ? `Macher aus ${localizePlace(regionLabel, language) || name}` : `Makers from ${regionLabel || name}`,
       description:
         language === 'de'
           ? 'Alle gelisteten Macher dieser Region an einem Ort entdecken.'
@@ -307,7 +307,7 @@ const DestinationDetail = () => {
           <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
             {makersAreLocal || cityMakers.length === 0
               ? (language === 'de' ? `Macher aus ${name}` : `Makers from ${name}`)
-              : (language === 'de' ? `Macher aus der Region ${regionLabel || ''}` : `Makers from the wider region${regionLabel ? ` · $<Place>{regionLabel}</Place>` : ''}`)}
+              : (language === 'de' ? `Macher aus der Region ${localizePlace(regionLabel, language) || ''}` : `Makers from the wider region${regionLabel ? ` · ${localizePlace(regionLabel, language)}` : ''}`)}
           </h2>
 
           {cityMakers.length > 0 && topCategories.length > 0 && (

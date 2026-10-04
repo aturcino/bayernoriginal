@@ -355,7 +355,7 @@ const BrandDetail = () => {
           <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">{language === 'de' ? 'Standort' : 'Location'}</h2>
           <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[b.town, brand.region].filter(Boolean).join(', ')}</p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
-            {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${brand.region}` : `Makers from ${brand.region}`} →</Link>}
+            {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${localizePlace(brand.region, language)}` : `Makers from ${brand.region}`} →</Link>}
             {linkedDestination && <Link to={`/destinations/${linkedDestination.slug}`} className="text-primary hover:underline">{language === 'de' ? `${linkedDestination.name_de} entdecken` : `Explore ${linkedDestination.name_en}`} →</Link>}
           </div>
         </section>
@@ -412,7 +412,7 @@ const BrandDetail = () => {
           <div className="container-wide">
             <h2 className="font-display text-3xl md:text-4xl font-semibold mb-8">
               {language === 'de'
-                ? `Weitere Macher aus ${brand.region || 'Bayern'}`
+                ? `Weitere Macher aus ${localizePlace(brand.region, language) || 'Bayern'}`
                 : `Other makers from ${brand.region || 'Bavaria'}`}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
