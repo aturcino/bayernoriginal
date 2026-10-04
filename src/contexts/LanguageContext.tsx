@@ -16,7 +16,9 @@ const translations: Translations = {
   'nav.makers': { en: 'Makers', de: 'Macher' },
   'nav.brands': { en: 'Makers', de: 'Macher' },
   'nav.about': { en: 'About', de: 'Über uns' },
-  'nav.forBrands': { en: 'For Brands', de: 'Für Marken' },
+  'nav.forBrands': { en: 'For Business', de: 'Für Unternehmen' },
+  'nav.productsLink': { en: 'Products', de: 'Produkte' },
+  'nav.places': { en: 'Places', de: 'Orte' },
   'nav.search': { en: 'Search', de: 'Suchen' },
   'nav.destinations': { en: 'Regions', de: 'Regionen' },
   'nav.regions': { en: 'Regions', de: 'Regionen' },
@@ -24,15 +26,15 @@ const translations: Translations = {
 
   // Hero
   'hero.tagline': { en: 'Discover Bavaria', de: 'Bayern entdecken' },
-  'hero.title': { en: 'Discover the best of Bavaria.', de: 'Entdecken Sie das Beste aus Bayern.' },
+  'hero.title': { en: "Bavaria's best makers, products & places — found for you.", de: 'Bayerns beste Macher, Produkte & Orte — für Sie entdeckt.' },
   'hero.subtitle': {
-    en: 'Authentic products, local makers, Bavarian craftsmanship, food, culture and places — carefully selected by BayernOriginal.',
-    de: 'Authentische Produkte, lokale Macher, bayerisches Handwerk, Genuss, Kultur und Orte — sorgfältig ausgewählt von BayernOriginal.',
+    en: 'Discover exceptional products, independent makers and authentic places across Bavaria. Curated by BayernOriginal.',
+    de: 'Entdecken Sie außergewöhnliche Produkte, unabhängige Macher und authentische Orte in ganz Bayern. Kuratiert von BayernOriginal.',
   },
   'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
   'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },
   'hero.cta.destinations': { en: 'Explore Places', de: 'Orte entdecken' },
-  'hero.cta.gifts': { en: 'Browse Bavarian Gifts', de: 'Bayerische Geschenke' },
+  'hero.cta.gifts': { en: 'Shop Bavarian Gifts', de: 'Bayerische Geschenke entdecken' },
 
   // Categories
   'categories.title': { en: 'Browse by Category', de: 'Nach Kategorie stöbern' },

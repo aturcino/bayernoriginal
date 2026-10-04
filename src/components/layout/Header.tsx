@@ -20,8 +20,9 @@ export function Header() {
 
   const navLinks = [
     { href: '/makers', label: t('nav.makers') },
+    { href: '/products', label: t('nav.productsLink') },
+    { href: '/destinations', label: t('nav.places') },
     { href: '/blog', label: t('nav.journal') },
-    { href: '/regions', label: t('nav.regions') },
   ];
 
   useEffect(() => {
@@ -63,7 +64,7 @@ export function Header() {
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-7 ml-10 mr-auto">
             {navLinks.map((link) => {
-              const active = location.pathname === link.href;
+              const active = location.pathname === link.href || location.pathname.startsWith(link.href + '/');
               return (
                 <Link
                   key={link.href}
@@ -108,7 +109,7 @@ export function Header() {
 
             {/* For Brands CTA */}
             <Link
-              to="/for-brands"
+              to="/for-business"
               className="hidden md:inline-flex items-center px-4 py-2 text-sm font-medium border border-primary text-primary rounded-sm hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               {t('nav.forBrands')}
@@ -177,7 +178,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              to="/for-brands"
+              to="/for-business"
               onClick={() => setIsMenuOpen(false)}
               className="mt-2 px-3 py-3 text-base font-medium border border-primary text-primary rounded-sm text-center"
             >

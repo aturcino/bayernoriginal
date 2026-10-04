@@ -37,10 +37,24 @@ export type AnalyticsEvent =
         destination_path: string;
       };
     }
+  | { name: 'maker_view'; params: { maker_id: string; maker_name: string; source_page: string } }
+  | { name: 'product_view'; params: { product_id: string; product_name: string; maker_id: string; source_page: string } }
   | {
-      name: 'maker_shop_select';
-      params: { maker_slug: string; maker_name: string; surface: 'maker_header' | 'maker_product' };
+      name: 'outbound_click';
+      params: {
+        maker_id: string;
+        maker_name: string;
+        product_id?: string;
+        product_name?: string;
+        source_page: string;
+        destination_url: string;
+      };
     }
+  | { name: 'gift_collection_view'; params: { collection: string; source_page: string } }
+  | { name: 'business_cta_click'; params: { cta: string; source_page: string } }
+  | { name: 'maker_application_started'; params: { source_page: string } }
+  | { name: 'maker_application_submitted'; params: { source_page: string } }
+  | { name: 'business_enquiry_submitted'; params: { interest: string; source_page: string } }
   | { name: 'newsletter_signup'; params: { surface: 'homepage' } }
   | {
       name: 'next_step_select';

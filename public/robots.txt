@@ -66,6 +66,7 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 User-agent: *
+Disallow: /go/
 Allow: /
 Disallow: /admin
 Disallow: /login

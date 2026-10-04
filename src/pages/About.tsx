@@ -104,7 +104,7 @@ const About = () => {
               <Link to="/makers">{c.ctaDiscover} <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-sm gap-2">
-              <Link to="/for-brands">{c.ctaList} <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/for-business">{c.ctaList} <ArrowRight className="h-4 w-4" /></Link>
             </Button>
           </div>
         </div>

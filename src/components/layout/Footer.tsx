@@ -6,28 +6,28 @@ import { openCookieSettings } from '@/components/consent/CookieBanner';
 export function Footer() {
   const { t, language } = useLanguage();
 
+  const de = language === 'de';
   const discoverLinks = [
     { href: '/makers', label: t('nav.makers') },
-    { href: '/destinations', label: t('nav.regions') },
-    { href: '/products?category=food', label: t('nav.foodDrink') },
+    { href: '/products', label: t('nav.productsLink') },
+    { href: '/gifts', label: de ? 'Geschenke' : 'Gifts' },
+    { href: '/destinations', label: t('nav.places') },
     { href: '/blog', label: t('nav.journal') },
-    { href: '/guides/autumn-hiking', label: language === 'de' ? 'Herbstwandern' : 'Autumn hiking' },
-    { href: '/guides/oktoberfest', label: 'Oktoberfest' },
-    { href: '/guides/advent-gifting', label: language === 'de' ? 'Adventsgeschenke' : 'Advent gifts' },
-    { href: '/guides/spring-travel', label: language === 'de' ? 'Frühlingsreisen' : 'Spring travel' },
+    { href: '/guides/advent-gifting', label: de ? 'Adventsgeschenke' : 'Advent gifts' },
+    { href: '/guides/autumn-hiking', label: de ? 'Herbstwandern' : 'Autumn hiking' },
   ];
 
   const brandLinks = [
-    { href: '/for-brands', label: t('nav.forBrands') },
-    { href: '/business-gifts', label: language === 'de' ? 'Firmengeschenke' : 'Corporate gifts' },
-    { href: '/faq', label: 'FAQ' },
-    { href: 'mailto:contact@bayernoriginal.de', label: 'contact@bayernoriginal.de' },
+    { href: '/apply', label: de ? 'Macher werden' : 'Become a Maker' },
+    { href: '/for-business', label: de ? 'Partner werden' : 'Partner with BayernOriginal' },
+    { href: '/for-business/contact?interest=campaign', label: de ? 'Kampagnen' : 'Campaigns' },
+    { href: '/business-gifts', label: de ? 'Firmengeschenke / B2B' : 'Corporate / B2B' },
   ];
 
   const companyLinks = [
-    { href: '/contact', label: 'Contact' },
-    { href: '/about', label: t('nav.about') },
-    { href: '/blog', label: t('nav.journal') },
+    { href: '/about', label: de ? 'Über BayernOriginal' : 'About BayernOriginal' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/contact', label: de ? 'Kontakt' : 'Contact' },
     { href: '/imprint', label: t('footer.imprint') },
   ];
 
@@ -84,7 +84,7 @@ export function Footer() {
 
           <div>
             <h4 className="font-display font-semibold text-sm mb-4 text-cream uppercase tracking-wider">
-              {t('footer.forBrands')}
+              {de ? 'Für Unternehmen' : 'For Business'}
             </h4>
             <ul className="space-y-3">
               {brandLinks.map((link) => (
@@ -105,7 +105,7 @@ export function Footer() {
 
           <div>
             <h4 className="font-display font-semibold text-sm mb-4 text-cream uppercase tracking-wider">
-              {t('footer.company')}
+              {de ? 'Über uns' : 'About'}
             </h4>
             <ul className="space-y-3">
               {companyLinks.map((link) => (
