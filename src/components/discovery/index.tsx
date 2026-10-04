@@ -1,3 +1,4 @@
+import { localizePlace } from '@/components/Place';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -74,7 +75,7 @@ export function MakerRecommendation({ maker, source, sourceType, position, event
   const { language } = useLanguage();
   const desc = language === 'de' ? maker.description_de : maker.description_en;
   const image = maker.cover_image_url || maker.logo_url;
-  const place = [maker.town, maker.region].filter(Boolean).join(', ');
+  const place = [...new Set([maker.town, ...(maker.region || "").split(", ")].filter(Boolean).map((p) => localizePlace(p, language)))].join(", ");
   return (
     <Link
       to={`/brands/${maker.slug}`}
