@@ -15,6 +15,7 @@ import { useBrand, useBrands } from '@/hooks/useBrands';
 import { useProducts } from '@/hooks/useProducts';
 import { useJournalArticles } from '@/hooks/useJournal';
 import { goPath } from '@/lib/outbound';
+import { recordView } from '@/lib/views';
 import { ProductCard, formatPrice, badgeLabel } from '@/components/products/ProductCard';
 import { useEffect } from 'react';
 import { format } from 'date-fns';
@@ -31,6 +32,7 @@ const BrandDetail = () => {
   const { data: destinations } = useDestinations();
 
   useEffect(() => {
+    if (brand?.id) recordView('maker', brand.id);
     if (brand?.id) trackEvent({ name: 'maker_view', params: { maker_id: brand.id, maker_name: brand.name, source_page: window.location.pathname } });
   }, [brand?.id, brand?.name]);
 
