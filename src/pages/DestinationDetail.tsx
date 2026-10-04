@@ -161,11 +161,16 @@ const DestinationDetail = () => {
     walchensee: { en: 'A turquoise alpine lake — and the makers who quietly work its shores.', de: 'Ein türkisfarbener Bergsee — und die Macher, die still an seinen Ufern arbeiten.' },
     passau: { en: 'A city of three rivers — and the makers along their banks.', de: 'Eine Stadt der drei Flüsse — und die Macher an ihren Ufern.' },
   };
-  const subtitle = SUBTITLES[destination.slug]
-    ? SUBTITLES[destination.slug][language]
-    : language === 'de'
-      ? `${name} — und die Macher, die hier zuhause sind.`
-      : `${name} — and the makers who call it home.`;
+  // Only use maker-claiming subtitles when listed makers are actually based here.
+  const subtitle = !makersAreLocal
+    ? (language === 'de'
+        ? `${name} — und Macher aus der Umgebung.`
+        : `${name} — and makers from the surrounding region.`)
+    : SUBTITLES[destination.slug]
+      ? SUBTITLES[destination.slug][language]
+      : language === 'de'
+        ? `${name} — und die Macher, die hier zuhause sind.`
+        : `${name} — and the makers who call it home.`;
 
   const seoTitle = `${name} — ${language === 'de' ? 'Bayerische Macher & Handwerk' : 'Bavarian Makers & Craft'}`;
   const seoDescription = (language === 'de' ? destination.teaser_de : destination.teaser_en)
