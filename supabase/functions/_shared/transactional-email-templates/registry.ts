@@ -17,7 +17,10 @@ export interface TemplateEntry {
  *   import { template as welcomeTemplate } from './welcome.tsx'
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
+import { template as adminSubmissionAlert } from './admin-submission-alert.tsx'
+
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'admin-submission-alert': adminSubmissionAlert,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }
