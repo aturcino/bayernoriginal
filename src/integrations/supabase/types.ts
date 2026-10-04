@@ -108,17 +108,21 @@ export type Database = {
       }
       brands: {
         Row: {
+          badges: string[]
           cover_image_url: string | null
           created_at: string | null
           description_de: string | null
           description_en: string | null
+          editorial_status: string
           id: string
           is_active: boolean | null
           is_featured: boolean | null
           logo_url: string | null
           name: string
+          partner_plan: string
           region: string | null
           region_key: string | null
+          shop_url: string | null
           slug: string
           story_de: string | null
           story_en: string | null
@@ -128,17 +132,21 @@ export type Database = {
           website: string | null
         }
         Insert: {
+          badges?: string[]
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          editorial_status?: string
           id?: string
           is_active?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name: string
+          partner_plan?: string
           region?: string | null
           region_key?: string | null
+          shop_url?: string | null
           slug: string
           story_de?: string | null
           story_en?: string | null
@@ -148,23 +156,75 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          badges?: string[]
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
           description_en?: string | null
+          editorial_status?: string
           id?: string
           is_active?: boolean | null
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string
+          partner_plan?: string
           region?: string | null
           region_key?: string | null
+          shop_url?: string | null
           slug?: string
           story_de?: string | null
           story_en?: string | null
           subscription_expires_at?: string | null
           subscription_tier?: string | null
           updated_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
+      business_enquiries: {
+        Row: {
+          budget: string | null
+          company: string | null
+          contact_name: string
+          created_at: string
+          desired_date: string | null
+          email: string
+          id: string
+          interest: string | null
+          language: string
+          message: string | null
+          phone: string | null
+          quantity: string | null
+          website: string | null
+        }
+        Insert: {
+          budget?: string | null
+          company?: string | null
+          contact_name: string
+          created_at?: string
+          desired_date?: string | null
+          email: string
+          id?: string
+          interest?: string | null
+          language?: string
+          message?: string | null
+          phone?: string | null
+          quantity?: string | null
+          website?: string | null
+        }
+        Update: {
+          budget?: string | null
+          company?: string | null
+          contact_name?: string
+          created_at?: string
+          desired_date?: string | null
+          email?: string
+          id?: string
+          interest?: string | null
+          language?: string
+          message?: string | null
+          phone?: string | null
+          quantity?: string | null
           website?: string | null
         }
         Relationships: []
@@ -567,15 +627,138 @@ export type Database = {
         }
         Relationships: []
       }
+      maker_applications: {
+        Row: {
+          bavaria_connection: string | null
+          category: string | null
+          company: string
+          contact_name: string
+          created_at: string
+          email: string
+          handmade: string | null
+          id: string
+          independent: string | null
+          language: string
+          location: string | null
+          made_where: string | null
+          main_products: string | null
+          opportunities: string[]
+          phone: string | null
+          price_range: string | null
+          region: string | null
+          shop_url: string | null
+          website: string | null
+          what_you_make: string | null
+        }
+        Insert: {
+          bavaria_connection?: string | null
+          category?: string | null
+          company: string
+          contact_name: string
+          created_at?: string
+          email: string
+          handmade?: string | null
+          id?: string
+          independent?: string | null
+          language?: string
+          location?: string | null
+          made_where?: string | null
+          main_products?: string | null
+          opportunities?: string[]
+          phone?: string | null
+          price_range?: string | null
+          region?: string | null
+          shop_url?: string | null
+          website?: string | null
+          what_you_make?: string | null
+        }
+        Update: {
+          bavaria_connection?: string | null
+          category?: string | null
+          company?: string
+          contact_name?: string
+          created_at?: string
+          email?: string
+          handmade?: string | null
+          id?: string
+          independent?: string | null
+          language?: string
+          location?: string | null
+          made_where?: string | null
+          main_products?: string | null
+          opportunities?: string[]
+          phone?: string | null
+          price_range?: string | null
+          region?: string | null
+          shop_url?: string | null
+          website?: string | null
+          what_you_make?: string | null
+        }
+        Relationships: []
+      }
+      outbound_clicks: {
+        Row: {
+          brand_id: string | null
+          campaign: string | null
+          created_at: string
+          destination_url: string
+          id: string
+          product_id: string | null
+          source_page: string | null
+        }
+        Insert: {
+          brand_id?: string | null
+          campaign?: string | null
+          created_at?: string
+          destination_url: string
+          id?: string
+          product_id?: string | null
+          source_page?: string | null
+        }
+        Update: {
+          brand_id?: string | null
+          campaign?: string | null
+          created_at?: string
+          destination_url?: string
+          id?: string
+          product_id?: string | null
+          source_page?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbound_clicks_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outbound_clicks_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outbound_clicks_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           affiliate_url: string | null
+          badges: string[]
           brand_id: string | null
           category_id: string | null
           created_at: string | null
           currency: string | null
           description_de: string | null
           description_en: string | null
+          gift_eligible: boolean
           id: string
           image_url: string | null
           is_active: boolean | null
@@ -589,12 +772,14 @@ export type Database = {
         }
         Insert: {
           affiliate_url?: string | null
+          badges?: string[]
           brand_id?: string | null
           category_id?: string | null
           created_at?: string | null
           currency?: string | null
           description_de?: string | null
           description_en?: string | null
+          gift_eligible?: boolean
           id?: string
           image_url?: string | null
           is_active?: boolean | null
@@ -608,12 +793,14 @@ export type Database = {
         }
         Update: {
           affiliate_url?: string | null
+          badges?: string[]
           brand_id?: string | null
           category_id?: string | null
           created_at?: string | null
           currency?: string | null
           description_de?: string | null
           description_en?: string | null
+          gift_eligible?: boolean
           id?: string
           image_url?: string | null
           is_active?: boolean | null
@@ -692,6 +879,7 @@ export type Database = {
     Views: {
       brands_public: {
         Row: {
+          badges: string[] | null
           cover_image_url: string | null
           created_at: string | null
           description_de: string | null
@@ -701,8 +889,10 @@ export type Database = {
           is_featured: boolean | null
           logo_url: string | null
           name: string | null
+          partner_plan: string | null
           region: string | null
           region_key: string | null
+          shop_url: string | null
           slug: string | null
           story_de: string | null
           story_en: string | null
@@ -711,6 +901,7 @@ export type Database = {
           website: string | null
         }
         Insert: {
+          badges?: string[] | null
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
@@ -720,8 +911,10 @@ export type Database = {
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
+          partner_plan?: string | null
           region?: string | null
           region_key?: string | null
+          shop_url?: string | null
           slug?: string | null
           story_de?: string | null
           story_en?: string | null
@@ -730,6 +923,7 @@ export type Database = {
           website?: string | null
         }
         Update: {
+          badges?: string[] | null
           cover_image_url?: string | null
           created_at?: string | null
           description_de?: string | null
@@ -739,8 +933,10 @@ export type Database = {
           is_featured?: boolean | null
           logo_url?: string | null
           name?: string | null
+          partner_plan?: string | null
           region?: string | null
           region_key?: string | null
+          shop_url?: string | null
           slug?: string | null
           story_de?: string | null
           story_en?: string | null
