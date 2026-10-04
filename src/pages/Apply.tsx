@@ -50,7 +50,9 @@ const Apply = () => {
     const s = (k: string) => String(f.get(k) ?? '').trim() || null;
     setStatus('sending');
     const programme = params.get('programme') === 'founding' ? ['founding-maker'] : [];
+    const id = crypto.randomUUID();
     const { error } = await supabase.from('maker_applications').insert({
+      id,
       company: s('company')!, website: s('website'), location: s('location'), region: s('region'), category: s('category'),
       what_you_make: s('what'), main_products: s('products'), price_range: s('price'), shop_url: s('shop'),
       made_where: s('madeWhere'), bavaria_connection: s('connection'), handmade: s('handmade'), independent: s('independent'),
@@ -59,6 +61,7 @@ const Apply = () => {
       contact_name: s('name')!, email: s('email')!, phone: s('phone'), language: de ? 'de' : 'en',
     });
     if (error) return setStatus('error');
+    supabase.functions.invoke('notify-maker-submission', { body: { kind: 'application', id } }).catch(() => {});
     trackEvent({ name: 'maker_application_submitted', params: { source_page: '/apply', category: String(f.getAll('pcats')[0] || ''), region: s('region') || '' } });
     setStatus('sent');
   };
