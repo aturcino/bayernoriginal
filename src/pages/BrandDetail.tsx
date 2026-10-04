@@ -353,7 +353,7 @@ const BrandDetail = () => {
       {(brand.region || b.town) && (
         <section className="container-wide py-12 md:py-16">
           <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">{language === 'de' ? 'Standort' : 'Location'}</h2>
-          <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[b.town, brand.region].filter(Boolean).join(', ')}</p>
+          <p className="flex items-center gap-2 text-foreground/85"><MapPin className="h-4 w-4 text-primary" />{[...new Set([b.town, ...(brand.region || "").split(", ")].filter(Boolean).map((p) => localizePlace(p, language)))].join(", ")}</p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
             {regionKey && <Link to={`/makers?region=${regionKey}`} className="text-primary hover:underline">{language === 'de' ? `Macher aus ${localizePlace(brand.region, language)}` : `Makers from ${brand.region}`} →</Link>}
             {linkedDestination && <Link to={`/destinations/${linkedDestination.slug}`} className="text-primary hover:underline">{language === 'de' ? `${linkedDestination.name_de} entdecken` : `Explore ${linkedDestination.name_en}`} →</Link>}
