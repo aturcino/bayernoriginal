@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useState, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
@@ -284,7 +285,7 @@ const DestinationCategory = () => {
                       {dest.region && (
                         <p className="text-xs text-muted-foreground mb-2 flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
-                          {dest.region}
+                          <Place>{dest.region}</Place>
                         </p>
                       )}
                       {teaser && (

@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Loader2, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -83,7 +84,7 @@ export function FeaturedMakers() {
                   {brand.region && (
                     <div className="flex items-center gap-1 text-xs text-muted-foreground">
                       <MapPin className="h-3 w-3" />
-                      <span>{brand.region}</span>
+                      <span><Place>{brand.region}</Place></span>
                     </div>
                   )}
 

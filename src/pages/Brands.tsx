@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { Link, useSearchParams } from 'react-router-dom';
 import { RecommendMaker } from '@/components/RecommendMaker';
 import { MapPin, Search, Loader2, SlidersHorizontal, X } from 'lucide-react';
@@ -354,7 +355,7 @@ const Brands = () => {
                       {brand.region && (
                         <div className="flex items-center gap-1 text-[10px] text-white/80">
                           <MapPin className="h-3 w-3" />
-                          {brand.region}
+                          <Place>{brand.region}</Place>
                         </div>
                       )}
                     </div>
@@ -380,7 +381,7 @@ const Brands = () => {
                     {brand.region && (
                       <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
                         <MapPin className="h-3.5 w-3.5" />
-                        {brand.region}
+                        <Place>{brand.region}</Place>
                       </div>
                     )}
 

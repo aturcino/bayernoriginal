@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -37,7 +38,7 @@ export function MakerOfTheWeek() {
               {maker.name}
             </h2>
             {maker.region && (
-              <span className="badge-region mb-5">{maker.region}</span>
+              <span className="badge-region mb-5"><Place>{maker.region}</Place></span>
             )}
             {description && (
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6 line-clamp-4">

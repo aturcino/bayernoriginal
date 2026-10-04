@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { MapPin, ExternalLink, ArrowRight, Loader2, Package, Store } from 'lucide-react';
@@ -219,7 +220,7 @@ const BrandDetail = () => {
               {brand.region && (
                 <span className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full bg-primary text-primary-foreground">
                   <MapPin className="h-3 w-3" />
-                  {brand.region}
+                  <Place>{brand.region}</Place>
                 </span>
               )}
               {primaryCategoryName && (
@@ -247,7 +248,7 @@ const BrandDetail = () => {
                 {brand.region && (
                   <div className="flex items-center gap-1 text-sm text-muted-foreground mt-0.5">
                     <MapPin className="h-3.5 w-3.5" />
-                    <span className="truncate">{brand.region}</span>
+                    <span className="truncate"><Place>{brand.region}</Place></span>
                   </div>
                 )}
               </div>
@@ -440,7 +441,7 @@ const BrandDetail = () => {
                       {m.region && (
                         <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
                           <MapPin className="h-3 w-3" />
-                          {m.region}
+                          <Place>{m.region}</Place>
                         </div>
                       )}
                       {mDesc && (

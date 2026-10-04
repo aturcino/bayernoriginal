@@ -1,3 +1,4 @@
+import { Place, localizePlace } from '@/components/Place';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -109,7 +110,7 @@ const ProductDetail = () => {
           <div className="flex flex-wrap items-center gap-3 mb-5 text-sm text-muted-foreground">
             {price && <span className="text-lg text-foreground">{price}</span>}
             {category && <span>{category}</span>}
-            {brand?.region && <span>{brand.region}</span>}
+            {brand?.region && <span><Place>{brand.region}</Place></span>}
           </div>
           {badges.length > 0 && <div className="flex flex-wrap gap-1.5 mb-5">{badges.map((b) => <span key={b} className="badge-region">{b}</span>)}</div>}
           {short && <p className="text-foreground/85 leading-relaxed mb-6">{short}</p>}
