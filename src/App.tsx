@@ -44,6 +44,7 @@ const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
 const AdminBrands = lazy(() => import("./pages/admin/BrandsManager"));
 const AdminProducts = lazy(() => import("./pages/admin/ProductsManager"));
 const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
+const AdminCommercial = lazy(() => import("./pages/admin/Commercial"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1 } },
@@ -136,6 +137,14 @@ const App = () => (
               </ProtectedRoute>
             } />
             
+            <Route path="/admin/commercial" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<AdminLoader />}>
+                  <AdminCommercial />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
