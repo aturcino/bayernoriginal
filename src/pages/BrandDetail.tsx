@@ -115,7 +115,7 @@ const BrandDetail = () => {
   const origin = cur.origin_label && cur.origin_label in ORIGIN_LABELS && (cur.origin_note === undefined || !!cur.origin_note?.trim())
     ? ORIGIN_LABELS[cur.origin_label as OriginLabel] : null;
   const whySelected = cur.editorial_selected ? (language === 'de' ? cur.why_selected_de || cur.why_selected_en : cur.why_selected_en || cur.why_selected_de) : null;
-  const infoRow = [brand.region, primaryCategoryName, priceRange].filter(Boolean);
+  const infoRow = [localizePlace(brand.region, language), primaryCategoryName, priceRange].filter(Boolean);
   const makerBadges = (b.badges || []).map((k) => badgeLabel(k, language)).filter(Boolean);
 
   const seoTitle = `${brand.name} — ${language === 'de' ? 'Bayerischer Macher' : 'Bavarian Maker'}`;
@@ -168,7 +168,7 @@ const BrandDetail = () => {
   }
   if (regionKey) {
     nextSteps.push({
-      title: language === 'de' ? `Mehr aus ${brand.region || 'der Region'}` : `More from ${brand.region || 'this region'}`,
+      title: language === 'de' ? `Mehr aus ${localizePlace(brand.region, language) || 'der Region'}` : `More from ${brand.region || 'this region'}`,
       description:
         language === 'de'
           ? 'Weitere unabhängige Macher aus derselben Region kennenlernen.'
