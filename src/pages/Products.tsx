@@ -219,7 +219,7 @@ const Products = () => {
             className={cn('gap-2', showFilters && 'bg-card')}
           >
             <SlidersHorizontal className="h-4 w-4" />
-            Filters
+            {language === 'de' ? 'Filter' : 'Filters'}
             {hasActiveFilters && (
               <span className="w-2 h-2 rounded-full bg-primary" />
             )}

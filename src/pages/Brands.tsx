@@ -331,7 +331,7 @@ const Brands = () => {
                     
                     {isFeatured && (
                       <span className="absolute top-2 right-2 md:top-3 md:right-3 px-1.5 md:px-2 py-0.5 md:py-1 text-[10px] md:text-xs font-medium bg-gold text-charcoal rounded-md">
-                        Featured
+                        {language === 'de' ? 'Empfohlen' : 'Featured'}
                       </span>
                     )}
 
