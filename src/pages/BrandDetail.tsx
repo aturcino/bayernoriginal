@@ -12,7 +12,9 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrand, useBrands } from '@/hooks/useBrands';
 import { useProducts } from '@/hooks/useProducts';
 import { useJournalArticles } from '@/hooks/useJournal';
-import { withMakerUtm } from '@/lib/utm';
+import { goPath } from '@/lib/outbound';
+import { ProductCard, formatPrice, badgeLabel } from '@/components/products/ProductCard';
+import { useEffect } from 'react';
 import { format } from 'date-fns';
 import { de, enUS } from 'date-fns/locale';
 
@@ -24,6 +26,10 @@ const BrandDetail = () => {
   const { data: brandProducts } = useProducts({ brandSlug: id });
   const { data: allBrands } = useBrands();
   const { data: articles } = useJournalArticles();
+
+  useEffect(() => {
+    if (brand?.id) trackEvent({ name: 'maker_view', params: { maker_id: brand.id, maker_name: brand.name, source_page: window.location.pathname } });
+  }, [brand?.id, brand?.name]);
 
   if (brandLoading) {
     return (
@@ -70,7 +76,18 @@ const BrandDetail = () => {
   // Journal — show 2 latest as "stories" (no maker-tag relation yet)
   const journalItems = (articles || []).slice(0, 2);
 
-  const externalUrl = withMakerUtm(brand.website);
+  const b = brand as typeof brand & { shop_url?: string | null; badges?: string[] };
+  const hasExternal = Boolean(b.shop_url || brand.website);
+  const firstShoppable = (brandProducts || []).find((p) => p.affiliate_url);
+  const externalUrl = hasExternal || firstShoppable ? goPath(brand.slug, null, `/brands/${brand.slug}`) : undefined;
+  const prices = (brandProducts || []).map((p) => p.price).filter((p): p is number => !!p && p > 0);
+  const priceRange = prices.length
+    ? prices.length > 1 && Math.min(...prices) !== Math.max(...prices)
+      ? `${formatPrice(Math.min(...prices), 'EUR', language)} – ${formatPrice(Math.max(...prices), 'EUR', language)}`
+      : formatPrice(prices[0], 'EUR', language)
+    : null;
+  const infoRow = [brand.region, primaryCategoryName, priceRange].filter(Boolean);
+  const makerBadges = (b.badges || []).map((k) => badgeLabel(k, language)).filter(Boolean);
 
   const seoTitle = `${brand.name} — ${language === 'de' ? 'Bayerischer Macher' : 'Bavarian Maker'}`;
   const seoDescription =
@@ -214,12 +231,11 @@ const BrandDetail = () => {
                   <a
                     href={externalUrl}
                     target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_header' } })}
-                    data-analytics-event="maker_shop_select"
-                    data-analytics-maker={brand.slug}
+                    rel="noopener nofollow"
                   >
-                    {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
+                    {b.shop_url || (brandProducts || []).length > 0
+                      ? (language === 'de' ? 'Beim Macher kaufen' : 'Shop at Maker')
+                      : (language === 'de' ? 'Website des Machers' : 'Visit Maker Website')}
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
@@ -227,6 +243,13 @@ const BrandDetail = () => {
               </div>
             )}
           </div>
+
+          {(infoRow.length > 0 || makerBadges.length > 0) && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+              {infoRow.length > 0 && <span>{infoRow.join(' · ')}</span>}
+              {makerBadges.map((badge) => <span key={badge} className="badge-region">{badge}</span>)}
+            </div>
+          )}
 
           {description && (
             <p className="mt-4 italic font-display text-base md:text-lg text-foreground/80 leading-snug">
@@ -266,45 +289,9 @@ const BrandDetail = () => {
               {language === 'de' ? 'Aus der Werkstatt' : 'From the workshop'}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {brandProducts.slice(0, 6).map((product) => {
-                const name = language === 'de' ? product.name_de : product.name_en;
-                const desc = language === 'de' ? product.description_de : product.description_en;
-                return (
-                  <article key={product.id} className="group">
-                    <div className="aspect-[4/5] bg-muted overflow-hidden rounded-md mb-4 border border-border">
-                      {product.image_url && (
-                        <img
-                          src={product.image_url}
-                          alt={name}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      )}
-                    </div>
-                    <h3 className="font-display text-xl font-semibold mb-1.5 leading-tight">{name}</h3>
-                    {desc && (
-                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{desc}</p>
-                    )}
-                    {externalUrl && (
-                      <div className="space-y-2">
-                        <a
-                          href={externalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer nofollow"
-                          onClick={() => trackEvent({ name: 'maker_shop_select', params: { maker_slug: brand.slug, maker_name: brand.name, surface: 'maker_product' } })}
-                          data-analytics-event="maker_shop_select"
-                          data-analytics-maker={brand.slug}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                        >
-                          {language === 'de' ? `${brand.name}-Shop besuchen` : `Visit ${brand.name} shop`}
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
-                        <ExternalShopDisclosure />
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
+              {brandProducts.slice(0, 6).map((product) => (
+                <ProductCard key={product.id} product={product} source={`/brands/${brand.slug}`} />
+              ))}
             </div>
           </div>
         </section>
