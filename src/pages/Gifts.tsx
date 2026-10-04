@@ -1,6 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { Loader2, SlidersHorizontal } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { CollectionTile } from '@/components/discovery';
+import { useCollections, collectionProducts, MIN_COLLECTION_PRODUCTS } from '@/hooks/useCollections';
 import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
@@ -36,11 +39,20 @@ const Gifts = () => {
   const [params, setParams] = useSearchParams();
   const active = FILTERS.find((f) => f.key === params.get('collection')) || FILTERS[0];
   const { data: products, isLoading } = useProducts();
+  const { data: collections } = useCollections();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const sort = (['featured', 'newest', 'az'] as const).find((k) => k === params.get('sort')) || 'featured';
 
-  const gifts = useMemo(
-    () => (products || []).filter((p) => (p as { gift_eligible?: boolean }).gift_eligible !== false).filter(active.match),
-    [products, active],
-  );
+  const eligible = useMemo(() => (products || []).filter((p) => p.gift_eligible !== false), [products]);
+  const gifts = useMemo(() => {
+    const list = eligible.filter(active.match);
+    if (sort === 'az') return [...list].sort((a, b) => (de ? a.name_de : a.name_en).localeCompare(de ? b.name_de : b.name_en));
+    if (sort === 'newest') return [...list].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
+    return [...list].sort((a, b) => Number(!!b.is_editors_pick) - Number(!!a.is_editors_pick) || Number(b.is_featured) - Number(a.is_featured));
+  }, [eligible, active, sort, de]);
+  const tiles = (collections || [])
+    .map((c) => ({ c, items: collectionProducts(c, eligible) }))
+    .filter((x) => x.items.length >= MIN_COLLECTION_PRODUCTS);
 
   useEffect(() => {
     trackEvent({ name: 'gift_collection_view', params: { collection: active.key, source_page: '/gifts' } });
@@ -50,7 +62,33 @@ const Gifts = () => {
     const next = new URLSearchParams(params);
     if (key === 'all') next.delete('collection'); else next.set('collection', key);
     setParams(next, { replace: true });
+    setDrawerOpen(false);
   };
+  const setSort = (value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === 'featured') next.delete('sort'); else next.set('sort', value);
+    setParams(next, { replace: true });
+  };
+  const pills = (vertical = false) => (
+    <ul className={cn('flex gap-2', vertical ? 'flex-col' : 'flex-wrap')}>
+      {FILTERS.map((f) => (
+        <li key={f.key}>
+          <button
+            type="button"
+            onClick={() => select(f.key)}
+            aria-pressed={active.key === f.key}
+            className={cn(
+              'px-3.5 py-2 text-sm rounded-sm border transition-colors whitespace-nowrap',
+              vertical && 'w-full text-left',
+              active.key === f.key ? 'bg-primary text-primary-foreground border-primary' : 'bg-background border-border hover:border-primary',
+            )}
+          >
+            {de ? f.de : f.en}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <Layout>
@@ -71,32 +109,33 @@ const Gifts = () => {
           </h1>
           <p className="text-lg text-muted-foreground">
             {de
-              ? 'Vergessen Sie den Souvenirladen. Entdecken Sie authentische Produkte unabhängiger bayerischer Macher.'
-              : 'Forget the souvenir shop. Discover authentic products from independent Bavarian makers.'}
+              ? 'Entdecken Sie authentische Produkte unabhängiger Macher aus ganz Bayern — ausgewählt von BayernOriginal.'
+              : 'Discover authentic products from independent makers across Bavaria — selected by BayernOriginal.'}
           </p>
         </div>
       </section>
 
       <section className="container-wide py-8 md:py-12">
-        <nav aria-label={de ? 'Geschenkkategorien' : 'Gift collections'} className="-mx-4 px-4 overflow-x-auto md:mx-0 md:px-0">
-          <ul className="flex gap-2 md:flex-wrap pb-2">
-            {FILTERS.map((f) => (
-              <li key={f.key} className="shrink-0">
-                <button
-                  type="button"
-                  onClick={() => select(f.key)}
-                  aria-pressed={active.key === f.key}
-                  className={cn(
-                    'px-3.5 py-2 text-sm rounded-sm border transition-colors whitespace-nowrap',
-                    active.key === f.key ? 'bg-primary text-primary-foreground border-primary' : 'bg-background border-border hover:border-primary',
-                  )}
-                >
-                  {de ? f.de : f.en}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="flex items-center justify-between gap-3">
+          <nav aria-label={de ? 'Geschenkkategorien' : 'Gift collections'} className="hidden md:block">{pills()}</nav>
+          <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+            <SheetTrigger asChild>
+              <button type="button" className="md:hidden inline-flex items-center gap-2 border border-border rounded-sm px-3.5 py-2 text-sm">
+                <SlidersHorizontal className="h-4 w-4" />{de ? 'Filter' : 'Filter'}: {de ? active.de : active.en}
+              </button>
+            </SheetTrigger>
+            <SheetContent side="bottom" className="max-h-[80vh] overflow-y-auto">
+              <SheetHeader><SheetTitle>{de ? 'Geschenke filtern' : 'Filter gifts'}</SheetTitle></SheetHeader>
+              <nav aria-label={de ? 'Geschenkkategorien' : 'Gift collections'} className="mt-4">{pills(true)}</nav>
+            </SheetContent>
+          </Sheet>
+          <label className="sr-only" htmlFor="gift-sort">{de ? 'Sortieren' : 'Sort'}</label>
+          <select id="gift-sort" value={sort} onChange={(e) => setSort(e.target.value)} className="shrink-0 border border-border rounded-sm bg-background px-2 py-2 text-sm">
+            <option value="featured">{de ? 'Empfohlen' : 'Featured'}</option>
+            <option value="newest">{de ? 'Neueste' : 'Newest'}</option>
+            <option value="az">A–Z</option>
+          </select>
+        </div>
 
         <div className="mt-8" aria-live="polite">
           {isLoading ? (
@@ -118,12 +157,23 @@ const Gifts = () => {
                 {gifts.length} {de ? (gifts.length === 1 ? 'Produkt' : 'Produkte') : (gifts.length === 1 ? 'product' : 'products')}
               </p>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-                {gifts.map((p) => <ProductCard key={p.id} product={p} source="/gifts" />)}
+                {gifts.map((p, i) => <ProductCard key={p.id} product={p} source="/gifts" position={i + 1} sourceType="gifts" eager={i < 4} />)}
               </div>
             </>
           )}
         </div>
       </section>
+
+      {tiles.length > 0 && (
+        <section className="bg-secondary py-12 md:py-16">
+          <div className="container-wide">
+            <h2 className="font-display text-2xl md:text-3xl font-semibold mb-6">{de ? 'Kuratierte Kollektionen' : 'Curated collections'}</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              {tiles.map(({ c, items }) => <CollectionTile key={c.id} collection={c} image={items[0]?.image_url} count={items.length} />)}
+            </div>
+          </div>
+        </section>
+      )}
     </Layout>
   );
 };

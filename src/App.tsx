@@ -17,6 +17,8 @@ import Apply from "./pages/Apply";
 import BusinessContact from "./pages/BusinessContact";
 import Gifts from "./pages/Gifts";
 import Go from "./pages/Go";
+import ProductDetail from "./pages/ProductDetail";
+import CollectionPage from "./pages/CollectionPage";
 import FAQ from "./pages/FAQ";
 import BusinessGifts from "./pages/BusinessGifts";
 import Contact from "./pages/Contact";
@@ -75,6 +77,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<ProductDetail />} />
+            <Route path="/collections/:slug" element={<CollectionPage />} />
             {/* /brands list is deprecated — /makers is canonical. Client-side redirect (Lovable hosting can't issue real 301s). */}
             <Route path="/brands" element={<Navigate to="/makers" replace />} />
             <Route path="/makers" element={<Brands />} />
