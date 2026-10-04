@@ -62,7 +62,9 @@ export type AnalyticsEvent =
   | { name: 'gift_collection_view'; params: { collection: string; source_page: string } }
   | { name: 'business_cta_click'; params: { cta: string; source_page: string } }
   | { name: 'maker_application_started'; params: { source_page: string } }
-  | { name: 'maker_application_submitted'; params: { source_page: string } }
+  | { name: 'maker_application_submitted'; params: { source_page: string; category?: string; region?: string } }
+  | { name: 'maker_recommendation_submitted'; params: { source_page: string } }
+  | { name: 'maker_contact_click'; params: { maker_id: string; source_page: string } }
   | { name: 'business_enquiry_submitted'; params: { interest: string; source_page: string } }
   | { name: 'newsletter_signup'; params: { surface: 'homepage' } }
   | {

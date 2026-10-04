@@ -412,6 +412,7 @@ const Brands = () => {
           </div>
         )}
       </div>
+      <RecommendMaker />
     </Layout>
   );
 };

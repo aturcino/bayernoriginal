@@ -467,6 +467,7 @@ const BrandDetail = () => {
       )}
 
       <NextSteps items={nextSteps.slice(0, 3)} sourceType="maker" sourceId={brand.slug} className="bg-secondary" />
+      <RecommendMaker />
 
       {/* G) CTA STRIP */}
       <section className="bg-primary text-primary-foreground py-12">
