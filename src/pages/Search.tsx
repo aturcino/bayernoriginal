@@ -20,10 +20,17 @@ interface SearchResult {
   description: string;
   href: string;
   image?: string | null;
+  meta?: string | null;
 }
 
+const STOPWORDS = new Set(['and', 'und', 'the', 'der', 'die', 'das', 'in', 'aus', 'from', 'for', 'für']);
+// Every meaningful word must appear somewhere in the item's fields ("handmade gifts munich").
+// Generic gift words are ignored so they don't exclude everything.
 function includesQuery(values: Array<string | null | undefined>, query: string) {
-  return values.some((value) => value?.toLocaleLowerCase().includes(query));
+  const haystack = values.filter(Boolean).join(' ').toLocaleLowerCase();
+  if (haystack.includes(query)) return true;
+  const words = query.split(/\s+/).filter((w) => w.length > 1 && !STOPWORDS.has(w) && !/^(gift|gifts|geschenk|geschenke)$/.test(w));
+  return words.length > 0 && words.every((w) => haystack.includes(w));
 }
 
 export default function SearchPage() {
@@ -60,6 +67,7 @@ export default function SearchPage() {
         description: (language === 'de' ? maker.description_de : maker.description_en) || maker.region || '',
         href: `/brands/${maker.slug}`,
         image: maker.cover_image_url,
+        meta: [(maker as { town?: string | null }).town, maker.region].filter(Boolean).join(', '),
       }));
     const productResults = (products || [])
       .filter((product) => includesQuery([
@@ -71,14 +79,18 @@ export default function SearchPage() {
         product.categories?.name_en,
         product.categories?.name_de,
         product.region,
+        product.brands_public?.region,
+        ...(product.tags || []),
+        ...(product.badges || []),
       ], normalizedQuery))
       .map((product) => ({
         id: product.slug,
         type: 'product' as const,
         title: language === 'de' ? product.name_de : product.name_en,
         description: (language === 'de' ? product.description_de : product.description_en) || product.brands_public?.name || '',
-        href: product.brands_public ? `/brands/${product.brands_public.slug}` : '/products',
+        href: `/products/${product.slug}`,
         image: product.image_url,
+        meta: product.brands_public?.name,
       }));
     const destinationResults = (destinations || [])
       .filter((destination) => includesQuery([
@@ -99,6 +111,7 @@ export default function SearchPage() {
         description: (language === 'de' ? destination.teaser_de : destination.teaser_en) || destination.region || '',
         href: `/destinations/${destination.slug}`,
         image: destination.image_url,
+        meta: destination.region,
       }));
     const articleResults = (articles || [])
       .filter((article) => includesQuery([
@@ -132,8 +145,8 @@ export default function SearchPage() {
   }, [loading, localSubmission, location.state, normalizedQuery, results.length]);
 
   const labels = language === 'de'
-    ? { title: 'Suche', placeholder: 'Macher, Produkte, Orte und Geschichten suchen', submit: 'Suchen', results: 'Ergebnisse', noResults: 'Keine passenden Ergebnisse gefunden.', guidance: 'Versuchen Sie einen Machernamen, einen Ort oder eine Produktkategorie.', short: 'Geben Sie mindestens zwei Zeichen ein.', loading: 'Suche wird geladen', maker: 'Macher', product: 'Produkt', destination: 'Reiseziel', article: 'Journal' }
-    : { title: 'Search', placeholder: 'Search makers, products, places, and stories', submit: 'Search', results: 'results', noResults: 'No matching results found.', guidance: 'Try a maker name, place, or product category.', short: 'Enter at least two characters.', loading: 'Loading search', maker: 'Maker', product: 'Product', destination: 'Destination', article: 'Journal' };
+    ? { title: 'Suche', placeholder: 'Macher, Produkte, Orte und Geschichten suchen', submit: 'Suchen', results: 'Ergebnisse', noResults: 'Keine passenden Ergebnisse gefunden.', guidance: 'Versuchen Sie einen Machernamen, einen Ort oder eine Produktkategorie.', short: 'Geben Sie mindestens zwei Zeichen ein.', loading: 'Suche wird geladen', maker: 'Macher', product: 'Produkt', destination: 'Ort', article: 'Journal', all: 'Alle', makers: 'Macher', products: 'Produkte', places: 'Orte' }
+    : { title: 'Search', placeholder: 'Search makers, products, places, and stories', submit: 'Search', results: 'results', noResults: 'No matching results found.', guidance: 'Try a maker name, place, or product category.', short: 'Enter at least two characters.', loading: 'Loading search', maker: 'Maker', product: 'Product', destination: 'Place', article: 'Journal', all: 'All', makers: 'Makers', products: 'Products', places: 'Places' };
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -147,6 +160,17 @@ export default function SearchPage() {
     setSearchParams({ q: nextQuery });
   }
 
+  const tabs = [
+    { type: 'all', label: labels.all }, { type: 'maker', label: labels.makers }, { type: 'product', label: labels.products },
+    { type: 'destination', label: labels.places }, { type: 'article', label: labels.article },
+  ] as const;
+  const activeTab = (tabs.find((t) => t.type === searchParams.get('type'))?.type || 'all') as (typeof tabs)[number]['type'];
+  const visibleResults = activeTab === 'all' ? results : results.filter((r) => r.type === activeTab);
+  const setTab = (type: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (type === 'all') next.delete('type'); else next.set('type', type);
+    setSearchParams(next, { replace: true });
+  };
   const icons = { maker: Store, product: Package, destination: MapPin, article: BookOpen };
 
   return (
@@ -196,9 +220,20 @@ export default function SearchPage() {
             </div>
           ) : (
             <>
-              <h2 className="mb-6 font-display text-2xl font-semibold">{results.length} {labels.results}</h2>
+              <div role="tablist" aria-label={labels.title} className="mb-6 flex flex-wrap gap-2">
+                {tabs.map((t) => {
+                  const count = t.type === 'all' ? results.length : results.filter((r) => r.type === t.type).length;
+                  if (t.type !== 'all' && count === 0) return null;
+                  return (
+                    <button key={t.type} role="tab" type="button" aria-selected={activeTab === t.type} onClick={() => setTab(t.type)}
+                      className={`px-3.5 py-1.5 text-sm rounded-sm border ${activeTab === t.type ? 'bg-primary text-primary-foreground border-primary' : 'border-border hover:border-primary'}`}>
+                      {t.label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
               <div className="divide-y divide-border border-y border-border">
-                {results.map((result, index) => {
+                {visibleResults.map((result, index) => {
                   const Icon = icons[result.type];
                   return (
                     <Link
@@ -213,7 +248,7 @@ export default function SearchPage() {
                         {result.image ? <img src={result.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Icon className="h-5 w-5 text-primary" aria-hidden="true" />}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase text-primary">{labels[result.type]}</p>
+                        <p className="text-xs font-semibold uppercase text-primary">{labels[result.type]}{result.meta ? <span className="normal-case font-normal text-muted-foreground"> · {result.meta}</span> : null}</p>
                         <h3 className="truncate font-display text-lg font-semibold group-hover:text-primary">{result.title}</h3>
                         {result.description && <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">{result.description}</p>}
                       </div>
