@@ -22,7 +22,7 @@ const About = () => {
         text: "Every maker on BayernOriginal has been personally reviewed. We don't list everything — we list what's genuinely worth discovering. Some are small independent workshops, others are established Bavarian brands. What they share is a genuine connection to Bavaria and work of real quality. Where a label such as “Made in Bavaria” or “Independent Maker” appears, it is because we could verify it.",
       },
       values: [
-        { icon: MapPin, title: 'Local First', description: 'Every business we list has a genuine connection to Bavaria — makers, producers and brands, never resellers.' },
+        { icon: MapPin, title: 'Rooted in Bavaria', description: 'Every business we list has a genuine connection to Bavaria — makers, producers and brands, never resellers.' },
         { icon: Heart, title: 'Quality Over Quantity', description: 'We carefully curate our selection to feature only the finest Bavarian makers.' },
         { icon: Users, title: 'Community Focused', description: 'We support small workshops and established Bavarian brands alike, helping them reach a wider audience.' },
       ],
@@ -42,7 +42,7 @@ const About = () => {
         text: 'Jeder Macher auf BayernOriginal wurde persönlich geprüft. Wir listen nicht alles — wir listen, was es wirklich wert ist, entdeckt zu werden. Manche sind kleine unabhängige Werkstätten, andere etablierte bayerische Marken. Gemeinsam ist ihnen eine echte Verbindung zu Bayern und Arbeit von hoher Qualität. Ein Label wie „Hergestellt in Bayern“ oder „Unabhängiger Macher“ zeigen wir nur, wenn wir es prüfen konnten.',
       },
       values: [
-        { icon: MapPin, title: 'Lokal zuerst', description: 'Jedes gelistete Unternehmen hat eine echte Verbindung zu Bayern — Macher, Produzenten und Marken, niemals Wiederverkäufer.' },
+        { icon: MapPin, title: 'Verwurzelt in Bayern', description: 'Jedes gelistete Unternehmen hat eine echte Verbindung zu Bayern — Macher, Produzenten und Marken, niemals Wiederverkäufer.' },
         { icon: Heart, title: 'Qualität vor Quantität', description: 'Wir kuratieren unsere Auswahl sorgfältig, um nur die besten bayerischen Macher zu präsentieren.' },
         { icon: Users, title: 'Gemeinschaftsorientiert', description: 'Wir unterstützen kleine Werkstätten ebenso wie etablierte bayerische Marken und helfen ihnen, ein breiteres Publikum zu erreichen.' },
       ],
