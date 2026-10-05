@@ -102,7 +102,6 @@ const BrandDetail = () => {
     'made-in-bavaria': ['Made in Bavaria', 'Hergestellt in Bayern'],
     independent: ['Independent maker', 'Unabhängiger Macher'],
     'bavarian-brand': ['Bavarian Brand', 'Bayerische Marke'],
-    heritage: ['Bavarian Heritage', 'Bayerische Tradition'],
     handmade: ['Handmade products', 'Handgefertigte Produkte'],
     heritage: ['Bavarian heritage and tradition', 'Bayerische Tradition'],
     sustainable: ['Sustainable materials and production', 'Nachhaltige Materialien und Herstellung'],
