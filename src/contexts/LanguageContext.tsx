@@ -28,8 +28,8 @@ const translations: Translations = {
   'hero.tagline': { en: 'Discover Bavaria', de: 'Bayern entdecken' },
   'hero.title': { en: "Bavaria's best makers, products & places — found for you.", de: 'Bayerns beste Macher, Produkte & Orte — für Sie entdeckt.' },
   'hero.subtitle': {
-    en: 'Discover exceptional products, independent makers and authentic places across Bavaria. Curated by BayernOriginal.',
-    de: 'Entdecken Sie außergewöhnliche Produkte, unabhängige Macher und authentische Orte in ganz Bayern. Kuratiert von BayernOriginal.',
+    en: 'A curated platform for discovering exceptional Bavarian makers, producers and brands — and the places behind them.',
+    de: 'Eine kuratierte Plattform für außergewöhnliche bayerische Macher, Produzenten und Marken — und die Orte dahinter.',
   },
   'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
   'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },
@@ -106,8 +106,8 @@ const translations: Translations = {
 
   // Footer
   'footer.tagline': {
-    en: 'An independent editorial platform celebrating authentic Bavarian makers, craft, and culture.',
-    de: 'Eine unabhängige redaktionelle Plattform, die authentische bayerische Macher, Handwerk und Kultur feiert.',
+    en: 'A curated platform for discovering exceptional Bavarian makers, producers and brands.',
+    de: 'Eine kuratierte Plattform für außergewöhnliche bayerische Macher, Produzenten und Marken.',
   },
   'footer.discover': { en: 'Discover', de: 'Entdecken' },
   'footer.forBrands': { en: 'For Brands', de: 'Für Marken' },

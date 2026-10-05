@@ -88,7 +88,7 @@ const Brands = () => {
 
   const TRAIT_LABELS: Record<string, [string, string]> = {
     handmade: ['Handmade', 'Handgemacht'], 'made-in-bavaria': ['Made in Bavaria', 'Made in Bayern'], 'family-business': ['Family Business', 'Familienbetrieb'],
-    sustainable: ['Sustainable', 'Nachhaltig'], heritage: ['Heritage', 'Tradition'], independent: ['Independent', 'Unabhängig'],
+    sustainable: ['Sustainable', 'Nachhaltig'], heritage: ['Heritage', 'Tradition'], independent: ['Independent Maker', 'Unabhängiger Macher'], 'bavarian-brand': ['Bavarian Brand', 'Bayerische Marke'],
     'online-shop': ['Online Shop', 'Onlineshop'], 'physical-store': ['Physical Store', 'Ladengeschäft'], workshop: ['Workshop', 'Werkstatt'], 'corporate-gifting': ['Corporate Gifting', 'Firmengeschenke'],
   };
   // Only offer traits that at least two makers actually have.
@@ -114,8 +114,8 @@ const Brands = () => {
       <SEO 
         title={language === 'de' ? 'Bayerische Macher & Manufakturen' : 'Bavarian Makers & Artisans'}
         description={language === 'de' 
-          ? 'Entdecken Sie unabhängige bayerische Macher, Manufakturen und Produzenten nach Region und Kategorie.'
-          : 'Discover independent Bavarian makers, artisans, and producers by region and category.'
+          ? 'Entdecken Sie bayerische Macher, Manufakturen, Produzenten und Marken nach Region und Kategorie.'
+          : 'Discover Bavarian makers, producers and brands by region and category.'
         }
         url="/makers"
         locale={language === 'de' ? 'de_DE' : 'en_US'}

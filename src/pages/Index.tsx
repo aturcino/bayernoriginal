@@ -21,7 +21,7 @@ const structuredData = {
       "@id": "https://www.bayernoriginal.de/#website",
       "url": "https://www.bayernoriginal.de",
       "name": "BayernOriginal",
-      "description": "An independent editorial platform celebrating authentic Bavarian makers, craft, and culture.",
+      "description": "A curated platform for discovering exceptional Bavarian makers, producers and brands.",
       "inLanguage": ["en", "de"]
     },
     {

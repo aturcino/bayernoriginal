@@ -78,8 +78,8 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     title: { en: 'A Bavarian Advent gift guide', de: 'Bayerischer Geschenkeguide zum Advent' },
     eyebrow: { en: 'Seasonal guide', de: 'Saisonaler Guide' },
     description: {
-      en: 'Thoughtful gifts from independent Bavarian makers, selected for the Advent season.',
-      de: 'Besondere Geschenke unabhängiger bayerischer Macher, ausgewählt für die Adventszeit.',
+      en: 'Thoughtful gifts from Bavarian makers and brands, selected for the Advent season.',
+      de: 'Besondere Geschenke bayerischer Macher und Marken, ausgewählt für die Adventszeit.',
     },
     introduction: {
       en: 'Choose gifts with a clear place and maker behind them, from Nuremberg gingerbread to handmade keepsakes and regional specialties.',
