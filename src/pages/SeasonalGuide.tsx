@@ -238,7 +238,7 @@ const SeasonalGuide = () => {
           <div className="container-wide">
             <h2 className="mb-3">{language === 'de' ? 'Bayern weiter entdecken' : 'Keep exploring Bavaria'}</h2>
             <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
-              {language === 'de' ? 'Finden Sie Reiseziele und unabhängige Macher in allen Regionen.' : 'Find destinations and independent makers across every region.'}
+              {language === 'de' ? 'Finden Sie Reiseziele, Macher und Marken in allen Regionen.' : 'Find destinations, makers and brands across every region.'}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Button asChild><Link to="/destinations">{language === 'de' ? 'Reiseziele' : 'Destinations'}</Link></Button>

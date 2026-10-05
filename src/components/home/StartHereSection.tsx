@@ -26,8 +26,8 @@ export function StartHereSection() {
     {
       title: language === 'de' ? 'Macher finden' : 'Find a Maker',
       description: language === 'de'
-        ? 'Unabhängige Betriebe, Handwerker und Produzenten, ausgewählt von BayernOriginal.'
-        : 'Discover independent businesses, craftspeople and producers selected by BayernOriginal.',
+        ? 'Handwerker, Produzenten und Marken, ausgewählt von BayernOriginal.'
+        : 'Discover craftspeople, producers and brands selected by BayernOriginal.',
       cta: language === 'de' ? 'Macher entdecken' : 'Explore Makers',
       href: '/makers',
       image: featuredMaker?.cover_image_url,
@@ -38,8 +38,8 @@ export function StartHereSection() {
     {
       title: language === 'de' ? 'Ein bayerisches Geschenk finden' : 'Find a Bavarian Gift',
       description: language === 'de'
-        ? 'Authentische Produkte, die man gern mitbringt — von unabhängigen bayerischen Machern.'
-        : 'Discover authentic products worth bringing home — from independent Bavarian makers.',
+        ? 'Authentische Produkte, die man gern mitbringt — von bayerischen Machern und Marken.'
+        : 'Discover authentic products worth bringing home — from Bavarian makers and brands.',
       cta: language === 'de' ? 'Geschenke entdecken' : 'Explore Gifts',
       href: '/gifts',
       image: foodCategory?.image_url,

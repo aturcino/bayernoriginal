@@ -19,12 +19,12 @@ const About = () => {
       },
       how: {
         title: 'How we choose makers',
-        text: "Every maker on BayernOriginal has been personally reviewed. We don't list everything — we list what's genuinely worth discovering. Our standards: made in Bavaria, independently owned, exceptional in their craft.",
+        text: "Every maker on BayernOriginal has been personally reviewed. We don't list everything — we list what's genuinely worth discovering. Some are small independent workshops, others are established Bavarian brands. What they share is a genuine connection to Bavaria and work of real quality. Where a label such as “Made in Bavaria” or “Independent Maker” appears, it is because we could verify it.",
       },
       values: [
-        { icon: MapPin, title: 'Local First', description: 'Every maker on our platform works in Bavaria — local craftspeople and producers, never resellers.' },
+        { icon: MapPin, title: 'Local First', description: 'Every business we list has a genuine connection to Bavaria — makers, producers and brands, never resellers.' },
         { icon: Heart, title: 'Quality Over Quantity', description: 'We carefully curate our selection to feature only the finest Bavarian makers.' },
-        { icon: Users, title: 'Community Focused', description: 'We support small and medium sized businesses and independent makers, helping them reach a wider audience.' },
+        { icon: Users, title: 'Community Focused', description: 'We support small workshops and established Bavarian brands alike, helping them reach a wider audience.' },
       ],
       ctaDiscover: 'Discover the makers',
       ctaList: 'List your brand',
@@ -39,12 +39,12 @@ const About = () => {
       },
       how: {
         title: 'Wie wir Macher auswählen',
-        text: 'Jeder Macher auf BayernOriginal wurde persönlich geprüft. Wir listen nicht alles — wir listen, was es wirklich wert ist, entdeckt zu werden. Unsere Standards: in Bayern hergestellt, unabhängig, herausragend im Handwerk.',
+        text: 'Jeder Macher auf BayernOriginal wurde persönlich geprüft. Wir listen nicht alles — wir listen, was es wirklich wert ist, entdeckt zu werden. Manche sind kleine unabhängige Werkstätten, andere etablierte bayerische Marken. Gemeinsam ist ihnen eine echte Verbindung zu Bayern und Arbeit von hoher Qualität. Ein Label wie „Hergestellt in Bayern“ oder „Unabhängiger Macher“ zeigen wir nur, wenn wir es prüfen konnten.',
       },
       values: [
-        { icon: MapPin, title: 'Lokal zuerst', description: 'Jeder Macher auf unserer Plattform arbeitet in Bayern — lokale Handwerker und Produzenten, niemals Wiederverkäufer.' },
+        { icon: MapPin, title: 'Lokal zuerst', description: 'Jedes gelistete Unternehmen hat eine echte Verbindung zu Bayern — Macher, Produzenten und Marken, niemals Wiederverkäufer.' },
         { icon: Heart, title: 'Qualität vor Quantität', description: 'Wir kuratieren unsere Auswahl sorgfältig, um nur die besten bayerischen Macher zu präsentieren.' },
-        { icon: Users, title: 'Gemeinschaftsorientiert', description: 'Wir unterstützen kleine und mittelständische Unternehmen und unabhängige Macher und helfen ihnen, ein breiteres Publikum zu erreichen.' },
+        { icon: Users, title: 'Gemeinschaftsorientiert', description: 'Wir unterstützen kleine Werkstätten ebenso wie etablierte bayerische Marken und helfen ihnen, ein breiteres Publikum zu erreichen.' },
       ],
       ctaDiscover: 'Macher entdecken',
       ctaList: 'Marke eintragen',
@@ -58,8 +58,8 @@ const About = () => {
       <SEO
         title={language === 'de' ? 'Über uns' : 'About'}
         description={language === 'de'
-          ? 'Die persönliche Geschichte hinter BayernOriginal — und wie wir Bayerns außergewöhnlichste Macher auswählen.'
-          : 'The personal story behind BayernOriginal — and how we choose Bavaria’s most extraordinary makers.'
+          ? 'Die Geschichte hinter BayernOriginal, einer kuratierten Plattform für bayerische Macher, Produzenten und Marken — und wie wir auswählen.'
+          : 'The story behind BayernOriginal, a curated platform for exceptional Bavarian makers, producers and brands — and how we choose them.'
         }
         url="/about"
         locale={language === 'de' ? 'de_DE' : 'en_US'}

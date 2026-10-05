@@ -101,6 +101,8 @@ const BrandDetail = () => {
   const REASONS: Record<string, [string, string]> = {
     'made-in-bavaria': ['Made in Bavaria', 'Hergestellt in Bayern'],
     independent: ['Independent maker', 'Unabhängiger Macher'],
+    'bavarian-brand': ['Bavarian Brand', 'Bayerische Marke'],
+    heritage: ['Bavarian Heritage', 'Bayerische Tradition'],
     handmade: ['Handmade products', 'Handgefertigte Produkte'],
     heritage: ['Bavarian heritage and tradition', 'Bayerische Tradition'],
     sustainable: ['Sustainable materials and production', 'Nachhaltige Materialien und Herstellung'],
@@ -171,8 +173,8 @@ const BrandDetail = () => {
       title: language === 'de' ? `Mehr aus ${localizePlace(brand.region, language) || 'der Region'}` : `More from ${brand.region || 'this region'}`,
       description:
         language === 'de'
-          ? 'Weitere unabhängige Macher aus derselben Region kennenlernen.'
-          : 'Meet other independent makers from the same region.',
+          ? 'Weitere Macher und Marken aus derselben Region kennenlernen.'
+          : 'Meet other makers and brands from the same region.',
       href: `/makers?region=${regionKey}`,
       icon: MapPin,
       contentType: 'maker',

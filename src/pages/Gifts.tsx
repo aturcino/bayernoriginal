@@ -95,8 +95,8 @@ const Gifts = () => {
       <SEO
         title={de ? 'Bayerische Geschenke — Authentische Produkte aus Bayern' : 'Bavarian Gifts — Authentic Products from Bavaria'}
         description={de
-          ? 'Authentische bayerische Geschenke von unabhängigen Machern. Kuratierte Spezialitäten, Handwerk und Design — direkt beim Hersteller kaufen.'
-          : 'Discover authentic Bavarian gifts from independent makers. Curated food, craft and design — bought directly from the people who make them.'}
+          ? 'Authentische bayerische Geschenke von bayerischen Machern, Produzenten und Marken. Kuratierte Spezialitäten, Handwerk und Design — direkt beim Hersteller kaufen.'
+          : 'Discover authentic Bavarian gifts from Bavarian makers, producers and brands. Curated food, craft and design — bought directly from the businesses behind them.'}
         url="/gifts"
         locale={de ? 'de_DE' : 'en_US'}
       />
@@ -109,8 +109,8 @@ const Gifts = () => {
           </h1>
           <p className="text-lg text-muted-foreground">
             {de
-              ? 'Entdecken Sie authentische Produkte unabhängiger Macher aus ganz Bayern — ausgewählt von BayernOriginal.'
-              : 'Discover authentic products from independent makers across Bavaria — selected by BayernOriginal.'}
+              ? 'Entdecken Sie authentische Produkte bayerischer Macher, Produzenten und Marken — ausgewählt von BayernOriginal.'
+              : 'Discover authentic products from makers, producers and brands across Bavaria — selected by BayernOriginal.'}
           </p>
         </div>
       </section>

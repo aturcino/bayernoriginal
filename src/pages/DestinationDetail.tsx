@@ -35,17 +35,18 @@ const DestinationDetail = () => {
   const regionKey = destination?.region_key;
   const regionLabel = destination?.region || (regionKey ? REGIONS.find((r) => r.key === regionKey)?.[language === 'de' ? 'nameDe' : 'nameEn'] : null);
 
-  // Prefer makers whose stated location names this destination; otherwise fall back
-  // to makers from the wider region and label them as such (never claim they are local).
+  // "Makers in <place>": explicit destination link, or the maker's town equals the place exactly.
+  // Otherwise fall back to makers sharing the region key, labelled "from the region".
+  // Never infer from loose text matches or proximity.
   const { cityMakers, makersAreLocal } = useMemo(() => {
     if (!allBrands || !destination) return { cityMakers: [], makersAreLocal: false };
     const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ue/g, 'u').replace(/[^a-z]/g, '');
-    const names = [destination.name_en, destination.name_de, destination.slug].filter(Boolean).map((n) => norm(String(n)));
-    const linked = allBrands.filter((b) => (b as { destination_id?: string | null }).destination_id === destination.id);
-    if (linked.length > 0) return { cityMakers: linked, makersAreLocal: true };
+    const names = new Set([destination.name_en, destination.name_de, destination.slug].filter(Boolean).map((n) => norm(String(n))));
     const local = allBrands.filter((b) => {
-      const loc = norm(b.region || '');
-      return loc.length > 0 && names.some((n) => n.length > 2 && loc.includes(n));
+      const bb = b as { destination_id?: string | null; town?: string | null; region?: string | null };
+      if (bb.destination_id) return bb.destination_id === destination.id;
+      const town = bb.town || (bb.region || '').split(',')[0];
+      return !!town && names.has(norm(town));
     });
     if (local.length > 0) return { cityMakers: local, makersAreLocal: true };
     if (!regionKey) return { cityMakers: [], makersAreLocal: false };

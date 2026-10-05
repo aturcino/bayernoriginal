@@ -26,6 +26,7 @@ const BADGE_LABELS: Record<string, { en: string; de: string }> = {
   handmade: { en: 'Handmade', de: 'Handgemacht' },
   premium: { en: 'Premium', de: 'Premium' },
   independent: { en: 'Independent Maker', de: 'Unabhängiger Macher' },
+  'bavarian-brand': { en: 'Bavarian Brand', de: 'Bayerische Marke' },
   heritage: { en: 'Bavarian Heritage', de: 'Bayerische Tradition' },
   sustainable: { en: 'Sustainable', de: 'Nachhaltig' },
   'family-business': { en: 'Family Business', de: 'Familienbetrieb' },
