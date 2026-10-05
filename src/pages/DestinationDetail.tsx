@@ -150,7 +150,7 @@ const DestinationDetail = () => {
     munich: { en: "Bavaria's capital — and the makers who call it home.", de: 'Bayerns Hauptstadt — und die Macher, die sie ihr Zuhause nennen.' },
     tegernsee: { en: "Bavaria's most beloved alpine lake — and the makers on its shores.", de: 'Bayerns beliebtester Alpensee — und die Macher an seinen Ufern.' },
     'garmisch-partenkirchen': { en: 'At the foot of the Zugspitze — where Alpine craft lives.', de: 'Am Fuß der Zugspitze — wo alpines Handwerk zuhause ist.' },
-    nuremberg: { en: "Franconia's medieval heart — and its fiercely independent makers.", de: 'Frankens mittelalterliches Herz — und seine eigenwilligen Macher.' },
+    nuremberg: { en: "Franconia's medieval heart — and its makers.", de: 'Frankens mittelalterliches Herz — und seine eigenwilligen Macher.' },
     wuerzburg: { en: 'The gateway to Franconian wine country — and the craftspeople who shape it.', de: 'Das Tor zum fränkischen Weinland — und die Handwerker, die es prägen.' },
     chiemsee: { en: 'Lakes, mountains, dairy — and the makers who call this valley home.', de: 'Seen, Berge, Milchwirtschaft — und die Macher, die dieses Tal ihr Zuhause nennen.' },
     augsburg: { en: 'A Renaissance trading city — and the makers carrying its craft forward.', de: 'Eine Renaissance-Handelsstadt — und die Macher, die ihr Handwerk weitertragen.' },
@@ -184,8 +184,8 @@ const DestinationDetail = () => {
   const seoTitle = `${name} — ${language === 'de' ? 'Bayerische Macher & Handwerk' : 'Bavarian Makers & Craft'}`;
   const seoDescription = (language === 'de' ? destination.teaser_de : destination.teaser_en)
     || (language === 'de'
-      ? `Entdecken Sie ${name}: unabhängige bayerische Macher, Märkte und Handwerk auf BayernOriginal.`
-      : `Discover ${name}: independent Bavarian makers, markets, and craft on BayernOriginal.`);
+      ? `Entdecken Sie ${name}: bayerische Macher, Produzenten und Marken auf BayernOriginal.`
+      : `Discover ${name}: Bavarian makers, producers and brands on BayernOriginal.`);
   const nextSteps: NextStepItem[] = [];
   if (regionKey && cityMakers.length > 0) {
     nextSteps.push({
@@ -205,8 +205,8 @@ const DestinationDetail = () => {
       title: language === 'de' ? 'Weitere Orte in Bayern' : 'More places in Bavaria',
       description:
         language === 'de'
-          ? 'Weitere Reiseziele mit regionalem Handwerk und unabhängigen Machern.'
-          : 'Discover more destinations through regional craft and independent makers.',
+          ? 'Weitere Reiseziele mit regionalem Handwerk, Produzenten und Marken.'
+          : 'Discover more destinations through regional craft, producers and brands.',
       href: '/destinations',
       icon: MapPin,
       contentType: 'destination',
@@ -307,8 +307,8 @@ const DestinationDetail = () => {
         <div className="container-wide">
           <h2 className="font-display text-3xl md:text-4xl font-semibold mb-6">
             {makersAreLocal || cityMakers.length === 0
-              ? (language === 'de' ? `Macher aus ${name}` : `Makers from ${name}`)
-              : (language === 'de' ? `Macher aus der Region ${localizePlace(regionLabel, language) || ''}` : `Makers from the wider region${regionLabel ? ` · ${localizePlace(regionLabel, language)}` : ''}`)}
+              ? (language === 'de' ? `Macher in ${name}` : `Makers in ${name}`)
+              : (language === 'de' ? `Macher aus der Region${regionLabel ? ` · ${localizePlace(regionLabel, language)}` : ''}` : `Makers from the region${regionLabel ? ` · ${localizePlace(regionLabel, language)}` : ''}`)}
           </h2>
 
           {cityMakers.length > 0 && topCategories.length > 0 && (
