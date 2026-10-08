@@ -12,7 +12,7 @@ interface Translations {
 const translations: Translations = {
   // Navigation
   'nav.home': { en: 'Home', de: 'Startseite' },
-  'nav.products': { en: 'Makers', de: 'Macher' },
+  'nav.products': { en: 'Products', de: 'Produkte' },
   'nav.makers': { en: 'Makers', de: 'Macher' },
   'nav.brands': { en: 'Makers', de: 'Macher' },
   'nav.about': { en: 'About', de: 'Über uns' },

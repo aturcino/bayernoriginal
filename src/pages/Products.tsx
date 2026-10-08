@@ -135,7 +135,7 @@ const Products = () => {
               {t('nav.products')}
             </h1>
             <p className="text-sm text-muted-foreground">
-              {filteredProducts.length} {t('common.products').toLowerCase()}
+              {filteredProducts.length} {language === 'de' ? 'Produkte' : t('common.products').toLowerCase()}
             </p>
           </div>
           
