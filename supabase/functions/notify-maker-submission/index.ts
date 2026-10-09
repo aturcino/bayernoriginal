@@ -67,6 +67,13 @@ Deno.serve(async (req) => {
       idempotencyKey: `admin-submission-alert-${id}`,
     })
   } catch (e) {
+    const code = (e as { code?: string }).code
+    // Domain not yet verified / emails disabled: the submission is already saved,
+    // so report it as skipped instead of failing the visitor's request.
+    if (code === 'domain_not_verified' || code === 'emails_disabled') {
+      console.warn('email skipped:', code)
+      return json({ ok: true, emailed: false, reason: code })
+    }
     console.error('send failed', (e as Error).message)
     return json({ error: 'send failed' }, 500)
   }
