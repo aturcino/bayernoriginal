@@ -13,6 +13,7 @@ import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useJournalArticles } from '@/hooks/useJournal';
 import { getDestinationImage } from '@/data/destinationImages';
+import { makersForDestination, makersInRegion } from '@/lib/destinationMakers';
 import { REGIONS } from '@/data/regions';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { Loader2, MapPin, ArrowRight, BookOpen, Store } from 'lucide-react';
@@ -178,7 +179,7 @@ const DestinationDetail = () => {
       ? `Entdecken Sie ${name}: bayerische Macher, Produzenten und Marken auf BayernOriginal.`
       : `Discover ${name}: Bavarian makers, producers and brands on BayernOriginal.`);
   const nextSteps: NextStepItem[] = [];
-  if (regionKey && cityMakers.length > 0) {
+  if (regionKey && regionCount > 0) {
     nextSteps.push({
       title: language === 'de' ? `Macher aus ${localizePlace(regionLabel, language) || name}` : `Makers from ${regionLabel || name}`,
       description:
@@ -378,12 +379,21 @@ const DestinationDetail = () => {
             <div className="bg-card border border-border rounded-md p-8 text-center">
               <p className="text-muted-foreground">
                 {language === 'de'
-                  ? 'Noch keine Macher hier gelistet — '
-                  : 'No makers listed here yet — '}
-                <Link to="/for-business" className="text-primary font-medium hover:underline">
-                  {language === 'de' ? 'Seien Sie der Erste →' : 'Be the first →'}
-                </Link>
+                  ? `Wir haben noch keine Macher mit Sitz in ${name} gelistet.`
+                  : `We haven't listed any makers based in ${name} yet.`}
               </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+                {regionKey && regionCount > 0 && (
+                  <Link to={`/makers?region=${regionKey}`} className="text-primary font-medium hover:underline">
+                    {language === 'de'
+                      ? `${regionCount} Macher aus der Region ${localizePlace(regionLabel, language) || ''} ansehen →`
+                      : `See ${regionCount} maker${regionCount === 1 ? '' : 's'} from the wider region${regionLabel ? ` (${regionLabel})` : ''} →`}
+                  </Link>
+                )}
+                <Link to="/apply" className="text-primary font-medium hover:underline">
+                  {language === 'de' ? 'Sie sind Macher hier? Bewerben →' : 'Are you a maker here? Apply →'}
+                </Link>
+              </div>
             </div>
           )}
         </div>
