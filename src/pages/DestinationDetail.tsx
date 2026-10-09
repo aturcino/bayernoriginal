@@ -13,6 +13,7 @@ import { useBrands } from '@/hooks/useBrands';
 import { useCategories } from '@/hooks/useCategories';
 import { useJournalArticles } from '@/hooks/useJournal';
 import { getDestinationImage } from '@/data/destinationImages';
+import { makersForDestination, makersInRegion } from '@/lib/destinationMakers';
 import { REGIONS } from '@/data/regions';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { Loader2, MapPin, ArrowRight, BookOpen, Store } from 'lucide-react';
@@ -36,21 +37,12 @@ const DestinationDetail = () => {
   const regionLabel = destination?.region || (regionKey ? REGIONS.find((r) => r.key === regionKey)?.[language === 'de' ? 'nameDe' : 'nameEn'] : null);
 
   // "Makers in <place>": explicit destination link, or the maker's town equals the place exactly.
-  // Otherwise fall back to makers sharing the region key, labelled "from the region".
-  // Never infer from loose text matches or proximity.
-  const { cityMakers, makersAreLocal } = useMemo(() => {
-    if (!allBrands || !destination) return { cityMakers: [], makersAreLocal: false };
-    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ue/g, 'u').replace(/[^a-z]/g, '');
-    const names = new Set([destination.name_en, destination.name_de, destination.slug].filter(Boolean).map((n) => norm(String(n))));
-    const local = allBrands.filter((b) => {
-      const bb = b as { destination_id?: string | null; town?: string | null; region?: string | null };
-      if (bb.destination_id) return bb.destination_id === destination.id;
-      const town = bb.town || (bb.region || '').split(',')[0];
-      return !!town && names.has(norm(town));
-    });
-    if (local.length > 0) return { cityMakers: local, makersAreLocal: true };
-    if (!regionKey) return { cityMakers: [], makersAreLocal: false };
-    return { cityMakers: allBrands.filter((b) => (b as any).region_key === regionKey), makersAreLocal: false };
+  // No region-wide fallback list: that showed identical makers on unrelated places.
+  // Region makers are only offered as a labelled link to the maker directory.
+  const { cityMakers, makersAreLocal, regionCount } = useMemo(() => {
+    if (!allBrands || !destination) return { cityMakers: [], makersAreLocal: false, regionCount: 0 };
+    const local = makersForDestination(allBrands as any[], destination as any) as typeof allBrands;
+    return { cityMakers: local, makersAreLocal: true, regionCount: makersInRegion(allBrands as any[], regionKey).length };
   }, [allBrands, destination, regionKey]);
 
   const filteredMakers = useMemo(() => {
@@ -187,7 +179,7 @@ const DestinationDetail = () => {
       ? `Entdecken Sie ${name}: bayerische Macher, Produzenten und Marken auf BayernOriginal.`
       : `Discover ${name}: Bavarian makers, producers and brands on BayernOriginal.`);
   const nextSteps: NextStepItem[] = [];
-  if (regionKey && cityMakers.length > 0) {
+  if (regionKey && regionCount > 0) {
     nextSteps.push({
       title: language === 'de' ? `Macher aus ${localizePlace(regionLabel, language) || name}` : `Makers from ${regionLabel || name}`,
       description:
@@ -387,12 +379,21 @@ const DestinationDetail = () => {
             <div className="bg-card border border-border rounded-md p-8 text-center">
               <p className="text-muted-foreground">
                 {language === 'de'
-                  ? 'Noch keine Macher hier gelistet — '
-                  : 'No makers listed here yet — '}
-                <Link to="/for-business" className="text-primary font-medium hover:underline">
-                  {language === 'de' ? 'Seien Sie der Erste →' : 'Be the first →'}
-                </Link>
+                  ? `Wir haben noch keine Macher mit Sitz in ${name} gelistet.`
+                  : `We haven't listed any makers based in ${name} yet.`}
               </p>
+              <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+                {regionKey && regionCount > 0 && (
+                  <Link to={`/makers?region=${regionKey}`} className="text-primary font-medium hover:underline">
+                    {language === 'de'
+                      ? `${regionCount} Macher aus der Region ${localizePlace(regionLabel, language) || ''} ansehen →`
+                      : `See ${regionCount} maker${regionCount === 1 ? '' : 's'} from the wider region${regionLabel ? ` (${regionLabel})` : ''} →`}
+                  </Link>
+                )}
+                <Link to="/apply" className="text-primary font-medium hover:underline">
+                  {language === 'de' ? 'Sie sind Macher hier? Bewerben →' : 'Are you a maker here? Apply →'}
+                </Link>
+              </div>
             </div>
           )}
         </div>
