@@ -364,48 +364,72 @@ export type Database = {
       business_gift_enquiries: {
         Row: {
           budget_per_person: string | null
-          company: string
+          company: string | null
+          confirmed_price: string | null
           contact_name: string
           created_at: string
           custom_branding: boolean
           delivery_date: string | null
           delivery_location: string | null
+          delivery_preference: string | null
           email: string
+          gift_concept: string | null
           id: string
+          internal_notes: string | null
           language: string
           message: string | null
           occasion: string | null
+          personalisation: string[]
+          phone: string | null
           recipients: number | null
+          status: string
+          updated_at: string
         }
         Insert: {
           budget_per_person?: string | null
-          company: string
+          company?: string | null
+          confirmed_price?: string | null
           contact_name: string
           created_at?: string
           custom_branding?: boolean
           delivery_date?: string | null
           delivery_location?: string | null
+          delivery_preference?: string | null
           email: string
+          gift_concept?: string | null
           id?: string
+          internal_notes?: string | null
           language?: string
           message?: string | null
           occasion?: string | null
+          personalisation?: string[]
+          phone?: string | null
           recipients?: number | null
+          status?: string
+          updated_at?: string
         }
         Update: {
           budget_per_person?: string | null
-          company?: string
+          company?: string | null
+          confirmed_price?: string | null
           contact_name?: string
           created_at?: string
           custom_branding?: boolean
           delivery_date?: string | null
           delivery_location?: string | null
+          delivery_preference?: string | null
           email?: string
+          gift_concept?: string | null
           id?: string
+          internal_notes?: string | null
           language?: string
           message?: string | null
           occasion?: string | null
+          personalisation?: string[]
+          phone?: string | null
           recipients?: number | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
