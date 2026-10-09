@@ -3,12 +3,12 @@ import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from
 import type { TemplateEntry } from './registry.ts'
 
 interface Props {
-  kind?: 'application' | 'recommendation' | 'gift'
+  kind?: 'application' | 'recommendation' | 'gift' | 'business'
   name?: string
   fields?: { label: string; value: string }[]
 }
 
-const TITLES: Record<string, string> = { application: 'New maker application', recommendation: 'New maker suggestion', gift: 'New corporate gift enquiry' }
+const TITLES: Record<string, string> = { application: 'New maker application', recommendation: 'New maker suggestion', gift: 'New corporate gift enquiry', business: 'New business enquiry' }
 
 const AdminSubmissionAlert = ({ kind = 'application', name, fields = [] }: Props) => {
   const title = TITLES[kind] ?? TITLES.application
@@ -29,7 +29,7 @@ const AdminSubmissionAlert = ({ kind = 'application', name, fields = [] }: Props
             </Section>
           ))}
           <Hr style={hr} />
-          <Text style={footer}>{kind === 'gift' ? 'Review it in the admin area under Gift Enquiries.' : 'Review it in the admin area under Maker Pipeline.'}</Text>
+          <Text style={footer}>{kind === 'gift' ? 'Review it in the admin area under Gift Enquiries.' : kind === 'business' ? 'Review it in the admin area under Business Enquiries.' : 'Review it in the admin area under Maker Pipeline.'}</Text>
         </Container>
       </Body>
     </Html>
