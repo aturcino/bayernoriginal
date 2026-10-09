@@ -38,6 +38,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { href: '/admin/commercial', label: 'Commercial', icon: BarChart3 },
     { href: '/admin/makers', label: 'Maker Pipeline', icon: Sprout },
     { href: '/admin/gifts', label: 'Gift Enquiries', icon: Gift },
+    { href: '/admin/enquiries', label: 'Business Enquiries', icon: Gift },
   ];
 
   return (

@@ -34,12 +34,14 @@ const BusinessContact = () => {
     const f = new FormData(e.currentTarget);
     const s = (k: string) => String(f.get(k) ?? '').trim() || null;
     setStatus('sending');
+    const id = crypto.randomUUID();
     const { error } = await supabase.from('business_enquiries').insert({
-      contact_name: s('name')!, company: s('company'), email: s('email')!, phone: s('phone'), website: s('website'),
+      id, contact_name: s('name')!, company: s('company'), email: s('email')!, phone: s('phone'), website: s('website'),
       interest: s('interest'), quantity: s('quantity'), budget: s('budget'), desired_date: s('date'), message: s('message'),
       language: de ? 'de' : 'en',
     });
     if (error) return setStatus('error');
+    supabase.functions.invoke('notify-maker-submission', { body: { kind: 'business', id } }).catch(() => {});
     trackEvent({ name: 'business_enquiry_submitted', params: { interest: s('interest') || 'unspecified', source_page: '/for-business/contact' } });
     setStatus('sent');
   };

@@ -25,3 +25,4 @@
 - Admin alerts for new maker applications/suggestions go through the `notify-maker-submission` function, which reloads the stored row server-side and sends only to a fixed address; the browser never picks recipients.
 - Keep the public MCP server (src/lib/mcp) read-only over anon-visible data (brands_public, active products, published places/stories); never use a service-role client there.
 - Resolve destination makers only through `makersForDestination()` (explicit link or exact town); region makers appear only as a labelled link to `/makers?region=`, never as a fallback list, so unrelated places never share makers.
+- General business enquiries (`/for-business/contact`) are listed read-only at `/admin/enquiries` and alert via `notify-maker-submission` (kind `business`).
