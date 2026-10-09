@@ -3,13 +3,15 @@ import { Body, Container, Head, Heading, Hr, Html, Preview, Section, Text } from
 import type { TemplateEntry } from './registry.ts'
 
 interface Props {
-  kind?: 'application' | 'recommendation'
+  kind?: 'application' | 'recommendation' | 'gift'
   name?: string
   fields?: { label: string; value: string }[]
 }
 
+const TITLES: Record<string, string> = { application: 'New maker application', recommendation: 'New maker suggestion', gift: 'New corporate gift enquiry' }
+
 const AdminSubmissionAlert = ({ kind = 'application', name, fields = [] }: Props) => {
-  const title = kind === 'application' ? 'New maker application' : 'New maker suggestion'
+  const title = TITLES[kind] ?? TITLES.application
   return (
     <Html lang="en" dir="ltr">
       <Head />
@@ -27,7 +29,7 @@ const AdminSubmissionAlert = ({ kind = 'application', name, fields = [] }: Props
             </Section>
           ))}
           <Hr style={hr} />
-          <Text style={footer}>Review it in the admin area under Maker Pipeline.</Text>
+          <Text style={footer}>{kind === 'gift' ? 'Review it in the admin area under Gift Enquiries.' : 'Review it in the admin area under Maker Pipeline.'}</Text>
         </Container>
       </Body>
     </Html>
@@ -37,7 +39,7 @@ const AdminSubmissionAlert = ({ kind = 'application', name, fields = [] }: Props
 export const template = {
   component: AdminSubmissionAlert,
   subject: (d: Record<string, any>) =>
-    `${d.kind === 'recommendation' ? 'New maker suggestion' : 'New maker application'}: ${d.name || 'Unnamed'}`,
+    `${TITLES[d.kind] ?? TITLES.application}: ${d.name || 'Unnamed'}`,
   displayName: 'Admin alert: new maker submission',
   to: 'contact@bayernoriginal.de',
   previewData: {
