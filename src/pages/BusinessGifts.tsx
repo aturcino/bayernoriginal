@@ -14,6 +14,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { useLanguage } from '@/contexts/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
 
+import genussImg from '@/assets/gifts/genuss.jpg';
+import premiumImg from '@/assets/gifts/premium.jpg';
+import signatureImg from '@/assets/gifts/signature.jpg';
+
+const IMAGES: Record<string, string> = { genuss: genussImg, premium: premiumImg, signature: signatureImg };
+
 export const GIFT_PATH = '/firmenpraesente';
 
 const PERSONALISATION = ['card', 'branding', 'packaging', 'selection'] as const;
@@ -27,6 +33,7 @@ const copy = {
     intro: 'BayernOriginal stellt durchdachte Firmengeschenke mit ausgewählten Produkten bayerischer Macher zusammen – abgestimmt auf Ihr Budget, Ihren Anlass, die Menge und Ihre Wünsche zur Personalisierung.',
     cta: 'Firmenpräsente anfragen',
     occasions: ['Mitarbeitergeschenke', 'Kundengeschenke', 'Weihnachtsgeschenke', 'Geschäftspartner', 'Events & Konferenzen'],
+    choose: 'Dieses Konzept anfragen', chosen: 'Ausgewählt', imgNote: 'Beispielbild – der tatsächliche Inhalt wird individuell zusammengestellt.',
     conceptsTitle: 'Beispielhafte Geschenkkonzepte',
     conceptsNote: 'Die Budgets sind unverbindliche Planungswerte, keine bestätigten Angebote. Verfügbarkeit, Inhalt, Lieferung und Preis werden für jede Anfrage individuell bestätigt.',
     concepts: [
@@ -71,6 +78,7 @@ const copy = {
     intro: 'BayernOriginal puts together thoughtful corporate gifts using selected products from Bavarian makers – tailored to your budget, occasion, quantity and personalisation needs.',
     cta: 'Request corporate gifts',
     occasions: ['Employee gifts', 'Client gifts', 'Christmas gifts', 'Business partners', 'Events & conferences'],
+    choose: 'Request this concept', chosen: 'Selected', imgNote: 'Example image – actual contents are assembled individually.',
     conceptsTitle: 'Sample gift concepts',
     conceptsNote: 'Budgets are indicative planning values, not confirmed offers. Availability, contents, delivery and price are confirmed individually for every enquiry.',
     concepts: [
@@ -122,6 +130,12 @@ const BusinessGifts = () => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const idRef = useRef<string | null>(null);
+  const [concept, setConcept] = useState('');
+  const pick = (key: string) => {
+    setConcept(key);
+    document.getElementById('anfrage')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('concept')?.focus({ preventScroll: true }), 600);
+  };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -150,7 +164,7 @@ const BusinessGifts = () => {
       phone: s('phone'),
       recipients: recipients ? Math.max(1, Math.min(100000, Math.round(Number(recipients)))) || null : null,
       budget_per_person: s('budget'),
-      gift_concept: s('concept'),
+      gift_concept: c.concepts.find(([k]) => k === concept)?.[1] ?? null,
       personalisation: f.getAll('personalisation').map(String).filter((p) => (PERSONALISATION as readonly string[]).includes(p)),
       custom_branding: f.getAll('personalisation').includes('branding'),
       delivery_preference: s('delivery'),
@@ -189,13 +203,20 @@ const BusinessGifts = () => {
         <p className="text-sm text-muted-foreground mb-8 max-w-2xl">{c.conceptsNote}</p>
         <div className="grid md:grid-cols-3 gap-6">
           {c.concepts.map(([k, n, p, d]) => (
-            <div key={k} className="border border-border p-6 bg-background flex flex-col">
-              <h3 className="font-display text-xl font-semibold">{n}</h3>
-              <p className="text-sm text-primary mt-1 mb-3">{p}</p>
-              <p className="text-sm text-muted-foreground">{d}</p>
-            </div>
+            <article key={k} className={`border bg-background flex flex-col overflow-hidden transition-shadow hover:shadow-md ${concept === k ? 'border-primary ring-1 ring-primary' : 'border-border'}`}>
+              <img src={IMAGES[k]} alt={n} width={1024} height={768} loading="lazy" className="w-full aspect-[4/3] object-cover" />
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="font-display text-xl font-semibold">{n}</h3>
+                <p className="text-sm font-medium text-primary mt-1 mb-3">{p}</p>
+                <p className="text-sm text-muted-foreground mb-6">{d}</p>
+                <Button type="button" variant={concept === k ? 'default' : 'outline'} className="rounded-sm mt-auto gap-2" onClick={() => pick(k)} aria-pressed={concept === k}>
+                  {concept === k && <Check className="h-4 w-4" />}{concept === k ? c.chosen : c.choose}
+                </Button>
+              </div>
+            </article>
           ))}
         </div>
+        <p className="text-xs text-muted-foreground mt-4">{c.imgNote}</p>
       </section>
 
       <section className="bg-card border-y border-border">
@@ -242,9 +263,9 @@ const BusinessGifts = () => {
             <form onSubmit={onSubmit} noValidate className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-1.5"><Label htmlFor="occasion">{c.occasion}</Label><Input id="occasion" name="occasion" maxLength={100} placeholder={c.occasionPh} /></div>
               <div className="space-y-1.5"><Label htmlFor="concept">{c.concept}</Label>
-                <select id="concept" name="concept" defaultValue="" className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
+                <select id="concept" name="concept" value={concept} onChange={(e) => setConcept(e.target.value)} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
                   <option value="">{c.conceptNone}</option>
-                  {c.concepts.map(([k, n]) => <option key={k} value={n}>{n}</option>)}
+                  {c.concepts.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
                 </select>
               </div>
               <div className="space-y-1.5"><Label htmlFor="recipients">{c.recipients}</Label><Input id="recipients" name="recipients" type="number" inputMode="numeric" min={1} max={100000} /></div>
