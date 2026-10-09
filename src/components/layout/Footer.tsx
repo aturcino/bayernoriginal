@@ -21,7 +21,7 @@ export function Footer() {
     { href: '/apply', label: de ? 'Macher werden' : 'Become a Maker' },
     { href: '/for-business', label: de ? 'Partner werden' : 'Partner with BayernOriginal' },
     { href: '/for-business/contact?interest=campaign', label: de ? 'Kampagnen' : 'Campaigns' },
-    { href: '/business-gifts', label: de ? 'Firmengeschenke / B2B' : 'Corporate / B2B' },
+    { href: '/firmenpraesente', label: de ? 'Firmengeschenke / B2B' : 'Corporate / B2B' },
   ];
 
   const companyLinks = [

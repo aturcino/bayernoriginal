@@ -12,6 +12,7 @@ import {
   LogOut,
   Home,
   Sprout,
+  Gift,
 } from 'lucide-react';
 
 interface AdminLayoutProps {
@@ -36,6 +37,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     { href: '/admin/analytics', label: t('admin.analytics'), icon: BarChart3 },
     { href: '/admin/commercial', label: 'Commercial', icon: BarChart3 },
     { href: '/admin/makers', label: 'Maker Pipeline', icon: Sprout },
+    { href: '/admin/gifts', label: 'Gift Enquiries', icon: Gift },
   ];
 
   return (

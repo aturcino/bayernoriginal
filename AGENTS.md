@@ -8,7 +8,9 @@
 - Reuse `ExternalShopDisclosure` beside maker-shop links so external purchasing is labelled consistently without asserting an affiliate relationship.
 - Store Journal series and paid-partnership status as explicit article fields; never infer sponsorship from a maker, category, link, or subscription tier.
 - Keep seasonal guide curation in `seasonalGuides.ts` so routes, Journal discovery, and content selections share one bilingual source of truth.
-- Keep seasonal guide filters in `type`, `category`, and `region` URL parameters so filtered views remain bookmarkable and shareable.- Keep corporate gift enquiries as a quote-request form stored in the backend; no checkout or payment handling, since BayernOriginal never sells or ships products itself.
+- Keep seasonal guide filters in `type`, `category`, and `region` URL parameters so filtered views remain bookmarkable and shareable.
+- Keep `/firmenpraesente` as the canonical corporate-gifting route (`/business-gifts` redirects); enquiries carry an admin-only status workflow and alert via `notify-maker-submission` (kind `gift`).
+- Keep corporate gift enquiries as a quote-request form stored in the backend; no checkout or payment handling, since BayernOriginal never sells or ships products itself.
 
 - Route every external maker/product shop link through `goPath()` → `/go/:maker/:product?`; it resolves destinations only from stored data (no open redirect) and records first-party clicks.
 - Keep `/for-business` as the canonical business landing route; `/for-brands` redirects to it.

@@ -45,7 +45,7 @@ const STATIC_ROUTES: Entry[] = [
   { path: "/for-business/contact", changefreq: "yearly", priority: "0.5" },
   { path: "/apply", changefreq: "yearly", priority: "0.6" },
   { path: "/gifts", changefreq: "weekly", priority: "0.8" },
-  { path: "/business-gifts", changefreq: "monthly", priority: "0.7" },
+  { path: "/firmenpraesente", changefreq: "monthly", priority: "0.7" },
   { path: "/faq", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", changefreq: "monthly", priority: "0.5" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
