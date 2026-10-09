@@ -187,7 +187,7 @@ const ForBusiness = () => {
           <p className="text-muted-foreground mb-6">{c.b2bText}</p>
           <div className="flex flex-col sm:flex-row gap-3">
             <Button asChild size="lg" className="rounded-sm"><Link to="/for-business/contact?interest=sourcing" onClick={cta('talk_b2b')}>{c.b2bCta}</Link></Button>
-            <Button asChild size="lg" variant="outline" className="rounded-sm"><Link to="/business-gifts">{c.b2bGifts}</Link></Button>
+            <Button asChild size="lg" variant="outline" className="rounded-sm"><Link to="/firmenpraesente">{c.b2bGifts}</Link></Button>
           </div>
           <p className="text-sm text-muted-foreground mt-10">{c.faq} <Link to="/faq" className="text-primary underline">{c.faqLink}</Link></p>
         </div>

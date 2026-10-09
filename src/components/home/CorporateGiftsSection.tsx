@@ -28,7 +28,7 @@ export function CorporateGiftsSection() {
             {benefits.map((b) => <li key={b} className="border-l-2 border-primary pl-3">{b}</li>)}
           </ul>
           <Button asChild size="lg" className="rounded-sm gap-2">
-            <Link to="/business-gifts">{de ? 'Firmengeschenk planen' : 'Plan a corporate gift'}<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/firmenpraesente">{de ? 'Firmengeschenk planen' : 'Plan a corporate gift'}<ArrowRight className="h-4 w-4" /></Link>
           </Button>
         </div>
       </div>
