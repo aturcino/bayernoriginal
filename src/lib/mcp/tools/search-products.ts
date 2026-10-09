@@ -16,14 +16,20 @@ export default defineTool({
   handler: async ({ query, max_price, language, limit }) => {
     let q = supabaseAnon()
       .from("products")
-      .select("slug,name_en,name_de,short_description_en,short_description_de,price,currency,brands!inner(name)")
+      .select("slug,name_en,name_de,short_description_en,short_description_de,price,currency")
       .eq("is_active", true)
       .order("name_en")
       .limit(limit);
     if (max_price) q = q.lte("price", max_price);
     if (query) {
       const s = query.replace(/[%,()]/g, " ");
-      q = q.or(`name_en.ilike.%${s}%,name_de.ilike.%${s}%,description_en.ilike.%${s}%,description_de.ilike.%${s}%,brands.name.ilike.%${s}%`);
+      const { data: makers } = await supabaseAnon()
+        .from("brands_public")
+        .select("id")
+        .ilike("name", `%${s}%`);
+      const makerIds = (makers ?? []).map((m) => m.id);
+      const productMatch = `name_en.ilike.%${s}%,name_de.ilike.%${s}%,description_en.ilike.%${s}%,description_de.ilike.%${s}%`;
+      q = q.or(makerIds.length ? `${productMatch},brand_id.in.(${makerIds.join(",")})` : productMatch);
     }
     const { data, error } = await q;
     if (error) throw new ToolError(error.message);
