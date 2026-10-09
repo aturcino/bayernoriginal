@@ -154,6 +154,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/brands/lantenhammer</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/brands/haendlmaier</loc>
     <lastmod>2026-05-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -310,6 +316,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/products/josef-bavarian-gin</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/products/ellys-spirit-praline-box</loc>
     <lastmod>2026-01-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -318,6 +330,18 @@
   <url>
     <loc>https://www.bayernoriginal.de/products/foehnlage-praline-mix</loc>
     <lastmod>2026-01-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/williams-pear-brandy</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lantenhammer-blood-orange-spirit</loc>
+    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -372,6 +396,24 @@
   <url>
     <loc>https://www.bayernoriginal.de/products/graved-sauce</loc>
     <lastmod>2026-01-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lantenhammer-wild-raspberry-spirit</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/raritas-pistachio-egg-liqueur</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/rumult-jack-parrot-cane-spirit</loc>
+    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
