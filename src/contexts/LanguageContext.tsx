@@ -29,7 +29,7 @@ const translations: Translations = {
   'hero.title': { en: "Bavaria's best makers, products & places — found for you.", de: 'Bayerns beste Macher, Produkte & Orte — für Sie entdeckt.' },
   'hero.subtitle': {
     en: 'A curated platform for discovering exceptional Bavarian makers, producers and brands — and the places behind them.',
-    de: 'Eine kuratierte Plattform für außergewöhnliche bayerische Macher, Produzenten und Marken — und die Orte dahinter.',
+    de: 'Eine kuratierte Plattform für außergewöhnliche bayerische Macher, Produzenten und Marken sowie die Orte dahinter.',
   },
   'hero.cta': { en: 'Discover Makers', de: 'Macher entdecken' },
   'hero.cta.secondary': { en: 'Read the Journal', de: 'Journal lesen' },
