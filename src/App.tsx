@@ -91,6 +91,8 @@ const App = () => (
             <Route path="/brands/:id" element={<BrandDetail />} />
             <Route path="/about" element={<About />} />
             <Route path="/for-brands" element={<Navigate to="/for-business" replace />} />
+            <Route path="/partner" element={<Navigate to="/for-business" replace />} />
+            <Route path="/become-a-maker" element={<Navigate to="/apply" replace />} />
             <Route path="/for-business" element={<ForBusiness />} />
             <Route path="/for-business/contact" element={<BusinessContact />} />
             <Route path="/apply" element={<Apply />} />
