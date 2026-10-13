@@ -26,3 +26,4 @@
 - Keep the public MCP server (src/lib/mcp) read-only over anon-visible data (brands_public, active products, published places/stories); never use a service-role client there.
 - Resolve destination makers only through `makersForDestination()` (explicit link or exact town); region makers appear only as a labelled link to `/makers?region=`, never as a fallback list, so unrelated places never share makers.
 - General business enquiries (`/for-business/contact`) are listed read-only at `/admin/enquiries` and alert via `notify-maker-submission` (kind `business`).
+- Per-route crawler HTML is generated at build time by `scripts/prerender-plugin.ts` (titles, descriptions, text snapshot inside #root); add new public routes there and to the sitemap so search engines see them.
