@@ -343,7 +343,7 @@ const Brands = () => {
                           <img
                             src={brand.logo_url}
                             alt={`${brand.name} logo`}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain p-1"
                           />
                         )}
                       </div>
@@ -369,7 +369,7 @@ const Brands = () => {
                         <img
                           src={brand.logo_url}
                           alt={`${brand.name} logo`}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain p-1.5"
                         />
                       )}
                     </div>
