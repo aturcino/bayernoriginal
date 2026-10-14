@@ -36,6 +36,13 @@
       "when": 1791563316203,
       "tag": "0004_gift_enquiry_workflow",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791982800976,
+      "tag": "0005_add_maker_has_webshop",
+      "breakpoints": true
     }
   ]
 }
