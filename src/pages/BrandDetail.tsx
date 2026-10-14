@@ -241,7 +241,7 @@ const BrandDetail = () => {
             <div className="flex items-center gap-4 flex-1 min-w-0">
               <div className="w-[60px] h-[60px] rounded-md overflow-hidden bg-background border border-border flex-shrink-0 flex items-center justify-center">
                 {brand.logo_url ? (
-                  <img src={brand.logo_url} alt={`${brand.name} logo`} className="w-full h-full object-cover" />
+                  <img src={brand.logo_url} alt={`${brand.name} logo`} className="w-full h-full object-contain p-1" />
                 ) : (
                   <span aria-hidden="true" className="font-display text-lg font-semibold text-primary">B+O</span>
                 )}

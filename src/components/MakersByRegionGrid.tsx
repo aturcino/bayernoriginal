@@ -49,7 +49,7 @@ export function MakersByRegionGrid({ basePath = '/makers' }: Props) {
                       title={b.name}
                     >
                       {b.logo_url ? (
-                        <img src={b.logo_url} alt={b.name} className="w-full h-full object-cover" />
+                        <img src={b.logo_url} alt={b.name} className="w-full h-full object-contain p-0.5" />
                       ) : (
                         b.name.slice(0, 2).toUpperCase()
                       )}
