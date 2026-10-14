@@ -214,6 +214,7 @@ export type Database = {
           destination_id: string | null
           editorial_selected: boolean
           editorial_status: string
+          has_webshop: boolean
           id: string
           is_active: boolean | null
           is_editors_pick: boolean
@@ -247,6 +248,7 @@ export type Database = {
           destination_id?: string | null
           editorial_selected?: boolean
           editorial_status?: string
+          has_webshop?: boolean
           id?: string
           is_active?: boolean | null
           is_editors_pick?: boolean
@@ -280,6 +282,7 @@ export type Database = {
           destination_id?: string | null
           editorial_selected?: boolean
           editorial_status?: string
+          has_webshop?: boolean
           id?: string
           is_active?: boolean | null
           is_editors_pick?: boolean
@@ -1375,6 +1378,7 @@ export type Database = {
           description_en: string | null
           destination_id: string | null
           editorial_selected: boolean | null
+          has_webshop: boolean | null
           id: string | null
           is_active: boolean | null
           is_editors_pick: boolean | null
@@ -1405,6 +1409,7 @@ export type Database = {
           description_en?: string | null
           destination_id?: string | null
           editorial_selected?: boolean | null
+          has_webshop?: boolean | null
           id?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
@@ -1435,6 +1440,7 @@ export type Database = {
           description_en?: string | null
           destination_id?: string | null
           editorial_selected?: boolean | null
+          has_webshop?: boolean | null
           id?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
