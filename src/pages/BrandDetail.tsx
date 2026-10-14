@@ -84,9 +84,11 @@ const BrandDetail = () => {
   // Journal — show 2 latest as "stories" (no maker-tag relation yet)
   const journalItems = (articles || []).slice(0, 2);
 
-  const b = brand as typeof brand & { shop_url?: string | null; badges?: string[]; town?: string | null };
+  const b = brand as typeof brand & { shop_url?: string | null; badges?: string[]; town?: string | null; has_webshop?: boolean };
   const hasExternal = Boolean(b.shop_url || brand.website);
   const firstShoppable = (brandProducts || []).find((p) => p.affiliate_url);
+  // Makers without an online shop are linked as "Visit maker", not "Shop at Maker".
+  const canShop = b.has_webshop !== false && (Boolean(b.shop_url) || (brandProducts || []).length > 0);
   const externalUrl = hasExternal || firstShoppable ? goPath(brand.slug, null, `/brands/${brand.slug}`) : undefined;
   const prices = (brandProducts || []).map((p) => p.price).filter((p): p is number => !!p && p > 0);
   const priceRange = prices.length
@@ -265,13 +267,13 @@ const BrandDetail = () => {
                     target="_blank"
                     rel="noopener nofollow"
                   >
-                    {b.shop_url || (brandProducts || []).length > 0
+                    {canShop
                       ? (language === 'de' ? 'Beim Macher kaufen' : 'Shop at Maker')
-                      : (language === 'de' ? 'Website des Machers' : 'Visit Maker Website')}
+                      : (language === 'de' ? 'Macher besuchen' : 'Visit maker')}
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 </Button>
-                <ExternalShopDisclosure />
+                <ExternalShopDisclosure kind={canShop ? 'shop' : 'website'} />
               </div>
             )}
           </div>
