@@ -46,8 +46,6 @@ const copy = {
     pers: { card: ['Grußkarten', 'Persönliche Botschaft im Namen Ihres Unternehmens.'], branding: ['Firmenbranding', 'Logo auf Karte, Banderole oder Verpackung – sofern umsetzbar.'], packaging: ['Verpackung', 'Abgestimmte Geschenkverpackung für Ihren Anlass.'], selection: ['Eigene Produktauswahl', 'Zusammenstellung nach Ihren Vorgaben und Vorlieben.'] },
     processTitle: 'So läuft es ab',
     process: [['Anfrage', 'Sie nennen Anlass, Menge, Budget und Termin.'], ['Kuratierung', 'Wir wählen passende Produkte bayerischer Macher aus.'], ['Angebot', 'Sie erhalten ein Konzept mit bestätigten Preisen.'], ['Freigabe', 'Sie geben Inhalt, Personalisierung und Termin frei.'], ['Umsetzung', 'Macher bzw. Fulfilment-Partner liefern nach Absprache.']],
-    benefitsTitle: 'Warum BayernOriginal',
-    benefits: [['Kuratierte Auswahl', 'Produkte von Machern, die wir nach unseren veröffentlichten Kriterien auswählen.'], ['Ein Ansprechpartner', 'Wir koordinieren Auswahl, Angebot und Abstimmung mit den Machern.'], ['Passend zum Budget', 'Konzepte für unterschiedliche Budgets und Mengen.'], ['Transparent', 'Richtwerte vorab, verbindliche Preise erst im individuellen Angebot.']],
     formTitle: 'Firmenpräsente anfragen',
     formIntro: 'Pflichtfelder sind mit * markiert. Alle anderen Angaben sind optional – je mehr wir wissen, desto genauer das Angebot.',
     occasion: 'Anlass', occasionPh: 'z. B. Weihnachten, Kundengeschenk', concept: 'Geschenkkonzept', conceptNone: 'Noch offen',
@@ -91,8 +89,6 @@ const copy = {
     pers: { card: ['Greeting cards', 'A personal message on behalf of your company.'], branding: ['Company branding', 'Logo on card, sleeve or packaging – where feasible.'], packaging: ['Packaging', 'Gift packaging matched to your occasion.'], selection: ['Custom selection', 'Assembled to your brief and preferences.'] },
     processTitle: 'How it works',
     process: [['Enquiry', 'Tell us occasion, quantity, budget and timing.'], ['Curation', 'We select suitable products from Bavarian makers.'], ['Proposal', 'You receive a concept with confirmed prices.'], ['Approval', 'You approve contents, personalisation and date.'], ['Fulfilment', 'Makers or fulfilment partners deliver as agreed.']],
-    benefitsTitle: 'Why BayernOriginal',
-    benefits: [['Curated selection', 'Products from makers chosen against our published criteria.'], ['One contact', 'We coordinate selection, proposal and alignment with the makers.'], ['Fits your budget', 'Concepts for different budgets and quantities.'], ['Transparent', 'Indicative budgets up front, binding prices only in your proposal.']],
     formTitle: 'Request corporate gifts',
     formIntro: 'Required fields are marked *. Everything else is optional – the more we know, the more precise the proposal.',
     occasion: 'Occasion', occasionPh: 'e.g. Christmas, client gift', concept: 'Gift concept', conceptNone: 'Not decided',
@@ -245,12 +241,6 @@ const BusinessGifts = () => {
             </li>
           ))}
         </ol>
-        <h2 className="font-display text-2xl md:text-3xl font-semibold mt-14 mb-8">{c.benefitsTitle}</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {c.benefits.map(([t, d]) => (
-            <div key={t}><h3 className="font-semibold mb-1">{t}</h3><p className="text-sm text-muted-foreground">{d}</p></div>
-          ))}
-        </div>
       </section>
 
       <section id="anfrage" className="bg-card border-y border-border scroll-mt-24">
