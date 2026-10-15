@@ -2,7 +2,6 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
-import { StartHereSection } from '@/components/home/StartHereSection';
 import { MakerOfTheWeek } from '@/components/home/MakerOfTheWeek';
 import { FeaturedMakers } from '@/components/home/FeaturedMakers';
 import { DestinationsShowcase } from '@/components/home/DestinationsShowcase';
@@ -52,7 +51,6 @@ const Index = () => {
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
       <HeroSection />
-      <StartHereSection />
       <MakerOfTheWeek />
 
       <FeaturedMakers />
