@@ -58,6 +58,7 @@ const STATIC: Page[] = [
   { path: "/guides/autumn-hiking", title: "Autumn Hiking in Bavaria | BayernOriginal", h1: "Autumn hiking in Bavaria", description: "A seasonal guide to autumn hiking in Bavaria: places, stories and gear from Bavarian makers." },
   { path: "/guides/oktoberfest", title: "Oktoberfest Guide | BayernOriginal", h1: "Oktoberfest guide", description: "A seasonal guide to Oktoberfest: Bavarian makers, traditional products and stories." },
   { path: "/guides/advent-gifting", title: "Advent Gifting from Bavaria | BayernOriginal", h1: "Advent gifting from Bavaria", description: "Advent and Christmas gift ideas from Bavarian makers, with stories and places to visit." },
+  { path: "/guides/munich-christmas-gifts", title: "Weihnachtsgeschenke aus München & Bayern | BayernOriginal", h1: "Weihnachtsgeschenke aus München & Bayern", description: "Ausgewählte Weihnachtsgeschenke bayerischer Macher für München: Feinkost, Gin, Bier und mehr, direkt beim Macher gekauft. Mit kurzer Anfrage für Firmen." },
   { path: "/guides/spring-travel", title: "Spring Travel in Bavaria | BayernOriginal", h1: "Spring travel in Bavaria", description: "A seasonal guide to spring in Bavaria: destinations, makers and stories." },
   { path: "/privacy", title: "Privacy Policy | BayernOriginal", h1: "Privacy policy", description: "How BayernOriginal handles personal data." },
   { path: "/terms", title: "Terms | BayernOriginal", h1: "Terms", description: "Terms of use for BayernOriginal." },
