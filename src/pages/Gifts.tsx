@@ -105,7 +105,7 @@ const Gifts = () => {
       <section className="bg-secondary border-b border-border">
         <div className="container-wide py-12 md:py-20 max-w-3xl">
           <h1 className="font-display text-3xl md:text-5xl font-semibold leading-tight mb-4">
-            {de ? 'Bayerische Geschenke, die man gern mitbringt.' : 'Bavarian gifts worth bringing home.'}
+            {de ? 'Bayerische Produkte, die man gern mitbringt.' : 'Bavarian products worth bringing home.'}
           </h1>
           <p className="text-lg text-muted-foreground">
             {de
