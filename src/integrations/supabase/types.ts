@@ -388,6 +388,7 @@ export type Database = {
           personalisation: string[]
           phone: string | null
           recipients: number | null
+          source: string | null
           status: string
           updated_at: string
         }
@@ -411,6 +412,7 @@ export type Database = {
           personalisation?: string[]
           phone?: string | null
           recipients?: number | null
+          source?: string | null
           status?: string
           updated_at?: string
         }
@@ -434,6 +436,7 @@ export type Database = {
           personalisation?: string[]
           phone?: string | null
           recipients?: number | null
+          source?: string | null
           status?: string
           updated_at?: string
         }
