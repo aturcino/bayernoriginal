@@ -158,7 +158,15 @@ const SeasonalGuide = () => {
         <section className="border-b border-border py-12 md:py-16">
           <div className="container-wide grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">BayernOriginal</p>
-            <p className="max-w-3xl font-display text-2xl leading-relaxed md:text-3xl">{guide.introduction[language]}</p>
+            <div>
+              <p className="max-w-3xl font-display text-2xl leading-relaxed md:text-3xl">{guide.introduction[language]}</p>
+              {guide.enquiry && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild variant="outline"><Link to="/products">{language === 'de' ? 'Alle Produkte entdecken' : 'Browse all products'}</Link></Button>
+                  <Button asChild variant="ghost"><a href="#guide-enquiry">{language === 'de' ? 'Kurz anfragen' : 'Send a short enquiry'}</a></Button>
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
