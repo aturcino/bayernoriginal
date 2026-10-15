@@ -172,6 +172,7 @@ const BusinessGifts = () => {
     });
     if (error && error.code !== '23505') { setStatus('error'); return; }
     setStatus('sent');
+    trackEvent({ name: 'gift_enquiry_submitted', params: { gift_concept: concept, language: de ? 'de' : 'en' } });
     supabase.functions.invoke('notify-maker-submission', { body: { kind: 'gift', id } }).catch(() => {});
   };
 
