@@ -66,6 +66,7 @@ export type AnalyticsEvent =
   | { name: 'maker_recommendation_submitted'; params: { source_page: string } }
   | { name: 'maker_contact_click'; params: { maker_id: string; source_page: string } }
   | { name: 'business_enquiry_submitted'; params: { interest: string; source_page: string } }
+  | { name: 'gift_enquiry_submitted'; params: { gift_concept: string; language: 'en' | 'de' } }
   | { name: 'newsletter_signup'; params: { surface: 'homepage' } }
   | {
       name: 'next_step_select';

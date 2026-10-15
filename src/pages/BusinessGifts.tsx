@@ -7,6 +7,7 @@ import { Layout } from '@/components/layout/Layout';
 import { SEO } from '@/components/SEO';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { Button } from '@/components/ui/button';
+import { trackEvent } from '@/lib/analytics';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -171,6 +172,7 @@ const BusinessGifts = () => {
     });
     if (error && error.code !== '23505') { setStatus('error'); return; }
     setStatus('sent');
+    trackEvent({ name: 'gift_enquiry_submitted', params: { gift_concept: concept, language: de ? 'de' : 'en' } });
     supabase.functions.invoke('notify-maker-submission', { body: { kind: 'gift', id } }).catch(() => {});
   };
 
