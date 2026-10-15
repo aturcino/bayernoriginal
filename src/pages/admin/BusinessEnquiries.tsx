@@ -40,6 +40,7 @@ export default function BusinessEnquiries() {
                 {r.phone && <span>{r.phone}</span>}
                 {r.website && <span>{r.website}</span>}
                 <span className="rounded bg-muted px-2 py-0.5 text-xs">{r.interest || 'unspecified'}</span>
+                {r.maker_interest && <span className="rounded bg-primary/10 text-primary px-2 py-0.5 text-xs">Maker: {r.maker_interest}</span>}
               </div>
               {(r.quantity || r.budget || r.desired_date) && (
                 <p className="mt-2 text-xs text-muted-foreground">

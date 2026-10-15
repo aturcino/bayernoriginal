@@ -85,6 +85,10 @@ const BusinessContact = () => {
                 {INTERESTS.map(([k, en, d]) => <option key={k} value={k}>{de ? d : en}</option>)}
               </select>
             </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="maker">{L('Which maker(s) are you interested in? (optional)', 'Für welche Macher interessieren Sie sich? (optional)')}</Label>
+              <Input id="maker" name="maker" type="text" maxLength={300} placeholder={L('e.g. LOWA, Alpenhain', 'z. B. LOWA, Alpenhain')} />
+            </div>
             {field('quantity', L('Number of recipients / expected quantity', 'Anzahl Empfänger / erwartete Menge'), { max: 100 })}
             {field('budget', L('Approximate budget', 'Ungefähres Budget'), { max: 100 })}
             {field('date', L('Desired date', 'Gewünschtes Datum'), { type: 'date' })}
