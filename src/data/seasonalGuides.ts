@@ -8,6 +8,7 @@ export const SEASONAL_GUIDE_SLUGS = [
   'oktoberfest',
   'advent-gifting',
   'spring-travel',
+  'munich-christmas-gifts',
 ] as const;
 
 export type SeasonalGuideSlug = (typeof SEASONAL_GUIDE_SLUGS)[number];
@@ -30,6 +31,10 @@ export interface SeasonalGuide {
   imageAlt: LocalizedCopy;
   articleSlugs: string[];
   productSlugs: string[];
+  /** Optional themed product groups; only active products are shown. */
+  productGroups?: { title: LocalizedCopy; slugs: string[] }[];
+  /** Shows the short gift enquiry form and FAQ. */
+  enquiry?: boolean;
 }
 
 export const SEASONAL_GUIDES: SeasonalGuide[] = [
