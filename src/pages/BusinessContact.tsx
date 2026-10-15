@@ -37,12 +37,12 @@ const BusinessContact = () => {
     const id = crypto.randomUUID();
     const { error } = await supabase.from('business_enquiries').insert({
       id, contact_name: s('name')!, company: s('company'), email: s('email')!, phone: s('phone'), website: s('website'),
-      interest: s('interest'), quantity: s('quantity'), budget: s('budget'), desired_date: s('date'), message: s('message'),
+      interest: s('interest'), maker_interest: s('maker'), quantity: s('quantity'), budget: s('budget'), desired_date: s('date'), message: s('message'),
       language: de ? 'de' : 'en',
     });
     if (error) return setStatus('error');
     supabase.functions.invoke('notify-maker-submission', { body: { kind: 'business', id } }).catch(() => {});
-    trackEvent({ name: 'business_enquiry_submitted', params: { interest: s('interest') || 'unspecified', source_page: '/for-business/contact' } });
+    trackEvent({ name: 'business_enquiry_submitted', params: { interest: s('interest') || 'unspecified', source_page: '/for-business/contact', maker_interest: s('maker') || undefined } });
     setStatus('sent');
   };
 
@@ -84,6 +84,10 @@ const BusinessContact = () => {
                 <option value="">—</option>
                 {INTERESTS.map(([k, en, d]) => <option key={k} value={k}>{de ? d : en}</option>)}
               </select>
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="maker">{L('Which maker(s) are you interested in? (optional)', 'Für welche Macher interessieren Sie sich? (optional)')}</Label>
+              <Input id="maker" name="maker" type="text" maxLength={300} placeholder={L('e.g. LOWA, Alpenhain', 'z. B. LOWA, Alpenhain')} />
             </div>
             {field('quantity', L('Number of recipients / expected quantity', 'Anzahl Empfänger / erwartete Menge'), { max: 100 })}
             {field('budget', L('Approximate budget', 'Ungefähres Budget'), { max: 100 })}

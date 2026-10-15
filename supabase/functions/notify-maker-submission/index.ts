@@ -52,6 +52,7 @@ Deno.serve(async (req) => {
     name = data.company || data.contact_name
     add('Contact', `${data.contact_name} · ${data.email}${data.phone ? ' · ' + data.phone : ''}`)
     add('Company', data.company); add('Website', data.website); add('Interest', data.interest)
+    add('Maker interest', data.maker_interest)
     add('Quantity', data.quantity); add('Budget', data.budget); add('Desired date', data.desired_date)
     add('Message', data.message); add('Language', data.language)
   } else {
