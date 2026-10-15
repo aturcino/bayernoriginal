@@ -1,0 +1,1 @@
+ALTER TABLE public.business_enquiries ADD COLUMN maker_interest text;

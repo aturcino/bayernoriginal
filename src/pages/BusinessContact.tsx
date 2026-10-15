@@ -37,12 +37,12 @@ const BusinessContact = () => {
     const id = crypto.randomUUID();
     const { error } = await supabase.from('business_enquiries').insert({
       id, contact_name: s('name')!, company: s('company'), email: s('email')!, phone: s('phone'), website: s('website'),
-      interest: s('interest'), quantity: s('quantity'), budget: s('budget'), desired_date: s('date'), message: s('message'),
+      interest: s('interest'), maker_interest: s('maker'), quantity: s('quantity'), budget: s('budget'), desired_date: s('date'), message: s('message'),
       language: de ? 'de' : 'en',
     });
     if (error) return setStatus('error');
     supabase.functions.invoke('notify-maker-submission', { body: { kind: 'business', id } }).catch(() => {});
-    trackEvent({ name: 'business_enquiry_submitted', params: { interest: s('interest') || 'unspecified', source_page: '/for-business/contact' } });
+    trackEvent({ name: 'business_enquiry_submitted', params: { interest: s('interest') || 'unspecified', source_page: '/for-business/contact', maker_interest: s('maker') || undefined } });
     setStatus('sent');
   };
 

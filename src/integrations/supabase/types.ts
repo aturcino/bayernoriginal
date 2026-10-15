@@ -327,6 +327,7 @@ export type Database = {
           id: string
           interest: string | null
           language: string
+          maker_interest: string | null
           message: string | null
           phone: string | null
           quantity: string | null
@@ -342,6 +343,7 @@ export type Database = {
           id?: string
           interest?: string | null
           language?: string
+          maker_interest?: string | null
           message?: string | null
           phone?: string | null
           quantity?: string | null
@@ -357,6 +359,7 @@ export type Database = {
           id?: string
           interest?: string | null
           language?: string
+          maker_interest?: string | null
           message?: string | null
           phone?: string | null
           quantity?: string | null
