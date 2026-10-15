@@ -8,6 +8,7 @@ export const SEASONAL_GUIDE_SLUGS = [
   'oktoberfest',
   'advent-gifting',
   'spring-travel',
+  'munich-christmas-gifts',
 ] as const;
 
 export type SeasonalGuideSlug = (typeof SEASONAL_GUIDE_SLUGS)[number];
@@ -30,6 +31,10 @@ export interface SeasonalGuide {
   imageAlt: LocalizedCopy;
   articleSlugs: string[];
   productSlugs: string[];
+  /** Optional themed product groups; only active products are shown. */
+  productGroups?: { title: LocalizedCopy; slugs: string[] }[];
+  /** Shows the short gift enquiry form and FAQ. */
+  enquiry?: boolean;
 }
 
 export const SEASONAL_GUIDES: SeasonalGuide[] = [
@@ -112,6 +117,32 @@ export const SEASONAL_GUIDES: SeasonalGuide[] = [
     imageAlt: { en: 'Lake Chiemsee and the Bavarian Alps', de: 'Chiemsee und die bayerischen Alpen' },
     articleSlugs: ['chiemgau-finest-dairy', 'handmade-in-bavaria-2026'],
     productSlugs: ['bayerwald-holundersirup', 'bayerwald-honig', 'baldauf-bio-1862-masterpiece'],
+  },
+  {
+    slug: 'munich-christmas-gifts',
+    title: { en: 'Munich Christmas gift guide', de: 'Weihnachtsgeschenke aus München & Bayern' },
+    eyebrow: { en: 'Christmas guide', de: 'Weihnachtsguide' },
+    description: {
+      en: 'Curated Christmas gifts from Bavarian makers, for Munich and beyond. Each gift is bought directly from its maker.',
+      de: 'Ausgewählte Weihnachtsgeschenke bayerischer Macher, für München und darüber hinaus. Gekauft wird direkt beim Macher.',
+    },
+    introduction: {
+      en: 'Fine food, spirits and beer with a clear origin: a short selection of Bavarian makers for presents that tell a story.',
+      de: 'Feinkost, Spirituosen und Bier mit klarer Herkunft: eine kleine Auswahl bayerischer Macher für Geschenke mit Geschichte.',
+    },
+    journalHeading: { en: 'Stories behind the gifts', de: 'Geschichten hinter den Geschenken' },
+    productsHeading: { en: 'Christmas gifts from Bavaria', de: 'Weihnachtsgeschenke aus Bayern' },
+    image: oktoberfestImage,
+    shareImage: '/og/guides/advent-gifting.jpg',
+    imageAlt: { en: 'View across Munich', de: 'Blick über München' },
+    articleSlugs: ['handmade-in-bavaria-2026'],
+    productSlugs: [],
+    productGroups: [
+      { title: { en: 'Fine food', de: 'Genuss & Feinkost' }, slugs: ['two-mustards-gift-bag', 'baldauf-bio-1862-masterpiece', 'schad-weisstannenhonig', 'herrmannsdorfer-fenchelsalami'] },
+      { title: { en: 'Spirits & beer', de: 'Spirituosen & Bier' }, slugs: ['josef-bavarian-gin', 'raritas-pistachio-egg-liqueur', 'williams-pear-brandy', 'maisel-chocolate-bock'] },
+      { title: { en: 'For the table at home', de: 'Für Zuhause' }, slugs: ['germania-beer-glass', 'bayerwald-marmelade', 'bayerwald-meersalzpeeling'] },
+    ],
+    enquiry: true,
   },
 ];
 

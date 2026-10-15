@@ -1,0 +1,2 @@
+ALTER TABLE public.business_gift_enquiries ADD COLUMN IF NOT EXISTS source text;
+ALTER TABLE public.business_gift_enquiries ADD CONSTRAINT business_gift_enquiries_source_len CHECK (source IS NULL OR char_length(source) <= 60);

@@ -13,6 +13,7 @@ import { useJournalArticles } from '@/hooks/useJournal';
 import { useProducts } from '@/hooks/useProducts';
 import { getSeasonalGuide } from '@/data/seasonalGuides';
 import { trackEvent } from '@/lib/analytics';
+import { GuideEnquiry } from '@/components/seasonal/GuideEnquiry';
 
 const BASE_URL = 'https://www.bayernoriginal.de';
 
@@ -44,7 +45,7 @@ const SeasonalGuide = () => {
       [article.slug, article.slug_en, article.slug_de].includes(articleSlug)
     ))
     .filter((article): article is NonNullable<typeof article> => Boolean(article));
-  const curatedProducts = guide.productSlugs
+  const curatedProducts = [...guide.productSlugs, ...(guide.productGroups?.flatMap((g) => g.slugs) ?? [])]
     .map((productSlug) => products?.find((product) => product.slug === productSlug))
     .filter((product): product is NonNullable<typeof product> => Boolean(product));
   const isLoading = articlesLoading || productsLoading;
@@ -157,7 +158,15 @@ const SeasonalGuide = () => {
         <section className="border-b border-border py-12 md:py-16">
           <div className="container-wide grid gap-8 md:grid-cols-[1fr_2fr] md:items-start">
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">BayernOriginal</p>
-            <p className="max-w-3xl font-display text-2xl leading-relaxed md:text-3xl">{guide.introduction[language]}</p>
+            <div>
+              <p className="max-w-3xl font-display text-2xl leading-relaxed md:text-3xl">{guide.introduction[language]}</p>
+              {guide.enquiry && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild variant="outline"><Link to="/products">{language === 'de' ? 'Alle Produkte entdecken' : 'Browse all products'}</Link></Button>
+                  <Button asChild variant="ghost"><a href="#guide-enquiry">{language === 'de' ? 'Kurz anfragen' : 'Send a short enquiry'}</a></Button>
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
@@ -209,8 +218,30 @@ const SeasonalGuide = () => {
                       {language === 'de' ? 'Zum Katalog' : 'Browse catalog'} <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
-                  <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
-                    {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+                  {guide.productGroups ? (
+                    <div className="space-y-12">
+                      {guide.productGroups.map((group) => {
+                        const items = group.slugs
+                          .map((s) => visibleProducts.find((p) => p.slug === s))
+                          .filter((p): p is NonNullable<typeof p> => Boolean(p));
+                        if (!items.length) return null;
+                        return (
+                          <div key={group.title.en}>
+                            <h3 className="mb-5 text-xl md:text-2xl">{group.title[language]}</h3>
+                            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
+                              {items.map((product) => <ProductCard key={product.id} product={product} />)}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8 lg:grid-cols-4">
+                      {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+                    </div>
+                  )}
+                  <div className="mt-10 text-center">
+                    <Button asChild size="lg"><Link to="/products">{language === 'de' ? 'Alle Produkte entdecken' : 'Browse all products'} <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
                   </div>
                 </div>
               </section>
@@ -233,6 +264,8 @@ const SeasonalGuide = () => {
             )}
           </>
         )}
+
+        {guide.enquiry && <GuideEnquiry guideSlug={guide.slug} />}
 
         <section className="border-t border-border py-12 text-center md:py-16">
           <div className="container-wide">

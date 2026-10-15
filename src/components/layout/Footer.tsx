@@ -13,6 +13,7 @@ export function Footer() {
     { href: '/gifts', label: de ? 'Geschenke' : 'Gifts' },
     { href: '/destinations', label: t('nav.places') },
     { href: '/blog', label: t('nav.journal') },
+    { href: '/guides/munich-christmas-gifts', label: de ? 'Weihnachtsgeschenke München' : 'Munich Christmas gifts' },
     { href: '/guides/advent-gifting', label: de ? 'Adventsgeschenke' : 'Advent gifts' },
     { href: '/guides/autumn-hiking', label: de ? 'Herbstwandern' : 'Autumn hiking' },
   ];
