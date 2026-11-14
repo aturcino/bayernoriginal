@@ -67,7 +67,7 @@ const AnalyticsTracker = () => {
   return null;
 };
 
-if (typeof window !== 'undefined') initGA4();
+if (typeof window !== 'undefined') initAnalytics();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
