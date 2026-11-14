@@ -82,7 +82,7 @@ const Privacy = () => {
                     </tr>
                     <tr>
                       <td className="p-2 border-b border-border">Analyse</td>
-                      <td className="p-2 border-b border-border">Google Analytics</td>
+                      <td className="p-2 border-b border-border">PostHog</td>
                       <td className="p-2 border-b border-border">Nutzungsanalyse</td>
                       <td className="p-2 border-b border-border">14 Monate</td>
                     </tr>
@@ -99,10 +99,7 @@ const Privacy = () => {
               <h2 className="font-display text-base font-semibold text-foreground mb-2">4. Analyse-Tools</h2>
               <ul className="list-disc list-inside space-y-2">
                 <li>
-                  <strong>Google Analytics (GA4)</strong>: IP-anonymisiert, US-Transfer mit Standardvertragsklauseln. Zweck: Nutzungsstatistiken (berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Opt-Out:{' '}
-                  <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                    tools.google.com/dlpage/gaoptout
-                  </a>.
+                  <strong>PostHog</strong>: Nutzungsanalyse (Klicks, Seitenaufrufe, Journey), Hosting in der EU (PostHog Cloud EU), keine Speicherung von IP-Adressen. Zweck: Nutzungsstatistiken (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Widerspruch: über das Cookie-Banner.
                 </li>
                 
               </ul>
