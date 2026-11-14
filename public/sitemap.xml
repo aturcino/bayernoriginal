@@ -106,6 +106,18 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/brands/elly-seidl</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/brands/sigikid</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/brands/herrmannsdorfer-landwerkstaetten</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -120,6 +132,12 @@
   <url>
     <loc>https://www.bayernoriginal.de/brands/riedenburger</loc>
     <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/brands/lebkuchen-schmidt</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -160,6 +178,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/brands/gewuerze-lodner</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/brands/alpenhain</loc>
     <lastmod>2026-10-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -174,6 +198,18 @@
   <url>
     <loc>https://www.bayernoriginal.de/brands/maisel-and-friends</loc>
     <lastmod>2026-10-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/brands/pureposition</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/brands/meindl</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -322,8 +358,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/products/ellys-spirit-praline-box</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/foehnlage-praline-mix</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/products/bavarian-sweet-mustard</loc>
     <lastmod>2026-01-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/munich-praline-collection</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -376,6 +430,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/products/lebkuchen-year-collection</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/small-elisen-package</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/klimt-dose-erfuellung</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/baby-comfort-blanket-sheep</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/products/baldauf-bio-alpine-cheese</loc>
     <lastmod>2026-01-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -400,6 +478,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/products/monaco-quartett</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/nuremberg-lebkuchen-assortment</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/baby-comfort-blanket-bunny</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/baby-rattle-grip-llama</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/baby-comfort-blanket-fox</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/products/germania-beer-glass</loc>
     <lastmod>2026-01-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -414,6 +522,24 @@
   <url>
     <loc>https://www.bayernoriginal.de/products/riedenburger-emmerbier</loc>
     <lastmod>2026-01-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/growing-table-kids-desk</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/kids-swivel-chair-studdy</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/kids-bench</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -444,6 +570,18 @@
   <url>
     <loc>https://www.bayernoriginal.de/products/herrmannsdorfer-regensburger</loc>
     <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lodner-ahornzucker</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lodner-anissamen-bio</loc>
+    <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -568,12 +706,58 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/products/sigikid-organic-teddy-bear</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/pureposition-growing-baby-bed</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/kids-rolling-container</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lodner-apachi-chili</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lodner-apfel-balsamico</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/products/lodner-apfelessig-bio</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/collections/gifts-under-50</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.bayernoriginal.de/collections/premium-bavaria</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bayernoriginal.de/collections/bavarian-food-gifts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bayernoriginal.de/collections/gifts-for-children</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
