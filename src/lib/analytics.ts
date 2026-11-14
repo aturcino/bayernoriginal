@@ -1,19 +1,10 @@
-// GA4 loader — only injects gtag.js after user consent.
+// PostHog loader — only starts capturing after user consent.
+import posthog from 'posthog-js';
 import { CONSENT_CHANGE_EVENT, analyticsGranted, type ConsentState } from './consent';
 
-// Public GA4 Measurement ID. Safe to commit (it is sent in every pageview).
-// Replace with your real ID, e.g. 'G-ABC123XYZ'.
-export const GA4_MEASUREMENT_ID = 'G-D2PE1GS624';
-
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-    gtag: (...args: unknown[]) => void;
-    [key: `ga-disable-${string}`]: boolean | undefined;
-  }
-}
-
-let loaded = false;
+const POSTHOG_TOKEN = import.meta.env.VITE_LOVABLE_CONNECTOR_POSTHOG_API_KEY as string | undefined;
+const POSTHOG_REGION = (import.meta.env.VITE_LOVABLE_CONNECTOR_POSTHOG_REGION as string | undefined) || 'eu';
+const POSTHOG_HOST = POSTHOG_REGION === 'us' ? 'https://us.i.posthog.com' : 'https://eu.i.posthog.com';
 
 // Event taxonomy: use stable snake_case names and non-sensitive identifiers only.
 export type AnalyticsEvent =
@@ -105,49 +96,52 @@ export type AnalyticsEvent =
       params: { guide_slug: string; method: 'copy' | 'email'; filtered: boolean };
     };
 
+let initialized = false;
+
 function isConfigured() {
-  return /^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID);
+  return Boolean(POSTHOG_TOKEN);
 }
 
-function loadScript() {
-  window[`ga-disable-${GA4_MEASUREMENT_ID}`] = false;
-  if (loaded) return;
-  loaded = true;
+function init() {
+  if (initialized || !isConfigured()) return;
+  initialized = true;
 
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    // eslint-disable-next-line prefer-rest-params
-    window.dataLayer.push(arguments);
-  };
-  window.gtag('js', new Date());
-  window.gtag('config', GA4_MEASUREMENT_ID, {
-    send_page_view: false,
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
+  posthog.init(POSTHOG_TOKEN!, {
+    api_host: POSTHOG_HOST,
+    // No capturing until the visitor grants analytics consent.
+    opt_out_capturing_by_default: true,
+    capture_pageview: false, // SPA pageviews are sent manually via trackPageview
+    capture_pageleave: true,
+    autocapture: true, // click tracking for journey analysis
+    persistence: 'localStorage+cookie',
+    ip: false, // do not store visitor IP addresses
+    mask_all_element_attributes: true,
+    mask_all_text: false,
   });
+}
 
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
-  document.head.appendChild(s);
+function enable() {
+  init();
+  if (!initialized) return;
+  posthog.opt_in_capturing();
 }
 
 function disable() {
-  window[`ga-disable-${GA4_MEASUREMENT_ID}`] = true;
+  if (!initialized) return;
+  posthog.opt_out_capturing();
 }
 
-export function initGA4() {
+export function initAnalytics() {
   if (!isConfigured()) return;
 
-  if (analyticsGranted()) loadScript();
+  if (analyticsGranted()) enable();
 
   window.addEventListener(CONSENT_CHANGE_EVENT, (e: Event) => {
     const detail = (e as CustomEvent<ConsentState>).detail;
     if (detail?.analytics === 'granted') {
-      const wasLoaded = loaded;
-      loadScript();
-      if (!wasLoaded) trackPageview(window.location.pathname + window.location.search);
+      const wasEnabled = initialized && posthog.has_opted_in_capturing();
+      enable();
+      if (!wasEnabled) trackPageview(window.location.pathname + window.location.search);
     } else {
       disable();
     }
@@ -155,14 +149,11 @@ export function initGA4() {
 }
 
 export function trackPageview(path: string) {
-  if (!isConfigured() || !analyticsGranted() || !window.gtag) return;
-  window.gtag('config', GA4_MEASUREMENT_ID, {
-    page_path: path,
-    anonymize_ip: true,
-  });
+  if (!isConfigured() || !analyticsGranted() || !initialized) return;
+  posthog.capture('$pageview', { $current_url: window.location.origin + path });
 }
 
 export function trackEvent(event: AnalyticsEvent) {
-  if (!isConfigured() || !analyticsGranted() || !window.gtag) return;
-  window.gtag('event', event.name, event.params);
+  if (!isConfigured() || !analyticsGranted() || !initialized) return;
+  posthog.capture(event.name, event.params);
 }
