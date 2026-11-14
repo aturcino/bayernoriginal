@@ -57,6 +57,13 @@
       "when": 1792054245776,
       "tag": "0007_add_source_to_gift_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794659067488,
+      "tag": "0008_harden_featured_storage_and_enquiry_rules",
+      "breakpoints": true
     }
   ]
 }
