@@ -73,9 +73,7 @@ const Index = () => {
 
       <section className="container-wide pt-10 md:pt-14 pb-6">
         <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
-          {makers.length > 0 ? `${makers.length} ${de ? 'Macher aus Bayern.' : 'makers from Bavaria.'}` : de ? 'Macher aus Bayern.' : 'Makers from Bavaria.'}{' '}
-          <span className="text-primary italic">{de ? 'Persönlich ausgewählt.' : 'Hand-picked.'}</span>
-        </h1>
+          {makers.length > 0 ? `${makers.length} ${de ? 'Macher aus Bayern.' : 'makers from Bavaria.'}` : de ? 'Macher aus Bayern.' : 'Makers from Bavaria.'}</h1>
       </section>
 
       <div className="sticky top-16 md:top-20 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
