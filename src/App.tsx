@@ -8,34 +8,14 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { initAnalytics, trackPageview } from "@/lib/analytics";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
-import Products from "./pages/Products";
 import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
-import About from "./pages/About";
-import ForBusiness from "./pages/ForBusiness";
-import Apply from "./pages/Apply";
-import BusinessContact from "./pages/BusinessContact";
-import Gifts from "./pages/Gifts";
-import Go from "./pages/Go";
-import ProductDetail from "./pages/ProductDetail";
-import CollectionPage from "./pages/CollectionPage";
-import FAQ from "./pages/FAQ";
-import BusinessGifts from "./pages/BusinessGifts";
-import Contact from "./pages/Contact";
-import ComingSoon from "./pages/ComingSoon";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
-import Journal from "./pages/Journal";
-import JournalArticle from "./pages/JournalArticle";
 import Imprint from "./pages/Imprint";
-import Destinations from "./pages/Destinations";
-import DestinationDetail from "./pages/DestinationDetail";
-import DestinationCategory from "./pages/DestinationCategory";
-import Regions from "./pages/Regions";
-import SearchPage from "./pages/Search";
-import SeasonalGuide from "./pages/SeasonalGuide";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/auth/Login";
+import { useParams } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 
 // Lazy load admin pages
@@ -67,6 +47,11 @@ const AnalyticsTracker = () => {
   return null;
 };
 
+const GoRedirect = () => {
+  const { maker } = useParams();
+  return <Navigate to={maker ? `/brands/${maker}` : "/makers"} replace />;
+};
+
 if (typeof window !== 'undefined') initAnalytics();
 
 const App = () => (
@@ -80,37 +65,20 @@ const App = () => (
           <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:slug" element={<ProductDetail />} />
-            <Route path="/collections/:slug" element={<CollectionPage />} />
-            {/* /brands list is deprecated — /makers is canonical. Client-side redirect (Lovable hosting can't issue real 301s). */}
-            <Route path="/brands" element={<Navigate to="/makers" replace />} />
             <Route path="/makers" element={<Brands />} />
-            <Route path="/regions" element={<Regions />} />
-            <Route path="/search" element={<SearchPage />} />
+            <Route path="/brands" element={<Navigate to="/makers" replace />} />
             <Route path="/brands/:id" element={<BrandDetail />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/for-brands" element={<Navigate to="/for-business" replace />} />
-            <Route path="/partner" element={<Navigate to="/for-business" replace />} />
-            <Route path="/become-a-maker" element={<Navigate to="/apply" replace />} />
-            <Route path="/for-business" element={<ForBusiness />} />
-            <Route path="/for-business/contact" element={<BusinessContact />} />
-            <Route path="/apply" element={<Apply />} />
-            <Route path="/gifts" element={<Gifts />} />
-            <Route path="/go/:maker/:product?" element={<Go />} />
-            <Route path="/firmenpraesente" element={<BusinessGifts />} />
-            <Route path="/business-gifts" element={<Navigate to="/firmenpraesente" replace />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/blog" element={<Journal />} />
-            <Route path="/blog/:slug" element={<JournalArticle />} />
-            <Route path="/guides/:slug" element={<SeasonalGuide />} />
+            <Route path="/go/:maker/:product?" element={<GoRedirect />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/imprint" element={<Imprint />} />
-            <Route path="/destinations" element={<Destinations />} />
-            <Route path="/destinations/category/:categorySlug" element={<DestinationCategory />} />
-            <Route path="/destinations/:slug" element={<DestinationDetail />} />
+            {/* Removed sections redirect so old links keep working */}
+            {['/products', '/products/:slug', '/collections/:slug', '/regions', '/search', '/gifts', '/destinations', '/destinations/*'].map((p) => (
+              <Route key={p} path={p} element={<Navigate to="/makers" replace />} />
+            ))}
+            {['/about', '/for-brands', '/partner', '/become-a-maker', '/for-business', '/for-business/contact', '/apply', '/firmenpraesente', '/business-gifts', '/faq', '/contact', '/blog', '/blog/:slug', '/guides/:slug'].map((p) => (
+              <Route key={p} path={p} element={<Navigate to="/" replace />} />
+            ))}
             <Route path="/login" element={<Login />} />
             
             {/* Admin Routes */}

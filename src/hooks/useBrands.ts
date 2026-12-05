@@ -80,6 +80,7 @@ export function useBrands(options?: { includeInactive?: boolean; useAdminAccess?
               )
             )
           `)
+          .not('town', 'is', null)
           .eq('is_active', true)
           .order('name', { ascending: true });
 
@@ -132,6 +133,7 @@ export function useBrand(slug: string, useAdminAccess?: boolean) {
               )
             )
           `)
+          .not('town', 'is', null)
           .eq('slug', slug)
           .maybeSingle();
 
@@ -164,6 +166,7 @@ export function useFeaturedBrands() {
             )
           )
         `)
+          .not('town', 'is', null)
         .eq('is_active', true)
         .eq('is_featured', true)
         .order('name', { ascending: true })

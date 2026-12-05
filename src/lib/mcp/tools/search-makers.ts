@@ -17,6 +17,7 @@ export default defineTool({
     let q = supabaseAnon()
       .from("brands_public")
       .select("slug,name,town,region,region_key,description_en,description_de,origin_label,website")
+      .not("town", "is", null)
       .order("name")
       .limit(limit);
     if (region) q = q.eq("region_key", region);

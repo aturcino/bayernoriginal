@@ -66,7 +66,7 @@ var search_makers_default = defineTool({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, region, language, limit }) => {
-    let q = supabaseAnon().from("brands_public").select("slug,name,town,region,region_key,description_en,description_de,origin_label,website").order("name").limit(limit);
+    let q = supabaseAnon().from("brands_public").select("slug,name,town,region,region_key,description_en,description_de,origin_label,website").not("town", "is", null).order("name").limit(limit);
     if (region) q = q.eq("region_key", region);
     if (query) {
       const s = query.replace(/[%,()]/g, " ");
@@ -89,115 +89,13 @@ var search_makers_default = defineTool({
   }
 });
 
-// src/lib/mcp/tools/search-products.ts
-import { defineTool as defineTool2, ToolError as ToolError2 } from "npm:@lovable.dev/mcp-js@3.0.5";
-import { z as z2 } from "npm:zod@^3.25.76";
-var search_products_default = defineTool2({
-  name: "search_products",
-  title: "Search products",
-  description: "Search Bavarian products featured on BayernOriginal; purchases happen at each maker's own shop.",
-  inputSchema: {
-    query: z2.string().trim().max(100).optional().describe("Product name or keyword."),
-    max_price: z2.number().positive().optional().describe("Maximum price in EUR."),
-    language: z2.enum(["en", "de"]).default("en"),
-    limit: z2.number().int().min(1).max(50).default(20)
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ query, max_price, language, limit }) => {
-    let q = supabaseAnon().from("products").select("slug,name_en,name_de,short_description_en,short_description_de,price,currency").eq("is_active", true).order("name_en").limit(limit);
-    if (max_price) q = q.lte("price", max_price);
-    if (query) {
-      const s = query.replace(/[%,()]/g, " ");
-      const { data: makers } = await supabaseAnon().from("brands_public").select("id").ilike("name", `%${s}%`);
-      const makerIds = (makers ?? []).map((m) => m.id);
-      const productMatch = `name_en.ilike.%${s}%,name_de.ilike.%${s}%,description_en.ilike.%${s}%,description_de.ilike.%${s}%`;
-      q = q.or(makerIds.length ? `${productMatch},brand_id.in.(${makerIds.join(",")})` : productMatch);
-    }
-    const { data, error } = await q;
-    if (error) throw new ToolError2(error.message);
-    const products = (data ?? []).map((p) => ({
-      name: language === "de" ? p.name_de : p.name_en,
-      description: (language === "de" ? p.short_description_de : p.short_description_en) ?? null,
-      price: Number(p.price),
-      currency: p.currency ?? "EUR",
-      page_url: `${SITE}/products/${p.slug}`
-    }));
-    return {
-      content: [{ type: "text", text: JSON.stringify(products, null, 2) }],
-      structuredContent: { products }
-    };
-  }
-});
-
-// src/lib/mcp/tools/list-destinations.ts
-import { defineTool as defineTool3, ToolError as ToolError3 } from "npm:@lovable.dev/mcp-js@3.0.5";
-import { z as z3 } from "npm:zod@^3.25.76";
-var list_destinations_default = defineTool3({
-  name: "list_destinations",
-  title: "List places",
-  description: "List published Bavarian places and travel destinations described on BayernOriginal.",
-  inputSchema: {
-    query: z3.string().trim().max(100).optional().describe("Place name to match."),
-    language: z3.enum(["en", "de"]).default("en")
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ query, language }) => {
-    let q = supabaseAnon().from("destinations").select("slug,name_en,name_de,teaser_en,teaser_de,region").eq("is_published", true).order("sort_order");
-    if (query) {
-      const s = query.replace(/[%,()]/g, " ");
-      q = q.or(`name_en.ilike.%${s}%,name_de.ilike.%${s}%`);
-    }
-    const { data, error } = await q;
-    if (error) throw new ToolError3(error.message);
-    const places = (data ?? []).map((d) => ({
-      name: language === "de" ? d.name_de : d.name_en,
-      teaser: (language === "de" ? d.teaser_de : d.teaser_en) ?? null,
-      region: d.region ?? null,
-      page_url: `${SITE}/destinations/${d.slug}`
-    }));
-    return {
-      content: [{ type: "text", text: JSON.stringify(places, null, 2) }],
-      structuredContent: { places }
-    };
-  }
-});
-
-// src/lib/mcp/tools/list-journal-stories.ts
-import { defineTool as defineTool4, ToolError as ToolError4 } from "npm:@lovable.dev/mcp-js@3.0.5";
-import { z as z4 } from "npm:zod@^3.25.76";
-var list_journal_stories_default = defineTool4({
-  name: "list_journal_stories",
-  title: "List Journal stories",
-  description: "List published BayernOriginal Journal stories about Bavarian culture, craft and travel.",
-  inputSchema: {
-    language: z4.enum(["en", "de"]).default("en"),
-    limit: z4.number().int().min(1).max(50).default(20)
-  },
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ language, limit }) => {
-    const { data, error } = await supabaseAnon().from("journal_articles").select("slug,title_en,title_de,excerpt_en,excerpt_de,published_at,is_partner_feature").eq("is_published", true).order("published_at", { ascending: false }).limit(limit);
-    if (error) throw new ToolError4(error.message);
-    const stories = (data ?? []).map((a) => ({
-      title: language === "de" ? a.title_de : a.title_en,
-      excerpt: (language === "de" ? a.excerpt_de : a.excerpt_en) ?? null,
-      published_at: a.published_at ?? null,
-      partner_feature: Boolean(a.is_partner_feature),
-      page_url: `${SITE}/blog/${a.slug}`
-    }));
-    return {
-      content: [{ type: "text", text: JSON.stringify(stories, null, 2) }],
-      structuredContent: { stories }
-    };
-  }
-});
-
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
   name: "bayernoriginal",
   title: "BayernOriginal",
-  version: "0.1.0",
-  instructions: "Read-only discovery of BayernOriginal's curated Bavarian makers, products, places and Journal stories. BayernOriginal does not sell products; link users to the returned page_url. Use language 'de' for German.",
-  tools: [search_makers_default, search_products_default, list_destinations_default, list_journal_stories_default]
+  version: "0.2.0",
+  instructions: "Read-only discovery of BayernOriginal's curated makers and brands from Bavaria. Link users to the returned page_url. Use language 'de' for German.",
+  tools: [search_makers_default]
 });
 
 // lovable-mcp-supabase-entry.ts

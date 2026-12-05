@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "bayernoriginal",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "title": "BayernOriginal"
     },
     "tools": [
@@ -42,111 +42,6 @@
               ],
               "default": "en",
               "description": "Language for descriptions."
-            },
-            "limit": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50,
-              "default": 20
-            }
-          },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "search_products",
-        "title": "Search products",
-        "description": "Search Bavarian products featured on BayernOriginal; purchases happen at each maker's own shop.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "query": {
-              "type": "string",
-              "maxLength": 100,
-              "description": "Product name or keyword."
-            },
-            "max_price": {
-              "type": "number",
-              "exclusiveMinimum": 0,
-              "description": "Maximum price in EUR."
-            },
-            "language": {
-              "type": "string",
-              "enum": [
-                "en",
-                "de"
-              ],
-              "default": "en"
-            },
-            "limit": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50,
-              "default": 20
-            }
-          },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "list_destinations",
-        "title": "List places",
-        "description": "List published Bavarian places and travel destinations described on BayernOriginal.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "query": {
-              "type": "string",
-              "maxLength": 100,
-              "description": "Place name to match."
-            },
-            "language": {
-              "type": "string",
-              "enum": [
-                "en",
-                "de"
-              ],
-              "default": "en"
-            }
-          },
-          "additionalProperties": false,
-          "$schema": "http://json-schema.org/draft-07/schema#"
-        },
-        "outputSchema": null
-      },
-      {
-        "name": "list_journal_stories",
-        "title": "List Journal stories",
-        "description": "List published BayernOriginal Journal stories about Bavarian culture, craft and travel.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": true,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "type": "object",
-          "properties": {
-            "language": {
-              "type": "string",
-              "enum": [
-                "en",
-                "de"
-              ],
-              "default": "en"
             },
             "limit": {
               "type": "integer",

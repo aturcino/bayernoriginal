@@ -56,3 +56,8 @@
 - [ ] Tag products/makers (handmade, travel-friendly, sustainable…) to unlock Craft and International Guests collections — needs your facts
 - [ ] Link makers/products to destinations and articles to makers/products — needs your editorial choices
 - [ ] "Why we like it" texts — needs your editorial voice
+
+## Simplified makers-only rebuild
+- [x] Restructure categories (Food, Tracht, Beauty, Home & Craft + Kids)
+- [x] Simplified header, footer, home, maker list, maker page
+- [x] Remove old sections with redirects; sitemap, crawler pages, MCP updated
