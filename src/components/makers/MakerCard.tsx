@@ -2,11 +2,9 @@ import { ArrowUpRight, Instagram } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { localizePlace } from '@/components/Place';
 import { adminRegionLabel } from '@/lib/adminRegions';
-import { getMakerInitials } from '@/lib/makerCard';
+import { getMakerInitials, hasMakerLogo } from '@/lib/makerCard';
 import { trackEvent } from '@/lib/analytics';
 import type { BrandWithCategories } from '@/hooks/useBrands';
-
-const realLogo = (url: string | null) => !!url && !url.includes('bo-placeholder');
 
 type CardMaker = BrandWithCategories & {
   town?: string | null;
@@ -19,7 +17,7 @@ export function MakerCard({ maker, position }: { maker: BrandWithCategories; pos
   const m = maker as CardMaker;
   const description = language === 'de' ? maker.description_de || maker.description_en : maker.description_en || maker.description_de;
   const place = [localizePlace(m.town || '', language), adminRegionLabel(m.admin_region, language)].filter(Boolean).join(' · ');
-  const hasLogo = realLogo(maker.logo_url);
+  const hasLogo = hasMakerLogo(maker.logo_url);
 
   return (
     <article className="maker-card group flex h-full min-w-0 flex-col border bg-background p-4 transition-colors hover:border-primary/60 sm:p-5">

@@ -1,3 +1,7 @@
+export function hasMakerLogo(url: string | null | undefined): boolean {
+  return !!url && !url.includes('bo-placeholder');
+}
+
 export function getMakerInitials(name: string): string {
   return name
     .replace(/[()]/g, ' ')
