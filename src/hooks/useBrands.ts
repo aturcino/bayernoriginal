@@ -14,6 +14,7 @@ export interface Brand {
   region: string | null;
   region_key?: string | null;
   website: string | null;
+  instagram_url?: string | null;
   subscription_tier: 'free' | 'premium' | 'enterprise';
   subscription_expires_at: string | null;
   is_active: boolean;

@@ -27,6 +27,7 @@ const brandSchema = z.object({
   cover_image_url: z.string().url().optional().or(z.literal('')),
   region: z.string().optional(),
   website: z.string().url().optional().or(z.literal('')),
+  instagram_url: z.string().url().optional().or(z.literal('')),
   subscription_tier: z.enum(['free', 'premium', 'enterprise']),
   is_active: z.boolean(),
   is_featured: z.boolean(),
@@ -64,6 +65,7 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
       cover_image_url: brand?.cover_image_url ?? '',
       region: brand?.region ?? '',
       website: brand?.website ?? '',
+      instagram_url: brand?.instagram_url ?? '',
       subscription_tier: brand?.subscription_tier ?? 'free',
       is_active: brand?.is_active ?? true,
       is_featured: brand?.is_featured ?? false,
@@ -81,6 +83,7 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
         logo_url: data.logo_url || null,
         cover_image_url: data.cover_image_url || null,
         website: data.website || null,
+        instagram_url: data.instagram_url || null,
         description_en: data.description_en || null,
         description_de: data.description_de || null,
         story_en: data.story_en || null,
@@ -175,6 +178,18 @@ export function BrandForm({ brand, onSuccess, onCancel }: BrandFormProps) {
             <p className="text-sm text-destructive">{errors.website.message}</p>
           )}
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="instagram_url">Instagram URL</Label>
+        <Input
+          id="instagram_url"
+          {...register('instagram_url')}
+          placeholder="https://instagram.com/..."
+        />
+        {errors.instagram_url && (
+          <p className="text-sm text-destructive">{errors.instagram_url.message}</p>
+        )}
       </div>
 
       <div className="space-y-2">

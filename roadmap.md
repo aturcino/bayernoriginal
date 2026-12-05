@@ -6,3 +6,6 @@
 - [x] Add the curated/A–Z sort control with URL persistence
 - [x] Test sorting rules and verify filtering in the preview
 - [x] Keep Hesse-based Kreative Finger excluded (confirmed by user)
+- [x] Standardize maker card logo, typography, and footer layout
+- [x] Add optional maker Instagram URLs and admin editing
+- [x] Test card helpers and verify desktop/mobile card layouts

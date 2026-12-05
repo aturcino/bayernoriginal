@@ -223,6 +223,7 @@ export type Database = {
           featured_rank: number | null
           has_webshop: boolean
           id: string
+          instagram_url: string | null
           is_active: boolean | null
           is_editors_pick: boolean
           is_featured: boolean | null
@@ -260,6 +261,7 @@ export type Database = {
           featured_rank?: number | null
           has_webshop?: boolean
           id?: string
+          instagram_url?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean
           is_featured?: boolean | null
@@ -296,6 +298,7 @@ export type Database = {
           featured_rank?: number | null
           has_webshop?: boolean
           id?: string
+          instagram_url?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean
           is_featured?: boolean | null
@@ -1416,6 +1419,7 @@ export type Database = {
           featured_rank: number | null
           has_webshop: boolean | null
           id: string | null
+          instagram_url: string | null
           is_active: boolean | null
           is_editors_pick: boolean | null
           is_featured: boolean | null
@@ -1450,6 +1454,7 @@ export type Database = {
           featured_rank?: number | null
           has_webshop?: boolean | null
           id?: string | null
+          instagram_url?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
           is_featured?: boolean | null
@@ -1483,6 +1488,7 @@ export type Database = {
           featured_rank?: number | null
           has_webshop?: boolean | null
           id?: string | null
+          instagram_url?: string | null
           is_active?: boolean | null
           is_editors_pick?: boolean | null
           is_featured?: boolean | null
