@@ -1,31 +1,44 @@
-# Munich maker map
+# Rebuild: simplified BayernOriginal (makers only)
 
-A new bilingual page at `/munich-makers` (German and English share the address) with a map of Munich and the area around it. Next to the map is a list of maker cards.
+## Goal
+A calm, simple site that shows only producers and brands from Bavaria. Visitors browse makers by category and open a maker page; the only way off the site is the labelled "Visit shop / Visit maker" button.
 
-## Which makers
-- **In Munich:** Hofbräu, Porzellan Manufaktur Nymphenburg and Hofpfisterei.
-- **Near Munich:** visible makers within about an hour of the city, such as Tegernsee, Starnberg, Dachau, Freising and Jetzendorf (LOWA). These go under a separate heading, "In der Umgebung / Near Munich", with the town name and distance shown, so nobody thinks they are in the city.
-- Hidden makers never appear.
+## What stays
+- Home page: short intro, category tiles, selected makers
+- Maker list (/makers) with category and region filters
+- Maker pages (/brands/:slug) with story, location, products shown on the page, and the shop button
+- Legal pages (imprint, privacy), cookie consent, EN/DE toggle
+- Admin area for makers, products and the maker pipeline
 
-## Each maker card
-- Logo, name and town
-- Street address, taken from the maker's own website, with "checked on <date>". Each one is listed for you to review.
-- A short story of 1–2 sentences, from the stored description
-- "Meet the maker" link to `/brands/<slug>`, plus "Opening hours on the maker's website" as a labelled external link
-- No opening hours shown on the page, as you asked
+## What goes away (redirected, not broken)
+- Places/destinations, Journal, seasonal and Munich guides, search, collections, product detail pages, FAQ
+- Business pages: /for-business, /firmenpraesente, /business-gifts, contact and apply forms, partner pricing
+- Old URLs redirect to /makers, the matching maker page or the home page, so Google links keep working
+- Stored data (articles, places, enquiries) stays in the database and is only hidden, so nothing is lost
 
-## Map
-- Uses the same OpenStreetMap map as the Places page, centred on Munich
-- One pin per maker. Clicking a pin highlights its card and offers a link to the maker's page.
-- Makers without a confirmed address stay in the list without a pin. Pins are never guessed.
+## Categories
+1. Food & drink (Essen & Trinken)
+2. Tracht & fashion (Tracht & Mode)
+3. Beauty & care (Schönheit & Pflege)
+4. Home & craft (Wohnen & Handwerk), with Kids (Kinder) as a subcategory
 
-## Finding the page
-- Linked from the footer, the Munich destination page and the Munich Christmas guide
-- Has its own Google title and description and is added to the sitemap
+Existing makers move as follows: Food goes to Food & drink; Fashion goes to Tracht & fashion; Beauty goes to Beauty & care; Home, Craft and Kids go to Home & craft. Gifts and Outdoor are removed; outdoor shoe makers (LOWA, Meindl) go to Tracht & fashion.
+
+## Bavaria only
+Only makers with a confirmed Bavarian town appear. Makers without one are hidden until checked.
+
+## Build order
+1. Restructure the categories and reassign makers and products
+2. New simplified navigation, header and footer
+3. Rebuilt home page, maker list and maker page
+4. Remove old pages and add redirects
+5. Update the sitemap, search-readable page text and analytics events
+6. Check both languages in the preview
 
 ## Technical details
-- Migration: nullable `brands.street_address`, `postal_code`, `latitude`, `longitude`, `address_checked_at`. Recreate `brands_public` to expose them and grant select to anon.
-- Coordinates are set once per address by geocoding through OpenStreetMap Nominatim at data-entry time. There is no live lookup and no new connector.
-- Selection: `munichMakers()` in `src/lib/munichMakers.ts`, using an explicit Munich town match plus a curated "near" list of town names with a haversine distance limit of about 60 km from Marienplatz. Covered by a unit test.
-- Page `src/pages/MunichMakers.tsx` reuses the Leaflet setup from `DestinationMap`, `BreadcrumbJsonLd`, and `ExternalShopDisclosure` (kind `website`), with ItemList JSON-LD. Outbound links go through `goPath()`.
-- Add the route in `App.tsx`, plus entries in `prerender-plugin.ts` and `sitemap.xml`. Add a BrandForm field so the admin can edit addresses.
+- Migration: rename and relabel `categories` rows (food, fashion→tracht, beauty, home→home-craft); remap `brand_categories` and `products.category_id` from kids/craft/gifts/outdoor; set Kids products' `subcategory='kids'`; delete the empty gifts/outdoor rows after remapping.
+- App.tsx: drop removed routes and add `<Navigate>` redirects; delete their page components and orphaned components (NextSteps uses, seasonal guides, search).
+- Keep `/go/:maker/:product?` tracking, `brands_public`, ProductCard (inline on maker pages).
+- Filter public maker queries to rows with non-null `town`.
+- Update `scripts/prerender-plugin.ts`, sitemap, footer, MCP server (remove destinations/journal tools), and AGENTS.md rules for removed features.
+- Edge function `notify-maker-submission` stays deployed but unused.
