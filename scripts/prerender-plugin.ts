@@ -52,7 +52,6 @@ const STATIC: Page[] = [
   { path: "/imprint", title: "Imprint | BayernOriginal", h1: "Imprint", description: "Legal notice for BayernOriginal by AfterTheRain." },
 ];
 
-const ABOUT = `<section><h2>Über BayernOriginal</h2><p>BayernOriginal ist ein unabhängiges, kuratiertes Verzeichnis echter bayerischer Manufakturen, Werkstätten, Weingüter und regionaler Erzeuger aus allen sieben Regierungsbezirken: Oberbayern, Niederbayern, Oberpfalz, Oberfranken, Mittelfranken, Unterfranken und Schwaben. Jeder Eintrag führt direkt zur Website des Machers.</p><h2>About BayernOriginal</h2><p>BayernOriginal is an independent, curated directory of authentic Bavarian manufactories, workshops, wineries and regional producers across all seven Bavarian administrative districts. It helps you find goods genuinely made in Bavaria — such as bespoke Hirschlederhosen, organic sourdough bread, Franconian wines, hand-carved wooden figures, handwoven baskets and natural wool felt — rather than mass-produced souvenirs. Makers are included for verifiable production in Bavaria and traditional or artisanal methods.</p></section>`;
 
 async function collect(): Promise<Page[]> {
   const pages = STATIC.map((p) => ({ ...p }));
@@ -69,7 +68,7 @@ async function collect(): Promise<Page[]> {
       const name = b.website ? `<a href="${esc(b.website)}">${esc(b.name)}</a>` : esc(b.name);
       return `<article><h3>${name}</h3><address>${esc(place)}</address>${d ? `<p>${esc(cut(d, 400))}</p>` : ""}</article>`;
     }).join("");
-    home.html = `<section><h2>Macher aus Bayern</h2>${cards}</section>${ABOUT}`;
+    home.html = `<section><h2>Macher aus Bayern</h2>${cards}</section>`;
   }
   return pages;
 }

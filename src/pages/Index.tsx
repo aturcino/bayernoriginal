@@ -12,7 +12,6 @@ import { ADMIN_REGIONS } from '@/lib/adminRegions';
 import { parseMakerSort, sortMakers } from '@/lib/makerSorting';
 import { cn } from '@/lib/utils';
 import { buildDirectoryJsonLd, serializeJsonLd } from '@/lib/structuredData';
-import { AboutBayernOriginal } from '@/components/makers/AboutBayernOriginal';
 import { Button } from '@/components/ui/button';
 
 
@@ -124,7 +123,6 @@ const Index = () => {
         )}
       </section>
 
-      <AboutBayernOriginal />
 
       <section className="container-wide pb-16 md:pb-20">
         <div className="border-t border-border pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
