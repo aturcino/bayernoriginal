@@ -9,3 +9,7 @@
 - [x] Standardize maker card logo, typography, and footer layout
 - [x] Add optional maker Instagram URLs and admin editing
 - [x] Test card helpers and verify desktop/mobile card layouts
+- [x] Compact maker cards and remove title/location spacing gaps
+- [x] Prevent container and sort-control clipping at responsive widths
+- [x] Complete curated ranks 1–9 and add the editorial subtitle
+- [x] Verify card spacing, grid columns, and curated order in the preview

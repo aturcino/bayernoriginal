@@ -22,25 +22,27 @@ export function MakerCard({ maker, position }: { maker: BrandWithCategories; pos
   const hasLogo = realLogo(maker.logo_url);
 
   return (
-    <article className="group flex h-[360px] flex-col border border-border bg-background p-5 transition-colors hover:border-primary/60 md:p-6">
-      <div className="mb-5 flex h-20 shrink-0 items-center rounded-sm bg-secondary/40 px-4">
-        {hasLogo ? (
-          <img
-            src={maker.logo_url!}
-            alt={`${maker.name} Logo`}
-            loading="lazy"
-            className="max-h-12 w-auto max-w-full object-contain"
-          />
-        ) : (
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-background font-display text-lg font-semibold tracking-wide text-primary" aria-hidden="true">
-            {getMakerInitials(maker.name)}
-          </div>
-        )}
-      </div>
+    <article className="group flex h-full flex-col border border-border bg-background p-6 transition-colors hover:border-primary/60">
+      <div className="flex flex-col">
+        <div className={`mb-4 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden ${hasLogo ? '' : 'rounded-full bg-secondary text-primary'}`}>
+          {hasLogo ? (
+            <img
+              src={maker.logo_url!}
+              alt={`${maker.name} Logo`}
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          ) : (
+            <span className="font-display text-lg font-semibold tracking-wide" aria-hidden="true">
+              {getMakerInitials(maker.name)}
+            </span>
+          )}
+        </div>
 
-      <h3 className="h-14 font-display text-xl font-semibold leading-7 text-primary line-clamp-2">{maker.name}</h3>
-      <p className="mt-1 h-4 truncate text-[11px] uppercase leading-4 tracking-wider text-muted-foreground">{place}</p>
-      <p className="mt-3 h-[4.5rem] text-sm leading-6 text-muted-foreground line-clamp-3">{description}</p>
+        <h3 className="font-display text-xl font-semibold leading-7 text-primary line-clamp-2">{maker.name}</h3>
+        <p className="mt-2 truncate text-[11px] uppercase leading-4 tracking-wider text-muted-foreground">{place}</p>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground line-clamp-3">{description}</p>
+      </div>
 
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
         {maker.website && (

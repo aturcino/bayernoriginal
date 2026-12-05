@@ -76,6 +76,11 @@ const Index = () => {
       <section className="container-wide pt-10 md:pt-14 pb-6">
         <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
           {makers.length > 0 ? `${makers.length} ${de ? 'Macher aus Bayern.' : 'makers from Bavaria.'}` : de ? 'Macher aus Bayern.' : 'Makers from Bavaria.'}</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground md:text-base">
+          {de
+            ? 'Handverlesene Werkstätten, Familienbetriebe und unabhängige Macher in ganz Bayern.'
+            : 'Handpicked workshops, family farms, and independent artisans across Bavaria.'}
+        </p>
       </section>
 
       <div className="sticky top-16 md:top-20 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
@@ -94,7 +99,7 @@ const Index = () => {
                 </button>
               ))}
             </div>
-            <div className="flex shrink-0 items-center rounded-full border border-border bg-background p-0.5 font-display text-xs sm:text-sm" role="group" aria-label={de ? 'Sortierung' : 'Sort order'}>
+            <div className="flex max-w-full shrink-0 items-center rounded-full border border-border bg-background p-0.5 font-display text-xs sm:text-sm" role="group" aria-label={de ? 'Sortierung' : 'Sort order'}>
               <button type="button" aria-pressed={sort === 'curated'} onClick={() => set('sort', 'curated')}
                 className={cn('rounded-full px-2.5 py-1 transition-colors', sort === 'curated' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
                 {de ? 'Empfohlen' : 'Recommended'}
@@ -117,7 +122,7 @@ const Index = () => {
             {anyFilter && <button type="button" onClick={() => setParams({}, { replace: true })} className="mt-3 text-primary underline underline-offset-4">{de ? 'Filter zurücksetzen' : 'Reset filters'}</button>}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((m, i) => <MakerCard key={m.id} maker={m} position={i + 1} />)}
           </div>
         )}
