@@ -9,6 +9,15 @@ import { Progress } from '@/components/ui/progress';
 import type { Brand } from '@/hooks/useBrands';
 
 type Result = { id: string; name: string; updated: string[]; notes: string[]; error?: string };
+const germanNotes: Record<string, string> = {
+  'All fields already present': 'Alle Angaben sind bereits vorhanden',
+  'Existing link is a directory, not an official maker website; manual review required': 'Der bestehende Link führt zu einem Verzeichnis; bitte die offizielle Website manuell prüfen',
+  'No official website could be verified': 'Keine offizielle Website konnte bestätigt werden',
+  'Website did not return HTML': 'Die Website liefert keinen lesbaren Seiteninhalt',
+  'Website redirected to a third-party directory': 'Die Website leitet zu einem fremden Verzeichnis weiter',
+  'No unambiguous official Instagram profile found': 'Kein eindeutiges offizielles Instagram-Profil gefunden',
+  'No clean logo found; monogram preserved': 'Kein geeignetes Logo gefunden; Initialen bleiben erhalten',
+};
 
 export function MakerEnrichment({ makers }: { makers: Brand[] }) {
   const { language } = useLanguage();
@@ -20,6 +29,8 @@ export function MakerEnrichment({ makers }: { makers: Brand[] }) {
   const [total, setTotal] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
   const pending = makers.filter(m => !m.website || !m.logo_url || !m.instagram_url);
+  const fieldLabel = (field: string) => field === 'logo_url' ? 'Logo' : field === 'instagram_url' ? 'Instagram' : 'Website';
+  const noteLabel = (note: string) => !de ? note : germanNotes[note] || (note.startsWith('Logo candidate skipped:') ? `Logo übersprungen: ${note.slice('Logo candidate skipped:'.length)}` : note);
 
   const enrich = async () => {
     stop.current = false;
@@ -59,7 +70,7 @@ export function MakerEnrichment({ makers }: { makers: Brand[] }) {
         <details className="text-sm" open={!running}>
           <summary className="cursor-pointer text-muted-foreground">{de ? 'Prüfergebnisse' : 'Enrichment results'}</summary>
           <ul className="mt-2 max-h-64 space-y-2 overflow-y-auto" aria-live="polite">
-            {results.map(result => <li key={result.id} className="border-b border-border pb-2"><span className="font-medium">{result.name}</span><span className={result.error ? 'text-destructive' : 'text-muted-foreground'}> — {result.error || (result.updated.length ? result.updated.join(', ') : de ? 'Unverändert' : 'Unchanged')}{result.notes.length > 0 ? ` · ${result.notes.join('; ')}` : ''}</span></li>)}
+            {results.map(result => <li key={result.id} className="border-b border-border pb-2"><span className="font-medium">{result.name}</span><span className={result.error ? 'text-destructive' : 'text-muted-foreground'}> — {result.error || (result.updated.length ? result.updated.map(fieldLabel).join(', ') : de ? 'Unverändert' : 'Unchanged')}{result.notes.length > 0 ? ` · ${result.notes.map(noteLabel).join('; ')}` : ''}</span></li>)}
           </ul>
         </details>
       )}

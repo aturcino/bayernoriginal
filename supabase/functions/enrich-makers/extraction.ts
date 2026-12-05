@@ -54,7 +54,12 @@ export function extractAssets(document: Document, base: string): { instagram: st
   const resolve = (value: string | null) => {
     try { return value ? publicHttpsUrl(new URL(value, base).href).href : null; } catch { return null; }
   };
-  for (const el of Array.from(document.querySelectorAll('header img, nav img, header svg, nav svg'))) {
+  const headerSelector = 'header, nav, [role="banner"], [role="navigation"], div[class*="header"], div[id*="header"]';
+  const headerAssets = new Set<Element>();
+  for (const header of Array.from(document.querySelectorAll(headerSelector))) {
+    for (const el of Array.from(header.querySelectorAll('img, svg'))) headerAssets.add(el);
+  }
+  for (const el of headerAssets) {
     const hints = [el.getAttribute('alt'), el.getAttribute('id'), el.getAttribute('class'), el.getAttribute('src'), el.parentElement?.getAttribute('class'), el.parentElement?.getAttribute('id')].join(' ');
     if (!/logo/i.test(hints) || /paypal|visa|mastercard|payment|partner|sponsor|trust|badge/i.test(hints)) continue;
     if (el.tagName.toLowerCase() === 'svg') {
@@ -84,9 +89,10 @@ export function extractAssets(document: Document, base: string): { instagram: st
   for (const icon of Array.from(document.querySelectorAll('link[rel]'))) {
     const rel = icon.getAttribute('rel') || '';
     if (!/^(apple-touch-icon|icon)$/i.test(rel)) continue;
-    if (rel === 'icon' && icon.getAttribute('type') !== 'image/png') continue;
+    if (rel === 'icon' && icon.getAttribute('type') !== 'image/png' && !/\.png(?:\?|$)/i.test(icon.getAttribute('href') || '')) continue;
     const size = (icon.getAttribute('sizes') || '').match(/(\d+)x(\d+)/);
-    if (!size || Number(size[1]) < 128 || Number(size[2]) < 128) continue;
+    if (size && (Number(size[1]) < 128 || Number(size[2]) < 128)) continue;
+    // Missing size declarations are checked against the downloaded PNG dimensions.
     const url = resolve(icon.getAttribute('href'));
     if (url) logos.push({ url, icon: true });
   }

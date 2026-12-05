@@ -13,6 +13,6 @@
 - [x] Prevent container and sort-control clipping at responsive widths
 - [x] Complete curated ranks 1–9 and add the editorial subtitle
 - [x] Verify card spacing, grid columns, and curated order in the preview
-- [ ] Add admin-only missing website, Instagram, and logo enrichment
-- [ ] Make the sticky directory filters opaque
-- [ ] Test extraction/security rules and verify the admin enrichment flow
+- [x] Add admin-only missing website, Instagram, and logo enrichment
+- [x] Make the sticky directory filters opaque
+- [x] Test extraction/security rules and verify the admin enrichment flow

@@ -16,7 +16,10 @@ export async function fetchPublic(value: string, limit: number): Promise<{ bytes
         await response.body?.cancel();
         const next = response.headers.get('location');
         if (!next) throw new Error('Redirect without destination');
-        url = publicHttpsUrl(new URL(next, url).href);
+        const destination = new URL(next, url);
+        // Older official sites advertise HTTP redirects; attempt their HTTPS equivalent only.
+        if (destination.protocol === 'http:') destination.protocol = 'https:';
+        url = publicHttpsUrl(destination.href);
         continue;
       }
       if (response.status !== 200) { await response.body?.cancel(); throw new Error(`Website returned HTTP ${response.status}`); }

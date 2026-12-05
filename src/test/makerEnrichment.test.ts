@@ -22,6 +22,10 @@ describe('official maker enrichment rules', () => {
   it('leaves ambiguous multiple Instagram profiles for manual review', () => {
     expect(extractAssets(parse('<a href="https://instagram.com/one/">1</a><a href="https://instagram.com/two/">2</a>'), base).instagram).toBeNull();
   });
+  it('recognizes theme headers and verifies undeclared icon sizes after download', () => {
+    const assets = extractAssets(parse('<div class="fusion-tb-header"><img src="/logo.png"></div><link rel="apple-touch-icon" href="/touch.png">'), base);
+    expect(assets.logos).toEqual([{ url: 'https://maker.de/logo.png' }, { url: 'https://maker.de/touch.png', icon: true }]);
+  });
   it('rejects private hosts, credentials, and private DNS addresses', () => {
     for (const url of ['http://maker.de', 'https://127.0.0.1', 'https://[::1]', 'https://user:pass@maker.de', 'https://metadata.internal']) expect(() => publicHttpsUrl(url)).toThrow();
     for (const ip of ['10.0.0.1', '127.0.0.1', '169.254.169.254', '192.168.1.1', '172.16.1.1', '100.64.0.1']) expect(isPublicIpv4(ip)).toBe(false);
