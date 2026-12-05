@@ -25,7 +25,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container-wide flex items-center justify-between gap-4 h-16 md:h-20">
-        <Link to="/" className="font-display text-xl md:text-2xl font-semibold tracking-tight shrink-0">
+        <Link to="/" onClick={(event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }} className="font-display text-xl md:text-2xl font-semibold tracking-tight shrink-0">
           Bayern<span className="text-primary italic">Original</span>
         </Link>
         <div className="flex items-center gap-2 min-w-0">
