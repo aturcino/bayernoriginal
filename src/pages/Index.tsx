@@ -83,7 +83,7 @@ const Index = () => {
         </p>
       </section>
 
-      <div className="sticky top-16 md:top-20 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
+      <div className="maker-filters sticky top-16 md:top-20 z-30 border-b border-border">
         <div className="container-wide py-3 space-y-2">
           <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={de ? 'Kategorie' : 'Category'}>
             <Chip active={!category} onClick={() => set('category', '')}>{de ? 'Alle' : 'All'}</Chip>

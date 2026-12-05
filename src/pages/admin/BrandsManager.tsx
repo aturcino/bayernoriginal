@@ -3,6 +3,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands, useDeleteBrand, type Brand } from '@/hooks/useBrands';
 import { AdminLayout } from '@/components/admin/AdminLayout';
 import { BrandForm } from '@/components/admin/BrandForm';
+import { MakerEnrichment } from '@/components/admin/MakerEnrichment';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -100,6 +101,8 @@ export default function BrandsManager() {
             Add Brand
           </Button>
         </div>
+
+        <MakerEnrichment makers={brands || []} />
 
         {/* Search */}
         <div className="relative max-w-md">

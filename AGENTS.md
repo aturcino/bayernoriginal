@@ -16,3 +16,4 @@
 - Sitemap is static in `scripts/generate-sitemap.ts` (runs predev/prebuild and overwrites public/sitemap.xml).
 - Crawler HTML per route comes from `scripts/prerender-plugin.ts`; keep it and `public/sitemap.xml` in sync with public routes.
 - The public MCP server (src/lib/mcp) is read-only over anon-visible maker data; never use a service-role client there.
+- Maker enrichment runs one record per authenticated admin-only edge request; preserve existing values, use official-site evidence for links, reject private fetch targets, and store validated logos under brand-assets/maker-logos to avoid hotlinks.
