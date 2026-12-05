@@ -5,6 +5,9 @@
 import type { Plugin } from "vite";
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { resolve, dirname } from "path";
+import { buildDirectoryJsonLd, serializeJsonLd, siteEntities } from "../src/lib/structuredData";
+import { sortMakers } from "../src/lib/makerSorting";
+import { adminRegionLabel } from "../src/lib/adminRegions";
 
 const BASE = "https://www.bayernoriginal.de";
 const SB = "https://eaabpcyvykdnygspyagu.supabase.co/rest/v1";
@@ -19,6 +22,8 @@ interface Page {
   body?: string; // plain text, paragraphs separated by blank lines
   links?: { href: string; label: string }[];
   type?: "website" | "article";
+  jsonLd?: unknown;
+  html?: string; // extra semantic HTML appended inside <main>
   image?: string | null;
 }
 
@@ -47,13 +52,24 @@ const STATIC: Page[] = [
   { path: "/imprint", title: "Imprint | BayernOriginal", h1: "Imprint", description: "Legal notice for BayernOriginal by AfterTheRain." },
 ];
 
+const ABOUT = `<section><h2>Über BayernOriginal</h2><p>BayernOriginal ist ein unabhängiges, kuratiertes Verzeichnis echter bayerischer Manufakturen, Werkstätten, Weingüter und regionaler Erzeuger aus allen sieben Regierungsbezirken: Oberbayern, Niederbayern, Oberpfalz, Oberfranken, Mittelfranken, Unterfranken und Schwaben. Jeder Eintrag führt direkt zur Website des Machers.</p><h2>About BayernOriginal</h2><p>BayernOriginal is an independent, curated directory of authentic Bavarian manufactories, workshops, wineries and regional producers across all seven Bavarian administrative districts. It helps you find goods genuinely made in Bavaria — such as bespoke Hirschlederhosen, organic sourdough bread, Franconian wines, hand-carved wooden figures, handwoven baskets and natural wool felt — rather than mass-produced souvenirs. Makers are included for verifiable production in Bavaria and traditional or artisanal methods.</p></section>`;
+
 async function collect(): Promise<Page[]> {
   const pages = STATIC.map((p) => ({ ...p }));
-  const brands = await rest<any>("brands_public?select=name,description_en,description_de,town,website&is_active=eq.true&town=not.is.null&order=name");
+  const site = { "@context": "https://schema.org", "@graph": siteEntities("de") };
+  for (const p of pages) p.jsonLd = site;
+  const raw = await rest<any>("brands_public?select=name,slug,description_en,description_de,town,admin_region,website,instagram_url,logo_url,featured_rank,is_featured,brand_categories(categories(slug))&is_active=eq.true&town=not.is.null&order=name");
+  const brands = sortMakers(raw, "curated");
   const home = pages.find((p) => p.path === "/");
   if (home && brands.length) {
-    home.body = `${home.body}\n\n` + brands.map((b: any) => `${b.name} (${b.town}): ${cut(b.description_en || b.description_de || "", 240)}`).join("\n\n");
-    home.links = brands.filter((b: any) => b.website).map((b: any) => ({ href: b.website, label: b.name }));
+    home.jsonLd = buildDirectoryJsonLd(brands, "de", { sort: "curated" });
+    const cards = brands.map((b: any) => {
+      const place = [b.town, adminRegionLabel(b.admin_region, "de")].filter(Boolean).join(" · ");
+      const d = b.description_de || b.description_en || "";
+      const name = b.website ? `<a href="${esc(b.website)}">${esc(b.name)}</a>` : esc(b.name);
+      return `<article><h3>${name}</h3><address>${esc(place)}</address>${d ? `<p>${esc(cut(d, 400))}</p>` : ""}</article>`;
+    }).join("");
+    home.html = `<section><h2>Macher aus Bayern</h2>${cards}</section>${ABOUT}`;
   }
   return pages;
 }
@@ -69,7 +85,7 @@ function render(tpl: string, p: Page): string {
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${desc}" />`)
     .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${desc}" />`)
     .replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${p.type || "website"}" />`)
-    .replace("</head>", `<link rel="canonical" href="${url}" />\n<meta property="og:url" content="${url}" />\n</head>`);
+    .replace("</head>", `<link rel="canonical" href="${url}" />\n<meta property="og:url" content="${url}" />\n${p.jsonLd ? `<script type="application/ld+json">${serializeJsonLd(p.jsonLd)}</script>\n` : ""}</head>`);
   if (p.image && /^https:\/\//.test(p.image)) {
     html = html
       .replace(/<meta property="og:image" [^>]*>/, `<meta property="og:image" content="${esc(p.image)}" />`)
@@ -81,7 +97,7 @@ function render(tpl: string, p: Page): string {
   const links = p.links?.length
     ? `<ul>${p.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>` : "";
   const nav = `<nav><a href="/">BayernOriginal</a></nav>`;
-  const snapshot = `${nav}<main><h1>${esc(p.h1)}</h1><p>${desc}</p>${paras}${links}</main>`;
+  const snapshot = `${nav}<main><h1>${esc(p.h1)}</h1><p>${desc}</p>${paras}${links}${p.html || ""}</main>`;
   return html.replace('<div id="root"></div>', `<div id="root">${snapshot}</div>`);
 }
 

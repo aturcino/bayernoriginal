@@ -39,7 +39,7 @@ export function MakerCard({ maker, position }: { maker: BrandWithCategories; pos
 
         <div className="min-w-0 flex-1">
           <h3 className="maker-name font-display text-lg font-semibold leading-snug tracking-normal line-clamp-2 sm:text-xl">{maker.name}</h3>
-          <p className="maker-location mt-0.5 truncate text-[11px] uppercase leading-4 tracking-normal">{place}</p>
+          <address className="maker-location mt-0.5 truncate not-italic text-[11px] uppercase leading-4 tracking-normal">{place}</address>
         </div>
       </div>
       <p className="maker-description mt-2.5 text-sm leading-relaxed line-clamp-3">{description}</p>

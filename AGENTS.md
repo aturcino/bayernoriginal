@@ -17,3 +17,4 @@
 - Crawler HTML per route comes from `scripts/prerender-plugin.ts`; keep it and `public/sitemap.xml` in sync with public routes.
 - The public MCP server (src/lib/mcp) is read-only over anon-visible maker data; never use a service-role client there.
 - Maker enrichment runs one record per authenticated admin-only edge request; preserve existing values, use official-site evidence for links, reject private fetch targets, and store validated logos under brand-assets/maker-logos to avoid hotlinks.
+- Directory JSON-LD comes from `src/lib/structuredData.ts`, shared by the page (filter/language-aware) and the prerender plugin (static HTML for non-JS AI crawlers); it uses relative imports so the build plugin can load it.

@@ -1,4 +1,4 @@
-import { hasMakerLogo } from '@/lib/makerCard';
+import { hasMakerLogo } from './makerCard';
 
 export type MakerSort = 'curated' | 'alphabetical';
 

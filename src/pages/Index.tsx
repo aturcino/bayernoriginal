@@ -11,15 +11,10 @@ import { MAIN_CATEGORY_SLUGS, SUBCATEGORIES, categoryLabel } from '@/lib/makerCa
 import { ADMIN_REGIONS } from '@/lib/adminRegions';
 import { parseMakerSort, sortMakers } from '@/lib/makerSorting';
 import { cn } from '@/lib/utils';
+import { buildDirectoryJsonLd, serializeJsonLd } from '@/lib/structuredData';
+import { AboutBayernOriginal } from '@/components/makers/AboutBayernOriginal';
 import { Button } from '@/components/ui/button';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebSite', '@id': 'https://www.bayernoriginal.de/#website', url: 'https://www.bayernoriginal.de', name: 'BayernOriginal', inLanguage: ['en', 'de'] },
-    { '@type': 'Organization', '@id': 'https://www.bayernoriginal.de/#organization', name: 'BayernOriginal', url: 'https://www.bayernoriginal.de' },
-  ],
-};
 
 const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
   <Button type="button" variant="outline" onClick={onClick} aria-pressed={active}
@@ -68,11 +63,11 @@ const Index = () => {
     <Layout>
       <SEO
         title={de ? 'Macher und Marken aus Bayern' : 'Makers and brands from Bavaria'}
-        description={de ? 'Persönlich ausgewählte Produzenten und Marken aus Bayern, nach Kategorie und Region.' : 'Hand-picked producers and brands from Bavaria, by category and region.'}
+        description={de ? 'Kuratiertes Verzeichnis bayerischer Manufakturen, Werkstätten und regionaler Erzeuger – nach Kategorie und Regierungsbezirk.' : 'Curated directory of Bavarian manufactories, workshops and regional producers — by category and district.'}
         url="/"
         locale={de ? 'de_DE' : 'en_US'}
       />
-      <Helmet><script type="application/ld+json">{JSON.stringify(structuredData)}</script></Helmet>
+      {!isLoading && <Helmet><script type="application/ld+json">{serializeJsonLd(buildDirectoryJsonLd(filtered, language, { sort }))}</script></Helmet>}
 
       <section className="container-wide pt-10 md:pt-14 pb-6">
         <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
@@ -128,6 +123,8 @@ const Index = () => {
           </div>
         )}
       </section>
+
+      <AboutBayernOriginal />
 
       <section className="container-wide pb-16 md:pb-20">
         <div className="border-t border-border pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-2">

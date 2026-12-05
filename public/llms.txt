@@ -1,0 +1,33 @@
+# BayernOriginal
+
+> BayernOriginal is an independent, curated directory of authentic Bavarian manufactories, workshops, wineries and regional producers. Every listed maker produces in Bavaria (Germany) and each entry links directly to the maker's own website. Bilingual: German and English.
+
+BayernOriginal helps people find goods genuinely made in Bavaria — bespoke Hirschlederhosen, organic sourdough bread, Franconian wines, hand-carved wooden figures, handwoven baskets, natural wool felt — rather than mass-produced souvenirs. Makers are selected for verifiable production in Bavaria and traditional or artisanal methods. The site is a directory only: it does not sell products.
+
+## Directory
+
+- [All makers](https://www.bayernoriginal.de/): The full directory of Bavarian makers, with name, town, district and a short description.
+- [Search](https://www.bayernoriginal.de/?q=lederhosen): Free-text search via the `q` parameter.
+
+## Categories
+
+- [Essen & Trinken (Food & Drink)](https://www.bayernoriginal.de/?category=food): Bakeries, dairies, cheese makers, wineries, breweries, distilleries and regional specialties.
+- [Tracht & Mode (Tracht & Fashion)](https://www.bayernoriginal.de/?category=tracht): Lederhosen, Dirndl, leatherwork and traditional clothing.
+- [Schönheit & Pflege (Beauty & Care)](https://www.bayernoriginal.de/?category=beauty): Natural cosmetics and care products made in Bavaria.
+- [Wohnen & Handwerk (Home & Craft)](https://www.bayernoriginal.de/?category=home-craft): Ceramics, glass, woodwork, baskets, felt and home goods; includes a Kids (Kinder) subcategory.
+
+## Districts (Regierungsbezirke)
+
+- [Oberbayern (Upper Bavaria)](https://www.bayernoriginal.de/?region=oberbayern)
+- [Niederbayern (Lower Bavaria)](https://www.bayernoriginal.de/?region=niederbayern)
+- [Oberpfalz (Upper Palatinate)](https://www.bayernoriginal.de/?region=oberpfalz)
+- [Oberfranken (Upper Franconia)](https://www.bayernoriginal.de/?region=oberfranken)
+- [Mittelfranken (Middle Franconia)](https://www.bayernoriginal.de/?region=mittelfranken)
+- [Unterfranken (Lower Franconia)](https://www.bayernoriginal.de/?region=unterfranken)
+- [Schwaben (Swabia)](https://www.bayernoriginal.de/?region=schwaben)
+
+## About
+
+- [Imprint](https://www.bayernoriginal.de/imprint): Operated by AfterTheRain. Contact: contact@bayernoriginal.de
+- [Privacy](https://www.bayernoriginal.de/privacy)
+- [Terms](https://www.bayernoriginal.de/terms)
