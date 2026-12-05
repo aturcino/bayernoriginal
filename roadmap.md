@@ -16,3 +16,6 @@
 - [x] Add admin-only missing website, Instagram, and logo enrichment
 - [x] Make the sticky directory filters opaque
 - [x] Test extraction/security rules and verify the admin enrichment flow
+- [x] Compact inline maker headers and description/footer spacing
+- [x] Fix narrow-screen header sizing and scrollable filter rows
+- [x] Verify mobile/desktop layout and combined filters

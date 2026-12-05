@@ -22,29 +22,31 @@ export function MakerCard({ maker, position }: { maker: BrandWithCategories; pos
   const hasLogo = realLogo(maker.logo_url);
 
   return (
-    <article className="group flex h-full flex-col border border-border bg-background p-6 transition-colors hover:border-primary/60">
-      <div className="flex flex-col">
-        <div className={`mb-4 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden ${hasLogo ? '' : 'rounded-full bg-secondary text-primary'}`}>
-          {hasLogo ? (
+    <article className="maker-card group flex h-full min-w-0 flex-col border bg-background p-4 transition-colors hover:border-primary/60 sm:p-5">
+      <div className="flex items-start gap-3.5">
+        <div className="maker-logo flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md">
+          {hasLogo && maker.logo_url ? (
             <img
-              src={maker.logo_url!}
+              src={maker.logo_url}
               alt={`${maker.name} Logo`}
               loading="lazy"
-              className="h-full w-full object-contain"
+              className="h-full w-full object-contain p-1"
             />
           ) : (
-            <span className="font-display text-lg font-semibold tracking-wide" aria-hidden="true">
+            <span className="font-display text-sm font-semibold" aria-hidden="true">
               {getMakerInitials(maker.name)}
             </span>
           )}
         </div>
 
-        <h3 className="font-display text-xl font-semibold leading-7 text-primary line-clamp-2">{maker.name}</h3>
-        <p className="mt-2 truncate text-[11px] uppercase leading-4 tracking-wider text-muted-foreground">{place}</p>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground line-clamp-3">{description}</p>
+        <div className="min-w-0 flex-1">
+          <h3 className="maker-name font-display text-lg font-semibold leading-snug tracking-normal line-clamp-2 sm:text-xl">{maker.name}</h3>
+          <p className="maker-location mt-0.5 truncate text-[11px] uppercase leading-4 tracking-normal">{place}</p>
+        </div>
       </div>
+      <p className="maker-description mt-2.5 text-sm leading-relaxed line-clamp-3">{description}</p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+      <div className="mt-3 flex items-center justify-between gap-3 border-t pt-2.5">
         {maker.website && (
           <a
             href={maker.website}
@@ -62,7 +64,7 @@ export function MakerCard({ maker, position }: { maker: BrandWithCategories; pos
             href={m.instagram_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="ml-auto inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
             aria-label={`${maker.name} – Instagram (${language === 'de' ? 'neuer Tab' : 'new tab'})`}
           >
             <Instagram className="h-4 w-4" aria-hidden="true" />

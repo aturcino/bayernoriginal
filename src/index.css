@@ -44,6 +44,11 @@
     --border: 35 20% 82%;
     --filter-background: 51 30% 95.5%;
     --filter-border: 46 18% 86%;
+    --maker-logo-background: 46 29% 91%;
+    --maker-heading: 105 27% 16%;
+    --maker-location: 83 6% 43%;
+    --maker-description: 84 7% 29%;
+    --maker-border: 45 19% 87%;
     --input: 35 20% 82%;
     --ring: 89 57% 20%;
 
@@ -119,6 +124,11 @@
     --border: 30 15% 22%;
     --filter-background: 30 18% 10%;
     --filter-border: 30 15% 22%;
+    --maker-logo-background: 30 15% 20%;
+    --maker-heading: 89 35% 75%;
+    --maker-location: 38 15% 65%;
+    --maker-description: 38 25% 82%;
+    --maker-border: 30 15% 22%;
     --input: 30 15% 22%;
     --ring: 89 45% 45%;
 
@@ -180,6 +190,19 @@
     border-color: hsl(var(--filter-border));
   }
 
+  .maker-card, .maker-card > .border-t {
+    border-color: hsl(var(--maker-border));
+  }
+
+  .maker-logo {
+    background-color: hsl(var(--maker-logo-background));
+    color: hsl(var(--maker-heading));
+  }
+
+  .maker-name { color: hsl(var(--maker-heading)); }
+  .maker-location { color: hsl(var(--maker-location)); }
+  .maker-description { color: hsl(var(--maker-description)); }
+
   .container-wide {
     @apply mx-auto w-full max-w-7xl overflow-x-hidden px-4 sm:px-6 lg:px-8;
   }
@@ -218,6 +241,15 @@
 }
 
 @layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .font-display {
     font-family: var(--font-display);
   }

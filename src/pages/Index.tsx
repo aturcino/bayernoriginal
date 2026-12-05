@@ -11,6 +11,7 @@ import { MAIN_CATEGORY_SLUGS, SUBCATEGORIES, categoryLabel } from '@/lib/makerCa
 import { ADMIN_REGIONS } from '@/lib/adminRegions';
 import { parseMakerSort, sortMakers } from '@/lib/makerSorting';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -21,10 +22,10 @@ const structuredData = {
 };
 
 const Chip = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) => (
-  <button type="button" onClick={onClick} aria-pressed={active}
-    className={cn('px-3.5 py-1.5 text-sm border whitespace-nowrap transition-colors', active ? 'bg-primary text-primary-foreground border-primary' : 'border-border bg-background hover:border-primary')}>
+  <Button type="button" variant="outline" onClick={onClick} aria-pressed={active}
+    className={cn('h-auto shrink-0 rounded-none px-3.5 py-1.5 text-sm font-normal border whitespace-nowrap transition-colors', active ? 'bg-primary text-primary-foreground border-primary hover:bg-primary hover:text-primary-foreground' : 'border-border bg-background hover:bg-background hover:border-primary')}>
     {children}
-  </button>
+  </Button>
 );
 
 type Maker = BrandWithCategories & { town?: string | null; admin_region?: string | null };
@@ -85,29 +86,29 @@ const Index = () => {
 
       <div className="maker-filters sticky top-16 md:top-20 z-30 border-b border-border">
         <div className="container-wide py-3 space-y-2">
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={de ? 'Kategorie' : 'Category'}>
+          <div className="no-scrollbar flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1" role="group" aria-label={de ? 'Kategorie' : 'Category'}>
             <Chip active={!category} onClick={() => set('category', '')}>{de ? 'Alle' : 'All'}</Chip>
             {categories.map((s) => <Chip key={s} active={category === s} onClick={() => set('category', s)}>{categoryLabel(s, language)}</Chip>)}
             {subs.map((s) => <Chip key={s} active={sub === s} onClick={() => set('sub', sub === s ? '' : s)}>↳ {categoryLabel(s, language)}</Chip>)}
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex min-w-0 flex-1 gap-x-4 gap-y-1 overflow-x-auto text-sm" role="group" aria-label="Region">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="no-scrollbar flex w-full min-w-0 flex-nowrap gap-x-4 overflow-x-auto text-sm sm:flex-1" role="group" aria-label="Region">
               {regions.map((r) => (
-                <button key={r.key} type="button" aria-pressed={region === r.key} onClick={() => set('region', region === r.key ? '' : r.key)}
-                  className={cn('whitespace-nowrap py-1 transition-colors', region === r.key ? 'text-primary font-medium underline underline-offset-4' : 'text-muted-foreground hover:text-primary')}>
+                <Button key={r.key} type="button" variant="ghost" aria-pressed={region === r.key} onClick={() => set('region', region === r.key ? '' : r.key)}
+                  className={cn('h-auto shrink-0 rounded-none whitespace-nowrap px-0 py-1 font-normal transition-colors hover:bg-transparent', region === r.key ? 'text-primary font-medium underline underline-offset-4' : 'text-muted-foreground hover:text-primary')}>
                   {de ? r.de : r.en}
-                </button>
+                </Button>
               ))}
             </div>
-            <div className="flex max-w-full shrink-0 items-center rounded-full border border-border bg-background p-0.5 font-display text-xs sm:text-sm" role="group" aria-label={de ? 'Sortierung' : 'Sort order'}>
-              <button type="button" aria-pressed={sort === 'curated'} onClick={() => set('sort', 'curated')}
-                className={cn('rounded-full px-2.5 py-1 transition-colors', sort === 'curated' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
+            <div className="flex max-w-full shrink-0 items-center self-end rounded-full border border-border bg-background p-0.5 font-display text-xs sm:self-auto sm:text-sm" role="group" aria-label={de ? 'Sortierung' : 'Sort order'}>
+              <Button type="button" variant="ghost" aria-pressed={sort === 'curated'} onClick={() => set('sort', 'curated')}
+                className={cn('h-auto rounded-full px-2.5 py-1 text-inherit font-normal transition-colors hover:bg-card hover:text-foreground', sort === 'curated' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground')}>
                 {de ? 'Empfohlen' : 'Recommended'}
-              </button>
-              <button type="button" aria-pressed={sort === 'alphabetical'} onClick={() => set('sort', 'alphabetical')}
-                className={cn('rounded-full px-2.5 py-1 transition-colors', sort === 'alphabetical' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
+              </Button>
+              <Button type="button" variant="ghost" aria-pressed={sort === 'alphabetical'} onClick={() => set('sort', 'alphabetical')}
+                className={cn('h-auto rounded-full px-2.5 py-1 text-inherit font-normal transition-colors hover:bg-card hover:text-foreground', sort === 'alphabetical' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground')}>
                 A–Z
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -122,7 +123,7 @@ const Index = () => {
             {anyFilter && <button type="button" onClick={() => setParams({}, { replace: true })} className="mt-3 text-primary underline underline-offset-4">{de ? 'Filter zurücksetzen' : 'Reset filters'}</button>}
           </div>
         ) : (
-          <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((m, i) => <MakerCard key={m.id} maker={m} position={i + 1} />)}
           </div>
         )}
