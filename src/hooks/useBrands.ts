@@ -18,6 +18,7 @@ export interface Brand {
   subscription_expires_at: string | null;
   is_active: boolean;
   is_featured: boolean;
+  featured_rank?: number | null;
   created_at: string;
   updated_at: string;
 }

@@ -78,6 +78,13 @@
       "when": 1796456312459,
       "tag": "0010_scope_article_link_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796480577244,
+      "tag": "0011_add_maker_featured_rank",
+      "breakpoints": true
     }
   ]
 }

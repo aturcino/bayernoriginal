@@ -9,6 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useBrands, type BrandWithCategories } from '@/hooks/useBrands';
 import { MAIN_CATEGORY_SLUGS, SUBCATEGORIES, categoryLabel } from '@/lib/makerCategories';
 import { ADMIN_REGIONS } from '@/lib/adminRegions';
+import { parseMakerSort, sortMakers } from '@/lib/makerSorting';
 import { cn } from '@/lib/utils';
 
 const structuredData = {
@@ -38,6 +39,7 @@ const Index = () => {
   const sub = params.get('sub') || '';
   const region = params.get('region') || '';
   const q = params.get('q') || '';
+  const sort = parseMakerSort(params.get('sort'));
   const { data, isLoading } = useBrands();
   const makers = (data || []) as Maker[];
 
@@ -50,11 +52,11 @@ const Index = () => {
 
   const filtered = useMemo(() => {
     const nq = norm(q.trim());
-    return makers
+    const visible = makers
       .filter((m) => (!category || has(m, category)) && (!sub || has(m, sub)) && (!region || m.admin_region === region))
-      .filter((m) => !nq || norm([m.name, m.town, m.description_de, m.description_en, ...(m.brand_categories || []).flatMap((bc) => [bc.categories?.name_de, bc.categories?.name_en])].filter(Boolean).join(' ')).includes(nq))
-      .sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  }, [makers, category, sub, region, q]);
+      .filter((m) => !nq || norm([m.name, m.town, m.description_de, m.description_en, ...(m.brand_categories || []).flatMap((bc) => [bc.categories?.name_de, bc.categories?.name_en])].filter(Boolean).join(' ')).includes(nq));
+    return sortMakers(visible, sort);
+  }, [makers, category, sub, region, q, sort]);
 
   const categories = MAIN_CATEGORY_SLUGS.filter((s) => makers.some((m) => has(m, s)));
   const regions = ADMIN_REGIONS.filter((r) => makers.some((m) => m.admin_region === r.key));
@@ -83,13 +85,25 @@ const Index = () => {
             {categories.map((s) => <Chip key={s} active={category === s} onClick={() => set('category', s)}>{categoryLabel(s, language)}</Chip>)}
             {subs.map((s) => <Chip key={s} active={sub === s} onClick={() => set('sub', sub === s ? '' : s)}>↳ {categoryLabel(s, language)}</Chip>)}
           </div>
-          <div className="flex gap-x-4 gap-y-1 overflow-x-auto text-sm" role="group" aria-label="Region">
-            {regions.map((r) => (
-              <button key={r.key} type="button" aria-pressed={region === r.key} onClick={() => set('region', region === r.key ? '' : r.key)}
-                className={cn('whitespace-nowrap py-1 transition-colors', region === r.key ? 'text-primary font-medium underline underline-offset-4' : 'text-muted-foreground hover:text-primary')}>
-                {de ? r.de : r.en}
+          <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-1 gap-x-4 gap-y-1 overflow-x-auto text-sm" role="group" aria-label="Region">
+              {regions.map((r) => (
+                <button key={r.key} type="button" aria-pressed={region === r.key} onClick={() => set('region', region === r.key ? '' : r.key)}
+                  className={cn('whitespace-nowrap py-1 transition-colors', region === r.key ? 'text-primary font-medium underline underline-offset-4' : 'text-muted-foreground hover:text-primary')}>
+                  {de ? r.de : r.en}
+                </button>
+              ))}
+            </div>
+            <div className="flex shrink-0 items-center rounded-full border border-border bg-background p-0.5 font-display text-xs sm:text-sm" role="group" aria-label={de ? 'Sortierung' : 'Sort order'}>
+              <button type="button" aria-pressed={sort === 'curated'} onClick={() => set('sort', 'curated')}
+                className={cn('rounded-full px-2.5 py-1 transition-colors', sort === 'curated' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
+                {de ? 'Empfohlen' : 'Recommended'}
               </button>
-            ))}
+              <button type="button" aria-pressed={sort === 'alphabetical'} onClick={() => set('sort', 'alphabetical')}
+                className={cn('rounded-full px-2.5 py-1 transition-colors', sort === 'alphabetical' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}>
+                A–Z
+              </button>
+            </div>
           </div>
         </div>
       </div>
