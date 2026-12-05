@@ -25,6 +25,7 @@ export type Database = {
           session_id: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           created_at?: string | null
@@ -74,6 +75,7 @@ export type Database = {
           article_id: string
           brand_id: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           brand_id: string
@@ -111,6 +113,7 @@ export type Database = {
           article_id: string
           destination_id: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           destination_id: string
@@ -141,6 +144,7 @@ export type Database = {
           article_id: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           product_id: string
@@ -171,6 +175,7 @@ export type Database = {
           brand_id: string
           category_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id: string
           category_id: string
@@ -238,6 +243,7 @@ export type Database = {
           why_selected_de: string | null
           why_selected_en: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string[]
           badges?: string[]
@@ -333,6 +339,7 @@ export type Database = {
           quantity: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company?: string | null
@@ -392,6 +399,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget_per_person?: string | null
           company?: string | null
@@ -454,6 +462,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           icon?: string | null
@@ -484,6 +493,7 @@ export type Database = {
           product_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           product_id: string
@@ -524,7 +534,7 @@ export type Database = {
           is_featured: boolean
           name_de: string
           name_en: string
-          rule: Json
+          rule: NonNullable<Json>
           seo_description_de: string | null
           seo_description_en: string | null
           seo_title_de: string | null
@@ -532,6 +542,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_de?: string | null
@@ -544,7 +555,7 @@ export type Database = {
           is_featured?: boolean
           name_de: string
           name_en: string
-          rule?: Json
+          rule?: NonNullable<Json>
           seo_description_de?: string | null
           seo_description_en?: string | null
           seo_title_de?: string | null
@@ -564,7 +575,7 @@ export type Database = {
           is_featured?: boolean
           name_de?: string
           name_en?: string
-          rule?: Json
+          rule?: NonNullable<Json>
           seo_description_de?: string | null
           seo_description_en?: string | null
           seo_title_de?: string | null
@@ -582,6 +593,7 @@ export type Database = {
           id: string
           source_page: string | null
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -612,6 +624,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description_de?: string | null
@@ -665,6 +678,7 @@ export type Database = {
           teaser_en: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           content_de?: string | null
@@ -737,6 +751,7 @@ export type Database = {
           title_de: string | null
           title_en: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           created_at?: string | null
@@ -813,6 +828,7 @@ export type Database = {
           title_en: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           category_id?: string | null
@@ -886,6 +902,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description_de?: string | null
@@ -937,6 +954,7 @@ export type Database = {
           what_you_make: string | null
           why_fit: string | null
         }
+        ComputedFields: never
         Insert: {
           bavaria_connection?: string | null
           category?: string | null
@@ -1034,6 +1052,7 @@ export type Database = {
           website: string | null
           why_selected: string | null
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           area_type?: string | null
@@ -1160,6 +1179,7 @@ export type Database = {
           product_id: string | null
           source_page: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           campaign?: string | null
@@ -1236,6 +1256,7 @@ export type Database = {
           why_we_like_de: string | null
           why_we_like_en: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_url?: string | null
           badges?: string[]
@@ -1341,6 +1362,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           brand_id?: string | null
           created_at?: string | null
@@ -1406,6 +1428,7 @@ export type Database = {
           why_selected_de: string | null
           why_selected_en: string | null
         }
+        ComputedFields: never
         Insert: {
           availability?: string[] | null
           badges?: string[] | null
