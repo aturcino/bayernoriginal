@@ -31,7 +31,7 @@ HOME = THE DIRECTORY
 3. **Only categories that have makers are shown.** Beauty & Care hides automatically until it has makers.
 4. **Clean regions:** map every maker to one of the Bavarian administrative regions (Oberbayern, Niederbayern, Oberpfalz, Oberfranken, Mittelfranken, Unterfranken, Schwaben). Filter only by these.
 5. **Logo + description only, no photos anywhere:** every card is plain white with the maker's logo (or a clean name wordmark in Fraunces when no logo exists), name, town and a 2-line description. No cover images, no backgrounds, so no question about real vs. generated photos.
-6. **Maker page tightened:** logo on white, name, town + region, 2–3 paragraphs, "Website des Machers" link, 3 makers from the same region. "Visit maker" returns because without products a maker page with no exit is a dead end; it is clearly labelled as leaving the site.
+6. **No maker pages:** each card links straight to the maker's website (opens in a new tab, marked with a small ↗). Old `/brands/<name>` links redirect to the directory, filtered to that maker.
 7. **One soft growth hook:** "Know a Bavarian maker? / Kennen Sie einen Macher?" mailto link to contact@bayernoriginal.de. No forms, no pricing.
 
 ### What stays
@@ -41,14 +41,15 @@ EN/DE parity, Bavarian blue + white, Fraunces/DM Sans, legal pages, cookie conse
 1. Normalize regions in the data.
 2. New logo-and-description card with wordmark fallback for makers without a logo.
 3. Merge home and maker list; search; auto-hiding categories; region chips.
-4. Maker page tightening + "Visit maker" link + same-region makers.
+4. Remove maker pages; cards link out; redirects for old maker URLs.
 5. Redirects, sitemap, search-readable text, check both languages and mobile.
 
 ## Technical details
 - Migration: add `admin_region` (enum-like text with check of 7 values) to `brands`, expose in `brands_public`, backfill from town. Cover images stay in the data but are no longer rendered on public pages.
 - `Index.tsx` absorbs `Brands.tsx` logic; URL params `category`, `sub`, `region`, `q`; `/makers` → `<Navigate to="/" + search>`; AGENTS.md rule "/makers canonical" is replaced by "/ is the directory".
-- Reintroducing the outbound link reverses the "no shop buttons" rule: label is "Website" (not shop), tracked as `maker_website_click`; memory site-scope updated accordingly.
+- Maker detail route removed; `/brands/:slug` and `/go/*` → `/?q=<maker name>`. Card click tracked as `maker_website_click`. Makers without a website URL show without a link. AGENTS.md and site-scope memory updated (no maker pages, outbound website links allowed).
+- Search-readable text: one prerendered directory page listing all makers with descriptions; sitemap shrinks to home + legal pages.
 - Prerender plugin + sitemap updated for `/` as the directory.
 
-## Open decisions for you
-- Bring back a plain "Website des Machers" link on maker pages?
+## Trade-off accepted
+Fewer pages for Google to find (1 instead of ~32), in exchange for a much simpler site.
