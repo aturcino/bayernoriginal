@@ -71,6 +71,13 @@
       "when": 1796455348214,
       "tag": "0009_add_admin_region",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796456312459,
+      "tag": "0010_scope_article_link_reads",
+      "breakpoints": true
     }
   ]
 }
