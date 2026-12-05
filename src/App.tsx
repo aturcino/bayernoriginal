@@ -8,8 +8,6 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { initAnalytics, trackPageview } from "@/lib/analytics";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
-import Brands from "./pages/Brands";
-import BrandDetail from "./pages/BrandDetail";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Imprint from "./pages/Imprint";
@@ -47,9 +45,16 @@ const AnalyticsTracker = () => {
   return null;
 };
 
+const MakersRedirect = () => {
+  const { search } = useLocation();
+  return <Navigate to={`/${search}`} replace />;
+};
+
 const GoRedirect = () => {
-  const { maker } = useParams();
-  return <Navigate to={maker ? `/brands/${maker}` : "/makers"} replace />;
+  const { maker, id } = useParams();
+  const slug = maker || id;
+  const name = slug ? slug.replace(/-/g, " ") : "";
+  return <Navigate to={name ? `/?q=${encodeURIComponent(name)}` : "/"} replace />;
 };
 
 if (typeof window !== 'undefined') initAnalytics();
@@ -65,16 +70,16 @@ const App = () => (
           <AnalyticsTracker />
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/makers" element={<Brands />} />
-            <Route path="/brands" element={<Navigate to="/makers" replace />} />
-            <Route path="/brands/:id" element={<BrandDetail />} />
+            <Route path="/makers" element={<MakersRedirect />} />
+            <Route path="/brands" element={<Navigate to="/" replace />} />
+            <Route path="/brands/:id" element={<GoRedirect />} />
             <Route path="/go/:maker/:product?" element={<GoRedirect />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/imprint" element={<Imprint />} />
             {/* Removed sections redirect so old links keep working */}
             {['/products', '/products/:slug', '/collections/:slug', '/regions', '/search', '/gifts', '/destinations', '/destinations/*'].map((p) => (
-              <Route key={p} path={p} element={<Navigate to="/makers" replace />} />
+              <Route key={p} path={p} element={<Navigate to="/" replace />} />
             ))}
             {['/about', '/for-brands', '/partner', '/become-a-maker', '/for-business', '/for-business/contact', '/apply', '/firmenpraesente', '/business-gifts', '/faq', '/contact', '/blog', '/blog/:slug', '/guides/:slug'].map((p) => (
               <Route key={p} path={p} element={<Navigate to="/" replace />} />

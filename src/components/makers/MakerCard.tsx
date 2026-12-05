@@ -1,34 +1,41 @@
-import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { localizePlace } from '@/components/Place';
-import { categoryLabel, MAIN_CATEGORY_SLUGS } from '@/lib/makerCategories';
+import { adminRegionLabel } from '@/lib/adminRegions';
+import { trackEvent } from '@/lib/analytics';
 import type { BrandWithCategories } from '@/hooks/useBrands';
 
-export function MakerCard({ maker }: { maker: BrandWithCategories }) {
+const realLogo = (u: string | null) => !!u && !u.includes('bo-placeholder');
+
+export function MakerCard({ maker, position }: { maker: BrandWithCategories; position?: number }) {
   const { language } = useLanguage();
-  const m = maker as BrandWithCategories & { town?: string | null };
-  const cat = maker.brand_categories?.map((bc) => bc.categories?.slug).find((s) => (MAIN_CATEGORY_SLUGS as readonly string[]).includes(s));
+  const m = maker as BrandWithCategories & { town?: string | null; admin_region?: string | null };
   const description = language === 'de' ? maker.description_de || maker.description_en : maker.description_en || maker.description_de;
+  const place = [localizePlace(m.town || '', language), adminRegionLabel(m.admin_region, language)].filter(Boolean).join(' · ');
+
+  const body = (
+    <>
+      {realLogo(maker.logo_url) && (
+        <div className="h-20 mb-5 flex items-center">
+          <img src={maker.logo_url!} alt={`${maker.name} Logo`} loading="lazy" className="max-h-16 max-w-[160px] object-contain" />
+        </div>
+      )}
+      <div className="flex items-start justify-between gap-3">
+        <h3 className={`font-display font-semibold leading-tight group-hover:text-primary transition-colors ${realLogo(maker.logo_url) ? 'text-lg' : 'text-2xl text-primary'}`}>{maker.name}</h3>
+        {maker.website && <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden />}
+      </div>
+      {place && <p className="text-xs uppercase tracking-wider text-muted-foreground mt-1">{place}</p>}
+      {description && <p className="text-sm text-muted-foreground mt-3 line-clamp-3">{description}</p>}
+    </>
+  );
+
+  const cls = 'group block h-full border border-border bg-background p-5 md:p-6 transition-colors';
+  if (!maker.website) return <div className={cls}>{body}</div>;
   return (
-    <Link to={`/brands/${maker.slug}`} className="group block">
-      <div className="aspect-[4/5] overflow-hidden bg-muted relative">
-        {maker.cover_image_url ? (
-          <img src={maker.cover_image_url} alt={maker.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-        ) : maker.logo_url ? (
-          <img src={maker.logo_url} alt={maker.name} loading="lazy" className="w-full h-full object-contain p-10 bg-background" />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center font-display text-3xl text-primary">B+O</div>
-        )}
-      </div>
-      <div className="pt-3">
-        {cat && <p className="text-xs uppercase tracking-wider text-primary mb-1">{categoryLabel(cat, language)}</p>}
-        <h3 className="font-display text-lg font-semibold leading-tight group-hover:text-primary transition-colors">{maker.name}</h3>
-        <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
-          <MapPin className="h-3.5 w-3.5" />{localizePlace(m.town || maker.region, language)}
-        </p>
-        {description && <p className="hidden md:block text-sm text-muted-foreground mt-2 line-clamp-2">{description}</p>}
-      </div>
-    </Link>
+    <a href={maker.website} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-primary`}
+      aria-label={`${maker.name} – ${language === 'de' ? 'Website öffnen (neuer Tab)' : 'open website (new tab)'}`}
+      onClick={() => trackEvent({ name: 'maker_website_click', params: { maker_id: maker.id, maker_name: maker.name, position } })}>
+      {body}
+    </a>
   );
 }

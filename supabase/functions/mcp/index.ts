@@ -80,7 +80,8 @@ var search_makers_default = defineTool({
       region: b.region ?? null,
       description: (language === "de" ? b.description_de : b.description_en) ?? null,
       origin_label: b.origin_label ?? null,
-      page_url: `${SITE}/brands/${b.slug}`
+      website: b.website ?? null,
+      directory_url: `${SITE}/?q=${encodeURIComponent(String(b.name ?? ""))}`
     }));
     return {
       content: [{ type: "text", text: JSON.stringify(makers, null, 2) }],

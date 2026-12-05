@@ -42,23 +42,18 @@ const cut = (s: string, n = 158) => {
 
 const STATIC: Page[] = [
   { path: "/", title: "BayernOriginal | Makers and brands from Bavaria", h1: "Makers and brands from Bavaria", description: "A curated selection of producers and brands from Bavaria: food & drink, tracht & fashion, beauty & care, home & craft.", body: "BayernOriginal shows only producers and brands that are at home in Bavaria.\n\nMacher und Marken aus Bayern: Essen & Trinken, Tracht & Mode, Schönheit & Pflege, Wohnen & Handwerk." },
-  { path: "/makers", title: "Makers from Bavaria | BayernOriginal", h1: "Makers from Bavaria", description: "Producers and brands from Bavaria by category and region: food & drink, tracht & fashion, beauty & care, home & craft." },
   { path: "/privacy", title: "Privacy Policy | BayernOriginal", h1: "Privacy policy", description: "How BayernOriginal handles personal data." },
   { path: "/terms", title: "Terms | BayernOriginal", h1: "Terms", description: "Terms of use for BayernOriginal." },
   { path: "/imprint", title: "Imprint | BayernOriginal", h1: "Imprint", description: "Legal notice for BayernOriginal by AfterTheRain." },
 ];
 
 async function collect(): Promise<Page[]> {
-  const pages = [...STATIC];
-  const brands = await rest<any>("brands_public?select=slug,name,description_en,story_en,region,town,cover_image_url&is_active=eq.true&town=not.is.null&order=name");
-  const makers = pages.find((p) => p.path === "/makers");
-  if (makers) makers.links = brands.map((b: any) => ({ href: `/brands/${b.slug}`, label: b.name }));
-  for (const b of brands) {
-    pages.push({
-      path: `/brands/${b.slug}`, title: `${b.name} (${b.town}) | BayernOriginal`, h1: b.name,
-      description: cut(b.description_en || `${b.name}, a maker from ${b.town}, Bavaria.`),
-      body: [b.description_en, b.story_en].filter(Boolean).join("\n\n"), image: b.cover_image_url,
-    });
+  const pages = STATIC.map((p) => ({ ...p }));
+  const brands = await rest<any>("brands_public?select=name,description_en,description_de,town,website&is_active=eq.true&town=not.is.null&order=name");
+  const home = pages.find((p) => p.path === "/");
+  if (home && brands.length) {
+    home.body = `${home.body}\n\n` + brands.map((b: any) => `${b.name} (${b.town}): ${cut(b.description_en || b.description_de || "", 240)}`).join("\n\n");
+    home.links = brands.filter((b: any) => b.website).map((b: any) => ({ href: b.website, label: b.name }));
   }
   return pages;
 }
@@ -85,7 +80,7 @@ function render(tpl: string, p: Page): string {
     .map((s) => `<p>${esc(s).replace(/\n/g, "<br>")}</p>`).join("");
   const links = p.links?.length
     ? `<ul>${p.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>` : "";
-  const nav = `<nav><a href="/">BayernOriginal</a> · <a href="/makers">Makers</a></nav>`;
+  const nav = `<nav><a href="/">BayernOriginal</a></nav>`;
   const snapshot = `${nav}<main><h1>${esc(p.h1)}</h1><p>${desc}</p>${paras}${links}</main>`;
   return html.replace('<div id="root"></div>', `<div id="root">${snapshot}</div>`);
 }

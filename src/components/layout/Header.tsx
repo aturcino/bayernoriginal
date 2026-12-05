@@ -1,49 +1,48 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { MAIN_CATEGORY_SLUGS, categoryLabel } from '@/lib/makerCategories';
-import { cn } from '@/lib/utils';
 
 export function Header() {
   const { language, toggleLanguage } = useLanguage();
   const location = useLocation();
-  const [open, setOpen] = useState(false);
-  const current = new URLSearchParams(location.search).get('category');
-  const links = [
-    { href: '/makers', label: language === 'de' ? 'Alle Macher' : 'All makers', active: location.pathname === '/makers' && !current },
-    ...MAIN_CATEGORY_SLUGS.map((s) => ({ href: `/makers?category=${s}`, label: categoryLabel(s, language), active: current === s })),
-  ];
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const de = language === 'de';
+  const onHome = location.pathname === '/';
+  const q = onHome ? params.get('q') || '' : '';
+
+  const onSearch = (value: string) => {
+    if (onHome) {
+      const next = new URLSearchParams(params);
+      if (value) next.set('q', value); else next.delete('q');
+      setParams(next, { replace: true });
+    } else {
+      navigate(value ? `/?q=${encodeURIComponent(value)}` : '/');
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container-wide flex items-center justify-between h-16 md:h-20">
+      <div className="container-wide flex items-center justify-between gap-4 h-16 md:h-20">
         <Link to="/" className="font-display text-xl md:text-2xl font-semibold tracking-tight shrink-0">
           Bayern<span className="text-primary italic">Original</span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-6 mx-8">
-          {links.map((l) => (
-            <Link key={l.href} to={l.href} className={cn('text-sm font-medium transition-colors', l.active ? 'text-primary' : 'text-foreground/80 hover:text-primary')}>{l.label}</Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <label className="relative flex items-center">
+            <span className="sr-only">{de ? 'Macher suchen' : 'Search makers'}</span>
+            <Search className="absolute left-3 h-4 w-4 text-muted-foreground pointer-events-none" aria-hidden />
+            <input type="search" value={q} onChange={(e) => onSearch(e.target.value)}
+              placeholder={de ? 'Suchen…' : 'Search…'}
+              className="w-36 sm:w-56 md:w-72 border border-border bg-background pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-primary" />
+          </label>
           <Button variant="ghost" size="sm" onClick={toggleLanguage}
             aria-label={language === 'en' ? 'Sprache auf Deutsch ändern' : 'Change language to English'}
             className="text-sm font-medium text-foreground/70 hover:text-primary min-w-[40px]">
             {language === 'en' ? 'DE' : 'EN'}
           </Button>
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open}
-            aria-label={open ? (language === 'de' ? 'Navigation schließen' : 'Close navigation') : (language === 'de' ? 'Navigation öffnen' : 'Open navigation')}>
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
         </div>
       </div>
-      {open && (
-        <nav className="lg:hidden border-t border-border container-wide py-4 flex flex-col gap-3">
-          {links.map((l) => <Link key={l.href} to={l.href} onClick={() => setOpen(false)} className={cn('text-base', l.active && 'text-primary')}>{l.label}</Link>)}
-        </nav>
-      )}
     </header>
   );
 }

@@ -64,6 +64,13 @@
       "when": 1794659067488,
       "tag": "0008_harden_featured_storage_and_enquiry_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796455348214,
+      "tag": "0009_add_admin_region",
+      "breakpoints": true
     }
   ]
 }

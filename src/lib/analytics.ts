@@ -28,6 +28,7 @@ export type AnalyticsEvent =
         destination_path: string;
       };
     }
+  | { name: 'maker_website_click'; params: { maker_id: string; maker_name: string; position?: number } }
   | { name: 'maker_view'; params: { maker_id: string; maker_name: string; source_page: string } }
   | { name: 'product_view'; params: { product_id: string; product_name: string; maker_id: string; source_page: string } }
   | {

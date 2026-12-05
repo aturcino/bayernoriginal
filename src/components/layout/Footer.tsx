@@ -15,7 +15,7 @@ export function Footer() {
           <a href="https://www.instagram.com/bayern.original/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-block mt-4 text-cream/60 hover:text-honey-light"><Instagram className="h-5 w-5" /></a>
         </div>
         <div className="flex flex-col gap-2 text-sm text-cream/65">
-          <Link to="/makers" className="hover:text-honey-light">{de ? 'Alle Macher' : 'All makers'}</Link>
+          <Link to="/" className="hover:text-honey-light">{de ? 'Alle Macher' : 'All makers'}</Link>
           <a href="mailto:contact@bayernoriginal.de" className="hover:text-honey-light">contact@bayernoriginal.de</a>
         </div>
       </div>

@@ -210,6 +210,7 @@ export type Database = {
       }
       brands: {
         Row: {
+          admin_region: string | null
           availability: string[]
           badges: string[]
           cover_image_url: string | null
@@ -245,6 +246,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          admin_region?: string | null
           availability?: string[]
           badges?: string[]
           cover_image_url?: string | null
@@ -279,6 +281,7 @@ export type Database = {
           why_selected_en?: string | null
         }
         Update: {
+          admin_region?: string | null
           availability?: string[]
           badges?: string[]
           cover_image_url?: string | null
@@ -1398,6 +1401,7 @@ export type Database = {
     Views: {
       brands_public: {
         Row: {
+          admin_region: string | null
           availability: string[] | null
           badges: string[] | null
           cover_image_url: string | null
@@ -1430,6 +1434,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          admin_region?: string | null
           availability?: string[] | null
           badges?: string[] | null
           cover_image_url?: string | null
@@ -1461,6 +1466,7 @@ export type Database = {
           why_selected_en?: never
         }
         Update: {
+          admin_region?: string | null
           availability?: string[] | null
           badges?: string[] | null
           cover_image_url?: string | null

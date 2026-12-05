@@ -33,7 +33,8 @@ export default defineTool({
       region: (b.region as string | null) ?? null,
       description: ((language === "de" ? b.description_de : b.description_en) as string | null) ?? null,
       origin_label: (b.origin_label as string | null) ?? null,
-      page_url: `${SITE}/brands/${b.slug}`,
+      website: (b.website as string | null) ?? null,
+      directory_url: `${SITE}/?q=${encodeURIComponent(String(b.name ?? ""))}`,
     }));
     return {
       content: [{ type: "text", text: JSON.stringify(makers, null, 2) }],
