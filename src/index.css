@@ -45,6 +45,8 @@
     --filter-background: 51 30% 95.5%;
     --filter-border: 46 18% 86%;
     --maker-logo-background: 46 29% 91%;
+    --maker-logo-surface: 0 0% 100%;
+    --maker-logo-surface-dark: 0 0% 12%;
     --maker-heading: 105 27% 16%;
     --maker-location: 83 6% 43%;
     --maker-description: 84 7% 29%;
@@ -125,6 +127,8 @@
     --filter-background: 30 18% 10%;
     --filter-border: 30 15% 22%;
     --maker-logo-background: 30 15% 20%;
+    --maker-logo-surface: 0 0% 100%;
+    --maker-logo-surface-dark: 0 0% 12%;
     --maker-heading: 89 35% 75%;
     --maker-location: 38 15% 65%;
     --maker-description: 38 25% 82%;
@@ -197,6 +201,14 @@
   .maker-logo {
     background-color: hsl(var(--maker-logo-background));
     color: hsl(var(--maker-heading));
+    border-color: hsl(var(--maker-border));
+  }
+
+  /* Logos are drawn for a light page, so their box stays light in dark mode too. */
+  .maker-logo--on-light { background-color: hsl(var(--maker-logo-surface)); }
+  .maker-logo--on-dark {
+    background-color: hsl(var(--maker-logo-surface-dark));
+    border-color: hsl(var(--maker-logo-surface-dark));
   }
 
   .maker-name { color: hsl(var(--maker-heading)); }
